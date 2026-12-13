@@ -1,0 +1,8 @@
+<div class="d-flex align-items-center justify-content-center">
+  &#8203;
+  <span class="custom-control custom-checkbox">
+    <input [id]="id" type="checkbox" class="custom-control-input" [checked]="props.value" (change)="change($event)" [disabled]="disabled" />
+    <label [for]="id" class="custom-control-label">&#8203;</label>
+  </span>
+</div>
+<!-- {{ (value ? 'yes' : 'no') | translate }} -->

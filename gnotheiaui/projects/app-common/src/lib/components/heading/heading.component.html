@@ -1,0 +1,10 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div class="form-heading form-heading-with-btn" [class.heading-border]="!noBorder">
+  <span class="mr-auto">{{ titleCode | translate }}</span>
+
+  <ng-content select="[before-buttons]"></ng-content>
+
+  @if (!readOnly) {
+    <a *ifToken="token" [routerLink]="link" class="btn btn-sm btn-{{type}} btn-secondary">{{ (labelCode || type) | translate }}</a>
+  }
+</div>

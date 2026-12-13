@@ -1,0 +1,55 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page [h2]="pageTitle" [breadcrumbs]="breadcrumbs">
+
+  <ng-container left-menu-content>
+    <div class="d-flex flex-column">
+
+      <div class="menu-heading mt-3 mb-3">{{ 'action' | translate }}</div>
+      @if (!state.readonly) {
+        <app-edit-buttons [hideCancelButton]="state.isCreate" [disabled]="disabled['editButtons'] | async" [dirty]="state.dirty"
+        (submit)="submitEdit()" (cancel)="cancelEdit()" (reset)="resetEdit()" [confirmDirtyCancel]="true"></app-edit-buttons>
+      }
+
+      @if (state.readonly) {
+        <app-action-buttons [meta]="$safeNavigationMigration(state.form?._meta)" (actionClick)="store.workflowAction($event)"></app-action-buttons>
+        @if (state.readonly) {
+          <button [disabled]="disabled['edit'] | async" type="button" class="btn btn-menu btn-secondary" title="{{ 'edit' | translate }}"
+          (click)="edit()">{{ 'edit' | translate }}</button>
+        }
+      }
+
+    </div>
+  </ng-container>
+
+  <form [formValue]="state.form" (formValueChange)="store.updateForm($event)" novalidate autocomplete="off">
+
+    <div class="row">
+      <field labelCode="code" class="col-6">
+        <input [disabled]="disabled['notCreate'] | async" ngModel name="code" pattern="^[A-Z0-9_-]+$"
+          [validationMessages]="{'pattern':'Input should contain only characters: A-Z0-9_-'}" required>
+      </field>
+
+      <ng-container ngModelGroup="workflow">
+        <field labelCode="status" class="col-6" ngModelGroup="state">
+          <input ngModel name="name" readonly>
+        </field>
+      </ng-container>
+
+      <field labelCode="name" class="col-6">
+        <input [disabled]="disabled['readonly'] | async" ngModel name="name" required>
+      </field>
+
+      <field labelCode="group" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="hitlReasonGroup" enumName="polyContextHitlReasonGroup" required></ng-select>
+      </field>
+    </div>
+
+    <div class="row">
+      <field labelCode="description" class="col-12 field-description">
+        <textarea [disabled]="disabled['readonly'] | async" ngModel name="description" required></textarea>
+      </field>
+    </div>
+
+  </form>
+
+</app-page>

@@ -1,0 +1,16 @@
+<div class="input-group">
+  <ng-content></ng-content>
+
+  @if (clearBtn) {
+    <div class="input-group-append">
+      <button class="btn btn-primary btn-icon" type="button" [disabled]="disabled" (click)="fileClear.emit()">clear</button>
+    </div>
+  }
+
+  <div class="input-group-append">
+    <label>
+      <input [disabled]="disabled" class="d-none" type="file" [accept]="accept" (change)="changeInternal($event)" required [multiple]="multiple">
+      <div class="btn btn-primary btn-icon" [class.disabled]="disabled">upload</div>
+    </label>
+  </div>
+</div>

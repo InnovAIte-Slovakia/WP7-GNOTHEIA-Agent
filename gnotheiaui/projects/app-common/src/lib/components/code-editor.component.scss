@@ -1,0 +1,15 @@
+@import "projects/app-common/src/styles/variables";
+
+.editor-container {
+  border: 1px solid #ddd;
+  height: 100%;
+  background: white;
+}
+:host ::ng-deep .cm-editor {
+  height: 100%;
+}
+// :host ::ng-deep .cm-scroller {
+// }
+.editor-container.disabled {
+  background-color: $input-disabled-bg;
+}

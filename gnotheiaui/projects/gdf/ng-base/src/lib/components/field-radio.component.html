@@ -1,0 +1,10 @@
+<div class="custom-control custom-radio">
+  <ng-content></ng-content>
+  <label [for]="id" class="custom-control-label">&#8203;</label>
+  <label [for]="id" class="radio-label" [attr.title]="labelAsTitle ? (label ? label : (labelCode | translate)) : null">
+    <ng-content select="[radio-label]"></ng-content>
+    @if (label || labelCode) {
+      {{ (label ? label : (labelCode | translate)) }}
+    }
+  </label>
+</div>

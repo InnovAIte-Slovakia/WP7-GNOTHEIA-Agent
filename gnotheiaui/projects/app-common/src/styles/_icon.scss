@@ -1,0 +1,12 @@
+@import "material-symbols/outlined"; // import, so it can be extended
+
+.icon {
+  @include icon(22px);
+}
+
+// for left menu tree // extend there does not work
+.toggle-children-placeholder,
+.toggle-children {
+  @extend .icon;
+  font-size: 18px;
+}

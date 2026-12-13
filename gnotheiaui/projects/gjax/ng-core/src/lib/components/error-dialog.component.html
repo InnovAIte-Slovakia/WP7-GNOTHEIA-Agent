@@ -1,0 +1,57 @@
+<div class="modal fade" bsModal #staticModal="bs-modal" [config]="dialogConfig" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog error">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h4 class="modal-title pull-left" [class.text-danger]="!error?.isWarning" [class.text-warning]="error?.isWarning">{{ title }}</h4>
+        @if (closable) {
+          <button type="button" class="close pull-right" aria-label="Close" (click)="dismissed.emit()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        }
+      </div>
+
+      <div class="modal-body">
+        @if (error) {
+          <div>
+            @for (appError of error.userErrorStack; track appError) {
+              <div>
+                @if (appError.isUser) {
+                  {{ getMessage(appError) }}
+                } @else {
+                  {{ 'internalError' | translate }}
+                }
+              </div>
+            }
+          </div>
+        }
+        @if (error?.isFatal) {
+          <p class="fatal">{{ 'errNonRecoverableSupplementaryText' | translate }}</p>
+        }
+        @if (reportVisible) {
+          <h5 class="text-primary">{{ 'errorReport' | translate }}</h5>
+        }
+        @if (reportVisible) {
+          <div>
+            <pre>{{ serializedError }}</pre>
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        @if (!error?.isWarning) {
+          <button type="button" class="btn btn-outline-primary" (click)="toggleReport()">{{ 'errorReport' | translate }}</button>
+        }
+        @if (!error?.isWarning) {
+          <button type="button" class="btn btn-outline-primary" (click)="downloadReport()">{{ 'downloadReport' | translate }}</button>
+        }
+        <button type="button" class="btn" [class.btn-outline-primary]="error?.isFatal" [class.btn-primary]="!error?.isFatal" (click)="dismissed.emit()">{{
+        'close' | translate }}</button>
+        @if (error?.isFatal) {
+          <button type="button" class="btn btn-primary" (click)="reload()">{{ 'reloadPage' | translate }}</button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

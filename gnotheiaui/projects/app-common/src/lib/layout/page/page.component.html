@@ -1,0 +1,46 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div class="d-flex flex-column h-100 position-relative">
+
+  <div class="page-title-wrapper mx-2">
+    @if (!breadcrumbs?.length && h2) {
+      <h2>{{ h2 }}</h2>
+    }
+
+    @if (breadcrumbs?.length) {
+      <h2 class="breadcrumbs">
+        @for (item of breadcrumbs; track item; let last = $last) {
+          @if (item.url) {
+            <a [routerLink]="item.url" [queryParams]="item.queryParams" [class.last]="last">{{ item.label | translate}}</a>
+          }
+          @if (!item.url) {
+            <span [class.last]="last">{{ item.label | translate}}</span>
+          }
+          @if (!last) {
+            <span class="sep">/</span>
+          }
+        }
+      </h2>
+    }
+
+    @if (h3) {
+      <h3>{{ h3 }}</h3>
+    }
+  </div>
+
+  <div class="d-flex flex-row flex-grow-1 body-wrapper">
+
+    @if (!hideLeftMenu) {
+      <div class="left-menu-scroll" (scroll)="positionBsComponents()">
+        <div class="left-menu-wrapper">
+          <ng-content select="[left-menu-content]">
+          </ng-content>
+        </div>
+      </div>
+    }
+
+    <div class="scroll-area flex-grow-1" [class.tabbed]="tabbedScreen" (scroll)="positionBsComponents()">
+      <ng-content></ng-content>
+    </div>
+  </div>
+
+</div>

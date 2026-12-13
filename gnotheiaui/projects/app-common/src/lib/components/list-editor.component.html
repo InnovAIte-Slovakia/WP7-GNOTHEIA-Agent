@@ -1,0 +1,50 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div [class.disabled]="disabled">
+  <div class="{{labelClass}}">@if (labelCode) {
+    <label for="">{{ labelCode | translate }}</label>
+  }</div>
+
+  <div class="{{fieldClass}}">
+    @for (item of items; track $index) {
+      <div class="d-flex justify-content-center">
+        @if (type === 'text') {
+          <field>
+            <input class="form-control" [(ngModel)]="items[$index]" (ngModelChange)="handleInput()" (blur)="onTouched()" [disabled]="disabled"
+              [required]="required" />
+          </field>
+        }
+        @if (type === 'datetime') {
+          <field>
+            <input class="form-control" [(ngModel)]="items[$index]" (ngModelChange)="handleInput()" (blur)="onTouched()" [disabled]="disabled" [required]="required"
+              dateTimeControl validDateTime />
+          </field>
+        }
+        @if (type === 'email') {
+          <field>
+            <input class="form-control" [(ngModel)]="items[$index]" (ngModelChange)="handleInput()" (blur)="onTouched()" [disabled]="disabled" [required]="required"
+              validEmail />
+          </field>
+        }
+        @if (type === 'select') {
+          <field>
+            <ng-select ngModel [(ngModel)]="items[$index]" [enumName]="ngSelectEnumName" (ngModelChange)="handleInput()" (blur)="onTouched()" [disabled]="disabled"
+            [required]="required" required></ng-select>
+          </field>
+        }
+        @if (!disabled) {
+          <button (click)="removeItem($index)" class="btn btn-icon btn-sm btn-secondary" [disabled]="disabled"
+          title="{{ 'remove' | translate }}">delete</button>
+        }
+      </div>
+      } @empty {
+      @if (showEmptyControl) {
+        <input class="form-control" value="" disabled />
+      }
+    }
+    <div class="d-flex justify-content-end">
+      @if (!disabled) {
+        <button (click)="addItem()" class="btn btn-icon btn-sm btn-secondary" [disabled]="disabled" title="{{ 'add' | translate }}">add</button>
+      }
+    </div>
+  </div>
+</div>

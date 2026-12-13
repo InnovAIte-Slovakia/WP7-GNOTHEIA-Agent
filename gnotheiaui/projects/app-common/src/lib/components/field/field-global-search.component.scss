@@ -1,0 +1,151 @@
+@import "projects/app-common/src/styles/variables";
+
+:host {
+  display: contents;
+
+  ::ng-deep {
+    .invalid-feedback {
+      display: none;
+    }
+
+    field.global-search-field {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+
+      .field-label {
+        display: none;
+      }
+
+      .field-content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        position: relative;
+
+        & > div {
+          width: 98%;
+          position: relative;
+        }
+      }
+    }
+  }
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: rgba(73, 65, 106, 0.15);
+  border: 1px solid rgba(197, 190, 230, 0.35);
+  border-radius: 5px;
+  height: 45px;
+  padding: 0 14px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+
+  &:focus-within {
+    border-color: rgba(197, 190, 230, 0.6);
+    background: rgba(73, 65, 106, 0.25);
+  }
+
+  .search-icon {
+    color: rgba(197, 190, 230, 0.75);
+    font-size: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+    line-height: 1;
+    margin-right: 10px;
+    user-select: none;
+
+    &:hover {
+      color: $dark-theme-text-primary;
+    }
+  }
+
+  input,
+  input.form-control,
+  input.form-control-sm {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    color: #c5bee6;
+    font-size: 14px;
+    padding: 8px 0;
+    border-radius: 0;
+
+    &::placeholder {
+      color: rgba(197, 190, 230, 0.65);
+    }
+
+    &:focus,
+    &:focus.form-control,
+    &:focus.form-control-sm {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+  }
+}
+
+.item-title {
+  padding: 8px 12px 5px;
+  color: rgba(197, 190, 221, 0.6);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.item-loading,
+.item-error,
+.item-empty,
+.item-link {
+  white-space: nowrap;
+  padding: 5px 20px;
+}
+
+.item-loading,
+.item-empty,
+.has-more {
+  font-style: italic;
+}
+
+.item-link {
+  display: block;
+  text-decoration: none;
+  color: $dark-theme-text-primary;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &.selected {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+}
+
+.item-error {
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  margin-left: 3px;
+  background: #1f1b2d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  color: $dark-theme-text-primary;
+}
+
+.dropdown-menu {
+  overflow-y: auto;
+}
+
+.error-item {
+  white-space: nowrap;
+  padding: 5px 10px;
+}

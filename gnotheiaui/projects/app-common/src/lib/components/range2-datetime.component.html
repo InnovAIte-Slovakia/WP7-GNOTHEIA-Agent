@@ -1,0 +1,18 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div class="input-group">
+  <input #from name="datOd" type="text" class="form-control date-from" ngModel [name]="nameFrom" [title]="titleFrom | translate" dateTimeControl validDateTime
+    [disabled]="disabled" [required]="requiredFrom" [placeholder]="placeholderFrom" [bsConfig]="bsConfig" [class.form-control-sm]="sm" [minDate]="minDate"
+    [maxDate]="maxDate">
+
+  <input class="form-control range" [attr.id]="htmlId" rangeDaterangepicker [ngModel]="'-'" ngModelStandalone type="button"
+    [disabled]="disabled || rangePickerDisabled" (bsValueChange)="bsValueChange($event)" [bsConfig]="bsConfigRange" [bsValue]="null"
+    [placement]="rangePickerPlacement" [class.form-control-sm]="sm">
+
+  <input #to name="datDo" type="text" class="form-control date-to" ngModel [name]="nameTo" [title]="titleTo | translate" dateTimeControl validDateTime
+    [disabled]="disabled" [required]="requiredTo" [placeholder]="placeholderTo" [bsConfig]="bsConfig" [class.form-control-sm]="sm" [minDate]="minDate"
+    [maxDate]="maxDate">
+</div>
+
+@if (hasError) {
+  <div class="invalid-feedback form-text">{{errorMessage}}</div>
+}

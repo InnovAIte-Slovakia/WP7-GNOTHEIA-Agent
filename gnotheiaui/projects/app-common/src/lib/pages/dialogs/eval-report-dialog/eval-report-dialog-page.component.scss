@@ -1,0 +1,122 @@
+// Evaluation report dialog — evaluation history grid "VIEW" button
+// (prototype: claim-detail.html #documentPreviewModal)
+// px values — app root font is 13px, prototype is designed at 16px (rem × 16)
+// Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4-flash
+
+$eval-report-text: #edecf0;
+$eval-report-body-text: #c4bee3;
+$eval-report-border: #38324f;
+$eval-report-white: #ffffff;
+$eval-report-green: #4ade80;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.eval-report {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.eval-report-ctx-bar {
+  flex-shrink: 0;
+  padding: 10px 24px;
+  background-color: #1b1827;
+  border-bottom: 1px solid $eval-report-border;
+  color: $eval-report-body-text;
+  font-size: 13.12px;
+  line-height: 1.4;
+
+  b {
+    color: $eval-report-white;
+    font-weight: 600;
+  }
+}
+
+.eval-report-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px 24px 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.eval-report-prompt-t {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  background-color: #16131f;
+  border: 1px solid $eval-report-border;
+  border-radius: 6px;
+  color: $eval-report-body-text;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.48px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+// ── Footer (prototype .modal-footer) ──────────────────────────────
+.eval-report-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  background-color: #1e1b2e;
+  border-top: 1px solid #49416a;
+}
+
+.eval-report-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  background-color: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: $eval-report-text;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14.4px;
+  line-height: 1rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  .icon {
+    font-size: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: #5b5185;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.eval-report-btn-dark {
+  background-color: rgba(91, 81, 133, 0.7);
+  border: 1px solid #584e80;
+
+  &:hover:not(:disabled) {
+    background-color: #5b5185;
+  }
+}
+
+.eval-report-btn-copied {
+  border-color: #16a34a;
+  color: $eval-report-green;
+}

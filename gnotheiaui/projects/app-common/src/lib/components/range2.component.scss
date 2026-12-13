@@ -1,0 +1,24 @@
+@import "projects/app-common/src/styles/variables";
+
+.date-from {
+  margin-right: 0;
+}
+.date-to {
+  margin-left: -1px;
+}
+
+:host {
+  min-width: 230px;
+  display: inline-block;
+}
+
+.range {
+  margin-left: -1px;
+  margin-right: 0;
+  width: 20px;
+  max-width: 20px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  background-color: $input-disabled-bg;
+}

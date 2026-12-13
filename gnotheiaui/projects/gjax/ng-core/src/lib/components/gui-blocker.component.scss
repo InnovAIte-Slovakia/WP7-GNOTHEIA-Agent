@@ -1,0 +1,38 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/transition";
+
+::ng-deep ngui-overlay {
+  background: none !important;
+  cursor: wait;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  z-index: 1045; // 45 is betwee modal background and dialog itslef  (and over navbar fixed)
+  height: 3px;
+  border-radius: 0;
+  width: 100%;
+  background: none;
+  opacity: 0;
+  @include transition(opacity 0.4s linear 0.4s);
+
+  .progress-bar {
+    background: #3d88d6;
+    @include transition(none);
+  }
+
+  &.loading {
+    opacity: 1;
+    @include transition(none);
+  }
+
+  &.loading-start .progress-bar {
+    @include transition(none);
+  }
+
+  &.loading .progress-bar {
+    @include transition(width 0.4s ease-out 0s);
+  }
+}

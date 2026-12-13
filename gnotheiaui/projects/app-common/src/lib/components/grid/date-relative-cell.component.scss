@@ -1,0 +1,18 @@
+@import "projects/app-common/src/styles/variables";
+
+$pc-up-blue: #9cbdff;
+$pc-low: rgba(197, 190, 230, 0.4);
+
+.pc-doc-up {
+  color: $pc-up-blue;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.pc-low-data {
+  color: $pc-low;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}

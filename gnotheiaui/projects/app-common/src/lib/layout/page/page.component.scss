@@ -1,0 +1,82 @@
+@import "projects/app-common/src/styles/variables";
+
+.scroll-area:not(.tabbed) {
+  overflow-y: auto;
+  background-color: transparent;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.scroll-area {
+  min-width: 0; // otherwise wrapped content (eg. tabbs) breaks this layout
+}
+
+.page-title-wrapper {
+  min-height: 70px; // to display space while loading title or breadcrumb
+}
+
+h2 {
+  align-items: center;
+
+  color: $dark-theme-text-primary;
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 400;
+
+  margin: 20px 0;
+}
+
+.breadcrumbs {
+  a {
+    text-decoration: none;
+    color: $dark-theme-text-muted;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  a,
+  span {
+    &:not(.last) {
+      font-weight: 300;
+    }
+  }
+}
+
+.left-menu-scroll {
+  min-width: 250px;
+  max-width: 250px;
+  overflow-y: auto;
+}
+
+.left-menu-wrapper {
+  width: 230px;
+
+  ::ng-deep .ng-select {
+    background-color: $dark-theme-bg;
+  }
+}
+
+.body-wrapper {
+  overflow: hidden;
+}
+
+:host {
+  outline: none;
+}
+
+.modal :host {
+  h2 {
+    display: none;
+  }
+
+  .page-title-wrapper {
+    min-height: auto;
+  }
+
+  ::ng-deep .content-wrapper {
+    margin: 0;
+    box-shadow: none;
+  }
+}

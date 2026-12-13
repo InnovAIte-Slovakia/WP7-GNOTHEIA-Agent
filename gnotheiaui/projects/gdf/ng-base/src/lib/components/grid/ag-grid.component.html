@@ -1,0 +1,86 @@
+@if (paging && pagingAbove) {
+  <grid-pager [currentPage]="paging.currentPage" [pageSize]="paging.pageSize" [recordsCount]="paging.recordsCount"
+    [showSelectedCount]="showSelectedCount" [selectedCount]="selectedCount" [pageSizes]="pageSizes" (pageChange)="pageChange.emit($event)"
+    (loadRecordsCount)="loadRecordsCount.emit()" (pageSizeChange)="pageSizeChange.emit($event)">
+  </grid-pager>
+}
+
+<ng-content select="[ag-grid-above]"></ng-content>
+
+<div [class.flex-grow-1]="flexGrow1" class="spoiler-wrapper">
+  <ag-grid-angular #agGrid [style.height]="flexGrow1 ? '100%' : 'auto'" [rowSelection]="rowSelection || customGridOptions?.rowSelection || 'single'"
+    class="ag-theme-{{theme}}" [rowData]="rowData || EMPTY_ARR" [columnDefs]="columnsDefinition" [gridOptions]="gridOptions" [rowDragManaged]="true"
+    (gridReady)="onGridReady($event)" (selectionChanged)="selectionChangedInternal($event)" (sortChanged)="sortChangedInternal.emit($event)"
+    (rowSelected)="rowSelected.emit($event)" (rowDoubleClicked)="rowDoubleClicked.emit($event)" (modelUpdated)="modelUpdated.emit($event)"
+    (columnResized)="onColumnResized($event)">
+  </ag-grid-angular>
+  @if (!hideGridSettings) {
+    <span class="spoiler">
+      <span #popover [popover]="popTemplate" popoverTitle="{{ 'settings' | translate }} {{ hasSavedSetting ? ('msgGridSettinsSaved' | translate) : ''}}"
+      [outsideClick]="true" placement="left" class="icon settings-btn" [container]="'body'">settings</span>
+    </span>
+  }
+</div>
+
+<div #afterGridPlaceHolder></div>
+<!--to inject footer row (eg. addNew button)-->
+
+<ng-content select="[ag-grid-below]"></ng-content>
+
+<div class="d-flex">
+  @if (paging && pagingBelow) {
+    <grid-pager [currentPage]="paging.currentPage" [pageSize]="paging.pageSize" [recordsCount]="paging.recordsCount"
+      [showSelectedCount]="showSelectedCount" [selectedCount]="selectedCount" [pageSizes]="pageSizes" (pageChange)="pageChange.emit($event)"
+      (loadRecordsCount)="loadRecordsCount.emit()" (pageSizeChange)="pageSizeChange.emit($event)">
+    </grid-pager>
+  }
+
+
+  <ng-template #popTemplate>
+    <div style="width:500px">
+      <div class="row mx-0">
+        <button class="btn btn-light btn-sm mt-2 btn-popover" (click)="saveState()"> {{ 'saveGridSettings' | translate}}</button>
+        <button class="btn btn-light btn-sm mt-2 btn-popover" (click)="resetCurrentChanges()" [disabled]="!hasSavedSetting"> {{ 'resetCurrentChanges' |
+        translate}}</button>
+        <button class="btn btn-light btn-sm mt-2 btn-popover" (click)="restoreOriginalState()"> {{ 'restoreOriginalSettings' | translate }}</button>
+        <span class="px-2 mb-1 mt-2">{{ 'settingsSavingInfo' | translate }}</span>
+      </div>
+      <hr class="my-3">
+      <div class="row mx-0">
+        @if (hasExport) {
+          <button class="btn btn-light btn-sm btn-popover" (click)="exportData()">{{ 'exportGrid' | translate }}</button>
+        }
+      </div>
+      <hr class="mt-3 mb-2">
+      <!-- <div class="flex-row flex-wrap">
+      <field-chb *ngFor="let zmluva of state.zmluvyEnum; let i = index" [labelCode]="zmluva.name" style="width:280px">
+        <input type="checkbox" [ngModel]="state.zmluvy[zmluva.code]" [ngModelOptions]="{standalone:true}" (click)="onZmluvaPick($event, zmluva.code)"
+          [disabled]="state.readOnly || (zmluvaDisabled$[zmluva.code] | async)">
+        </field-chb>
+      </div> -->
+
+      <div class="row">
+        @for (col of columnsOptions; track col; let i = $index) {
+          @if (!columnsDefinition[i].lockVisible) {
+            <div class="col-6">
+              <span class="custom-control custom-checkbox">
+                <input class="custom-control-input" id="col_{{idPrefix}}_{{col.colId}}" type="checkbox" [checked]="isHide(col.colId)"
+                  (change)="changeChb($event, col)">
+                  <label for="col_{{idPrefix}}_{{col.colId}}" class="custom-control-label">&#8203;</label>
+                  <label for="col_{{idPrefix}}_{{col.colId}}" class="chb-label" [title]="getColumnLabel(columnsOptions[i].colId)">
+                    <span class="grid-settings-chb-label">{{getColumnLabel(columnsOptions[i].colId)}}</span>
+                  </label>
+                </span>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+    </ng-template>
+
+
+    <div class="ml-auto mt-3 mr-1">
+      <ng-content select="[right-buttons]"></ng-content>
+    </div>
+  </div>

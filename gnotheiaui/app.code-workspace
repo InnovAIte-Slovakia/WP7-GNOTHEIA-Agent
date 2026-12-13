@@ -1,0 +1,38 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+  "settings": {
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "js/ts.implicitProjectConfig.experimentalDecorators": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "html.format.wrapLineLength": 160,
+    "js/ts.tsdk.path": "node_modules/typescript/lib"
+  },
+  "extensions": {
+    // See https://go.microsoft.com/fwlink/?LinkId=827846 to learn about workspace recommendations.
+    // Extension identifier format: ${publisher}.${name}. Example: vscode.csharp
+
+    // List of extensions which should be recommended for users of this workspace.
+    "recommendations": [
+      "adros1.ng-copy-structure",
+      "bhughes339.replacerules",
+      "dbaeumer.vscode-eslint",
+      "angular.ng-template",
+      "EditorConfig.EditorConfig",
+      "tobermory.es6-string-html",
+      "waderyan.gitblame",
+      "esbenp.prettier-vscode",
+      "syler.sass-indented",
+      "sibiraj-s.vscode-scss-formatter",
+      "rbbit.typescript-hero",
+      "redhat.vscode-xml"
+    ],
+    // List of extensions recommended by VS Code that should not be recommended for users of this workspace.
+    "unwantedRecommendations": ["ms-vscode.vscode-typescript-tslint-plugin"]
+  }
+}

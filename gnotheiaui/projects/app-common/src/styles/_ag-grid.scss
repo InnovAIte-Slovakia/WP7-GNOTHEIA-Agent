@@ -1,0 +1,521 @@
+// Common bug with SASS, path to the icons needs to be re-adjusted
+@use "ag-grid-community/styles" as ag;
+
+@import "variables";
+
+// ========= common for both theme ===========
+ag-grid-angular {
+  .ag-layout-auto-height .ag-row-last {
+    border-bottom: 0;
+  }
+
+  .ag-ltr .ag-cell:last-child {
+    border-right: 0;
+  }
+
+  .ag-root-wrapper {
+    border-radius: 5px;
+  }
+}
+
+/////////////////// BALHAM THEME OVERRIDE ///////////////////
+
+@include ag.grid-styles(
+  (
+    theme: balham,
+    borders: 1px solid,
+    border-color: rgba(73, 65, 106, 0.4),
+    border-radius: 0,
+    background-color: transparent,
+    header-background-color: rgba(40, 36, 58, 0.85),
+    odd-row-background-color: transparent,
+    cell-horizontal-border: solid rgba(73, 65, 106, 0.3),
+    selected-row-background-color: rgba(73, 65, 106, 0.3),
+    row-hover-color: rgba(73, 65, 106, 0.2),
+    row-height: 35px,
+    header-height: 35px,
+    font-size: 13px,
+    data-color: $dark-theme-text-primary,
+    header-foreground-color: $dark-theme-text-muted,
+    header-column-separator-height: 100%,
+    header-column-separator-color: rgba(73, 65, 106, 0.4),
+    checkbox-background-color: rgba(73, 65, 106, 0.3),
+    checkbox-checked-color: $dark-theme-accent,
+    checkbox-unchecked-color: $dark-theme-text-muted,
+    checkbox-indeterminate-color: $dark-theme-accent,
+    icon-font-family: agGridMaterial
+  )
+);
+
+.ag-theme-balham {
+  margin: 5px 2.5px; // 2.5 to be aligned with for controls; 5px - same as table
+
+  --ag-border-color: #{rgba(73, 65, 106, 0.4)};
+  --ag-row-border-color: #{rgba(73, 65, 106, 0.3)};
+  --ag-header-column-separator-color: #{rgba(73, 65, 106, 0.4)};
+
+  .ag-root-wrapper {
+    border-color: rgba(73, 65, 106, 0.4);
+    background: transparent;
+  }
+
+  .ag-row {
+    background-color: transparent !important;
+    border-color: rgba(73, 65, 106, 0.3);
+
+    &:hover {
+      box-shadow: none !important;
+      background-color: rgba(73, 65, 106, 0.2) !important;
+    }
+  }
+
+  .ag-cell,
+  .ag-cell-value {
+    color: $dark-theme-text-primary;
+  }
+
+  .ag-cell a {
+    color: $dark-theme-text-primary;
+    text-decoration: none;
+  }
+
+  .ag-header {
+    border-bottom-color: rgba(73, 65, 106, 0.4);
+  }
+
+  .ag-paging-panel {
+    color: $dark-theme-text-muted;
+    border-top-color: rgba(73, 65, 106, 0.4);
+  }
+
+  .ag-layout-auto-height .ag-center-cols-viewport,
+  .ag-layout-auto-height .ag-center-cols-container,
+  .ag-layout-print .ag-center-cols-viewport,
+  .ag-layout-print .ag-center-cols-container {
+    min-height: 30px;
+  }
+
+  .ag-header-row {
+    font-weight: normal;
+  }
+}
+
+/////////////////// DARK PROTO THEME — global overrides ///////////////////
+
+.ag-theme-balham {
+  // Icon glyphs (sort arrows, filters, paging, menu) resolve to the balham
+  // default icon colour (#000) and are unreadable on the dark header/panels.
+  // Tie them to the light theme text colour so sorting arrows stay visible.
+  // Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+  --ag-icon-font-color: #c5bee6;
+
+  // Root wrapper — no extra border on top of the card's own border
+  .ag-root-wrapper {
+    background-color: transparent;
+    border: none;
+  }
+
+  // Header row — page-body bg so it looks like a section header
+  .ag-header {
+    background-color: #28243a;
+    border-bottom: none;
+    min-height: 44px !important;
+  }
+
+  .ag-header-row {
+    height: 44px !important;
+  }
+
+  // ag-grid 36 renders the header inside a sticky wrapper whose height is driven
+  // by the JS-set `--ag-internal-header-rows-height` (theme header-height 35px +
+  // 1px border). The design forces the header itself to 44px above, so the
+  // wrapper stayed 36px and the body/first row slid 8px up under the header.
+  // Match the wrapper to the painted header height so rows start below it.
+  // Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+  .ag-grid-viewport {
+    --ag-internal-header-rows-height: 44px !important;
+  }
+
+  .ag-header-cell {
+    padding: 0 15px;
+  }
+
+  .ag-header-cell-label {
+    color: #c5bee6;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  // Sort icons
+  .ag-header-icon {
+    color: rgba(197, 190, 230, 0.5);
+  }
+
+  // Data rows
+  .ag-row {
+    background-color: transparent !important;
+    border-bottom: 1px solid #49416a;
+    color: #ffffff;
+
+    &:hover {
+      box-shadow: none !important;
+      background-color: rgba(73, 65, 106, 0.15) !important;
+    }
+  }
+
+  // AG Grid 36 renders pinned columns as sticky cells inside a single scrolling
+  // container (v32 used separate containers). Legacy themes leave them
+  // transparent, so horizontally scrolled cells show through under the pinned
+  // (e.g. actions) column. Paint them with the card background, which is what
+  // every grid is placed on (`.claims-card`, `.pc-card`).
+  // Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+  .ag-row > .ag-grid-pinned-left-cells,
+  .ag-row > .ag-grid-pinned-right-cells {
+    background-color: $dark-theme-card-bg !important;
+  }
+
+  .ag-header-row > .ag-grid-pinned-left-cells,
+  .ag-header-row > .ag-grid-pinned-right-cells {
+    background-color: #28243a !important;
+  }
+
+  // Cells — white, bold, 14px, flex-aligned
+  .ag-cell {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    line-height: 51px;
+  }
+
+  // Without min-width: 0 the wrapper is sized by its content, so a long value
+  // spills over the neighbouring column when the window narrows instead of
+  // being clipped inside its own cell.
+  .ag-cell > .ag-cell-wrapper {
+    min-width: 0;
+  }
+
+  // The value stays a block box (not flex): text-overflow: ellipsis only
+  // applies to block containers, so long values get an ellipsis inside the
+  // cell. Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model
+  // gti-litellm/deepseek-v4.1-flash
+  .ag-cell-value {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    padding: 0 15px;
+    line-height: 51px;
+  }
+
+  // ag-grid 36 stretches the wrapper of a wrapText cell that uses the normal row
+  // height (`.ag-cell-wrap-text:not(.ag-cell-auto-height) .ag-cell-wrapper
+  // { align-items: normal; height: 100% }`), pushing multi-line values to the top
+  // of the row. ag-grid 32 (pre-Angular 22) kept the wrapper at content height and
+  // vertically centered it. Restore that so wrapped text lines up with the
+  // vertically centered badges/buttons in the same row.
+  // Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+  .ag-cell.ag-cell-wrap-text:not(.ag-cell-auto-height) .ag-cell-wrapper {
+    align-items: center;
+    height: auto;
+  }
+
+  .ag-cell.ag-cell-wrap-text:not(.ag-cell-auto-height) .ag-cell-wrapper .ag-cell-value {
+    height: auto;
+  }
+
+  .ag-cell a {
+    color: #c5bee6;
+    text-decoration: none;
+  }
+
+  // Badge cells
+  .cell-badge {
+    display: flex;
+    align-items: center;
+  }
+
+  // Status pill badge cell — prototype STATUS column badge sits on the right edge
+  // Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/qwen3.8-flash-next
+  .cell-badge-right {
+    justify-content: flex-end;
+  }
+
+  // Date cell with clock icon
+  .cell-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c5bee6;
+    font-weight: 400;
+  }
+
+  // Detail link button cell
+  .cell-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+
+    &,
+    *,
+    a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      margin: 0;
+    }
+  }
+
+  // Right aligned button cell — prototype VIEW column (documents table)
+  // Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4-flash
+  .cell-btn.cell-btn-right {
+    justify-content: flex-end;
+  }
+
+  .pc-header-right .ag-header-cell-label {
+    justify-content: flex-end;
+  }
+
+  // Regular (non emphasized) cell text — prototype document type column
+  .cell-regular,
+  .cell-regular .ag-cell-value {
+    font-weight: 400;
+  }
+
+  // Paging panel
+  .ag-paging-panel {
+    color: rgba(197, 190, 230, 0.6);
+    border-top-color: #49416a;
+  }
+}
+
+/////////////////// CUSTOM THEME ///////////////////
+
+.ag-theme-balham.custom {
+  margin: 5px 2.5px; // 2.5 to be aligned with for controls; 5px - same as table
+  background-color: $dark-theme-card-bg;
+  border-radius: 5px;
+  padding: 10px 20px 20px;
+  --ag-borders: none;
+  --ag-background-color: transparent;
+  --ag-header-background-color: transparent;
+  --ag-odd-row-background-color: transparent;
+  --ag-row-hover-color: transparent;
+  --ag-cell-horizontal-border: none;
+  --ag-header-column-separator-display: none;
+  --ag-selected-row-background-color: transparent;
+  --ag-row-border-style: none;
+
+  --ag-row-height: 44px !important;
+  --ag-line-height: 38px !important;
+
+  .ag-row:hover,
+  .ag-row-selected {
+    box-shadow: none;
+
+    .ag-cell-wrapper {
+      box-shadow: inset 0 0 0 40px rgba(73, 65, 106, 0.25);
+    }
+  }
+
+  .ag-body-viewport {
+    .ag-cell {
+      padding: 2px;
+      border: 0;
+
+      .ag-cell-wrapper {
+        background-color: rgba(40, 36, 58, 0.6);
+        border: 1px solid rgba(73, 65, 106, 0.35);
+        padding: 0 10px;
+      }
+
+      &:first-child .ag-cell-wrapper {
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+      }
+
+      &:last-child .ag-cell-wrapper {
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+      }
+
+      .ag-cell-value {
+        min-height: 38px;
+      }
+    }
+  }
+}
+
+.cell-flex {
+  border-left: 0 !important;
+}
+
+.ag-overlay-no-rows-wrapper.ag-layout-auto-height {
+  padding-top: 35px;
+}
+
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+.ag-overlay-no-rows-wrapper {
+  color: $dark-theme-text-primary;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ag-overlay-loading-wrapper {
+  .ag-overlay-loading-center {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: $dark-theme-text-primary;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: $dark-theme-card-bg;
+    border: 1px solid rgba(73, 65, 106, 0.4);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    padding: 14px 18px;
+
+    // ag-grid 36 already renders its own (non-animated) `.ag-loading-icon`
+    // inside the loading overlay. Hide it so only the animated spinner below
+    // is shown, instead of two loading icons at once.
+    .ag-loading-icon {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border: 2px solid $dark-theme-text-muted;
+      border-top-color: $dark-theme-accent;
+      border-radius: 50%;
+      animation: kilo-grid-spin 0.8s linear infinite;
+    }
+  }
+}
+
+@keyframes kilo-grid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.not-valid {
+  background-color: rgba(224, 90, 90, 0.15) !important;
+}
+
+[ref="eLeftSpacer"],
+[ref="eRightSpacer"] {
+  visibility: hidden;
+}
+
+.ag-cell-editor .ng-invalid {
+  background-color: rgba(224, 90, 90, 0.2);
+}
+
+[ag-grid-above],
+[ag-grid-below] {
+  margin-top: 10px;
+  margin-bottom: 10px;
+
+  date-pager {
+    margin-top: 0 !important;
+  }
+}
+
+.row-err {
+  background-color: rgba(224, 90, 90, 0.15) !important;
+}
+
+.cell-err {
+  // background-color: #ffe1e5;
+  color: #e3726e;
+}
+
+.ag-body-horizontal-scroll .ag-horizontal-right-spacer:not(.ag-scroller-corner) {
+  border-left: none !important;
+}
+
+/////////////////// GRID SETTINGS POPOVER ///////////////////
+
+// The grid settings popover is rendered into <body> (container="body") and its
+// trigger lives in the @gdf/ng-base submodule, so it is themed from global
+// styles here instead of the component stylesheet.
+// It is also the only popover in the app (the modal's popoverRef is unused),
+// therefore a plain `.popover` selector is enough — no extra hook is needed.
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+.popover {
+  background-color: $dark-theme-card-bg;
+  border-color: $dark-theme-search-border;
+  color: $dark-theme-text-primary;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  .popover-title,
+  .popover-header {
+    background-color: $dark-theme-bg;
+    border-bottom: 1px solid $dark-theme-header-border;
+    color: $dark-theme-text-primary;
+    text-align: center;
+  }
+
+  .popover-content,
+  .popover-body {
+    color: $dark-theme-text-primary;
+  }
+
+  // Arrow inherits the popover body/border colour per placement
+  &.bs-popover-left > .arrow::after {
+    border-left-color: $dark-theme-card-bg;
+  }
+
+  &.bs-popover-left > .arrow::before {
+    border-left-color: $dark-theme-search-border;
+  }
+
+  &.bs-popover-right > .arrow::after {
+    border-right-color: $dark-theme-card-bg;
+  }
+
+  &.bs-popover-right > .arrow::before {
+    border-right-color: $dark-theme-search-border;
+  }
+
+  &.bs-popover-top > .arrow::after {
+    border-top-color: $dark-theme-card-bg;
+  }
+
+  &.bs-popover-top > .arrow::before {
+    border-top-color: $dark-theme-search-border;
+  }
+
+  &.bs-popover-bottom > .arrow::after {
+    border-bottom-color: $dark-theme-card-bg;
+  }
+
+  &.bs-popover-bottom > .arrow::before {
+    border-bottom-color: $dark-theme-search-border;
+  }
+}
+
+// Column labels inside the settings popover are projected from the submodule
+// template and carry its emulated-encapsulation attribute; beat that selector
+// (2 classes vs 1 class + 1 attribute) from the global stylesheet.
+.popover .custom-control .grid-settings-chb-label {
+  color: $dark-theme-text-primary;
+}
+
+// Settings trigger (gear) button rendered by the submodule grid component.
+.spoiler-wrapper > span.spoiler .icon.settings-btn {
+  background: $dark-theme-btn-bg;
+  border: 1px solid $dark-theme-search-border;
+  color: $dark-theme-text-primary;
+}
+

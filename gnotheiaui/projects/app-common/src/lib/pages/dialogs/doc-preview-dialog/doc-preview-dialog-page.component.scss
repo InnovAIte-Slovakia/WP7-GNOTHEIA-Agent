@@ -1,0 +1,110 @@
+// Document preview dialog — prototype modal body (claim-detail.html #documentPreviewModal)
+// header meta (.red-only), framed document viewer, pinned footer (.modal-footer + .button_gn*)
+// Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4-flash
+
+@import "projects/app-common/src/styles/variables";
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.doc-preview-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+}
+
+.doc-preview-dialog-meta {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: $body-color;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.doc-preview-dialog-sep {
+  color: rgba(197, 190, 230, 0.4);
+}
+
+.doc-preview-dialog-frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #171520;
+  border: 1px solid #49416a;
+  border-radius: 10px;
+  padding: 16px;
+
+  doc-preview {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.doc-preview-dialog-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #49416a;
+}
+
+.doc-preview-dialog-note {
+  color: rgba(197, 190, 230, 0.6);
+  font-size: 0.78rem;
+  line-height: 1rem;
+}
+
+.doc-preview-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// prototype .button_gn_sec.dark / .button_gn
+.doc-preview-dialog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  background-color: rgba(91, 81, 133, 0.7);
+  border: 1px solid #584e80;
+  border-radius: 5px;
+  color: #edecf0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #5b5185;
+  }
+
+  &.doc-preview-dialog-btn-primary {
+    background-color: rgba(238, 59, 118, 0.5);
+    border: 1.5px solid #ee3b76;
+    box-shadow: inset 0 -3px 6px #ffffff14;
+
+    &:hover {
+      background-color: #ee3b76;
+    }
+  }
+}

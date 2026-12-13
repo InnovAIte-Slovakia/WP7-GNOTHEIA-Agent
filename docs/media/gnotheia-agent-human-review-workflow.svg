@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1220"
+   height="760"
+   viewBox="0 0 1220 760"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg37"
+   sodipodi:docname="gnotheia-agent-human-review-workflow.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview37"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.33"
+     inkscape:cx="610.15038"
+     inkscape:cy="380.07519"
+     inkscape:window-width="2560"
+     inkscape:window-height="1292"
+     inkscape:window-x="1512"
+     inkscape:window-y="30"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg37" />
+  <title
+     id="title">GNOTHEIA Agent Human Review Workflow</title>
+  <desc
+     id="desc">Human review workflow from evaluated POLYCONTEXT through evidence inspection, version comparison, HITL feedback, journal recording, and human claim decision.</desc>
+  <defs
+     id="defs1">
+    <marker
+       id="arrow"
+       viewBox="0 0 10 10"
+       refX="9"
+       refY="5"
+       markerWidth="8"
+       markerHeight="8"
+       orient="auto-start-reverse">
+      <path
+         d="M 0 0 L 10 5 L 0 10 z"
+         fill="#000000"
+         id="path1" />
+    </marker>
+    <style
+       id="style1">
+      .title { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 700; fill: #000000; }
+      .subtitle { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 14px; fill: #555555; }
+      .part { fill: #dae8fc; stroke: #6c8ebf; stroke-width: 2; }
+      .det { fill: #d5e8d4; stroke: #82b366; stroke-width: 2; }
+      .ai { fill: #fff2cc; stroke: #d6b656; stroke-width: 2; }
+      .journal { fill: #f8cecc; stroke: #b85450; stroke-width: 2; }
+      .poly { fill: #e1d5e7; stroke: #9673a6; stroke-width: 2; }
+      .label { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; fill: #000000; }
+      .small { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 12px; fill: #222222; }
+      .tiny { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 11px; fill: #444444; }
+      .arrow { stroke: #000000; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #000000; stroke-width: 1.6; fill: none; stroke-dasharray: 5 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect
+     width="1220"
+     height="760"
+     fill="#ffffff"
+     id="rect1" />
+  <text
+     x="610"
+     y="44"
+     text-anchor="middle"
+     class="title"
+     id="text1">GNOTHEIA AGENT HUMAN REVIEW WORKFLOW</text>
+  <text
+     x="610"
+     y="68"
+     text-anchor="middle"
+     class="subtitle"
+     id="text2">Structured review keeps AI-supported assessment inspectable, contestable, and under human claim-decision authority</text>
+  <g
+     transform="translate(35,160)"
+     id="g6">
+    <rect
+       width="200"
+       height="96"
+       class="part"
+       id="rect2" />
+    <text
+       x="100"
+       y="30"
+       text-anchor="middle"
+       class="label"
+       id="text3">EVALUATED</text>
+    <text
+       x="100"
+       y="49"
+       text-anchor="middle"
+       class="label"
+       id="text4">POLYCONTEXT</text>
+    <text
+       x="100"
+       y="69"
+       text-anchor="middle"
+       class="small"
+       id="text5">Claim context and</text>
+    <text
+       x="100"
+       y="86"
+       text-anchor="middle"
+       class="small"
+       id="text6">evaluation state</text>
+  </g>
+  <g
+     transform="translate(270,160)"
+     id="g10">
+    <rect
+       width="200"
+       height="96"
+       class="det"
+       id="rect6" />
+    <text
+       x="100"
+       y="30"
+       text-anchor="middle"
+       class="label"
+       id="text7">REVIEW</text>
+    <text
+       x="100"
+       y="49"
+       text-anchor="middle"
+       class="label"
+       id="text8">RECOMMENDATION</text>
+    <text
+       x="100"
+       y="69"
+       text-anchor="middle"
+       class="small"
+       id="text9">AI output status</text>
+    <text
+       x="100"
+       y="86"
+       text-anchor="middle"
+       class="small"
+       id="text10">and reasoning</text>
+  </g>
+  <g
+     transform="translate(505,160)"
+     id="g14">
+    <rect
+       width="230"
+       height="96"
+       class="det"
+       id="rect10" />
+    <text
+       x="115"
+       y="30"
+       text-anchor="middle"
+       class="label"
+       id="text11">INSPECT EVIDENCE</text>
+    <text
+       x="115"
+       y="49"
+       text-anchor="middle"
+       class="label"
+       id="text12">AND RULES</text>
+    <text
+       x="115"
+       y="69"
+       text-anchor="middle"
+       class="small"
+       id="text13">Source documents SBVR rule</text>
+    <text
+       x="115"
+       y="86"
+       text-anchor="middle"
+       class="small"
+       id="text14">verdict and reasoning</text>
+  </g>
+  <g
+     transform="translate(765,160)"
+     id="g17">
+    <rect
+       width="190"
+       height="96"
+       class="poly"
+       id="rect14" />
+    <text
+       x="95"
+       y="30"
+       text-anchor="middle"
+       class="label"
+       id="text15">COMPARE VERSIONS</text>
+    <text
+       x="95"
+       y="54"
+       text-anchor="middle"
+       class="small"
+       id="text16">Current and prior</text>
+    <text
+       x="95"
+       y="72"
+       text-anchor="middle"
+       class="small"
+       id="text17">POLYCONTEXT state</text>
+  </g>
+  <g
+     transform="translate(995,160)"
+     id="g21">
+    <rect
+       width="190"
+       height="96"
+       class="journal"
+       id="rect17" />
+    <text
+       x="95"
+       y="30"
+       text-anchor="middle"
+       class="label"
+       id="text18">RECORD HITL</text>
+    <text
+       x="95"
+       y="49"
+       text-anchor="middle"
+       class="label"
+       id="text19">FEEDBACK</text>
+    <text
+       x="95"
+       y="69"
+       text-anchor="middle"
+       class="small"
+       id="text20">Confirm override</text>
+    <text
+       x="95"
+       y="86"
+       text-anchor="middle"
+       class="small"
+       id="text21">or add observation</text>
+  </g>
+  <line
+     x1="235"
+     y1="208"
+     x2="270"
+     y2="208"
+     class="arrow"
+     id="line21" />
+  <line
+     x1="470"
+     y1="208"
+     x2="505"
+     y2="208"
+     class="arrow"
+     id="line22" />
+  <line
+     x1="735"
+     y1="208"
+     x2="765"
+     y2="208"
+     class="arrow"
+     id="line23" />
+  <line
+     x1="955"
+     y1="208"
+     x2="995"
+     y2="208"
+     class="arrow"
+     id="line24" />
+  <g
+     transform="translate(142,472)"
+     id="g26">
+    <rect
+       width="420"
+       height="88"
+       class="journal"
+       id="rect24" />
+    <text
+       x="210"
+       y="32"
+       text-anchor="middle"
+       class="label"
+       id="text24">POLYCONTEXT JOURNAL</text>
+    <text
+       x="210"
+       y="56"
+       text-anchor="middle"
+       class="small"
+       id="text25">AI assessment evidence context version history and HITL feedback</text>
+    <text
+       x="210"
+       y="74"
+       text-anchor="middle"
+       class="small"
+       id="text26">Traceable review record for later inspection and analysis</text>
+  </g>
+  <g
+     transform="translate(690,472)"
+     id="g29">
+    <rect
+       width="400"
+       height="88"
+       class="ai"
+       id="rect26" />
+    <text
+       x="200"
+       y="32"
+       text-anchor="middle"
+       class="label"
+       id="text27">HUMAN CLAIM DECISION</text>
+    <text
+       x="200"
+       y="56"
+       text-anchor="middle"
+       class="small"
+       id="text28">The recommendation is not an autonomous claim decision</text>
+    <text
+       x="200"
+       y="74"
+       text-anchor="middle"
+       class="small"
+       id="text29">The adjuster retains professional authority</text>
+  </g>
+  <path
+     d="M 1090 256 L 1090 430 L 890 430 L 890 472"
+     class="arrow"
+     id="path29" />
+  <path
+     d="M 1090 256 L 1090 350 L 352 350 L 352 472"
+     class="dash"
+     id="path30" />
+  <path
+     d="M 142 522 L 88 522 L 88 256"
+     class="dash"
+     id="path31" />
+  <text
+     x="265"
+     y="302"
+     text-anchor="middle"
+     class="tiny"
+     id="text31">Changed context or feedback can support controlled re-evaluation</text>
+  <g
+     transform="translate(80,620)"
+     id="g37">
+    <rect
+       width="1060"
+       height="40"
+       fill="#ffffff"
+       stroke="#000000"
+       stroke-width="1"
+       id="rect31" />
+    <text
+       x="18"
+       y="25"
+       class="tiny"
+       id="text32">Legend:</text>
+    <rect
+       x="78"
+       y="12"
+       width="18"
+       height="18"
+       class="part"
+       id="rect32" />
+    <text
+       x="104"
+       y="25"
+       class="tiny"
+       id="text33">evaluation context</text>
+    <rect
+       x="255"
+       y="12"
+       width="18"
+       height="18"
+       class="det"
+       id="rect33" />
+    <text
+       x="281"
+       y="25"
+       class="tiny"
+       id="text34">human inspection step</text>
+    <rect
+       x="475"
+       y="12"
+       width="18"
+       height="18"
+       class="ai"
+       id="rect34" />
+    <text
+       x="501"
+       y="25"
+       class="tiny"
+       id="text35">human decision authority</text>
+    <rect
+       x="715"
+       y="12"
+       width="18"
+       height="18"
+       class="journal"
+       id="rect35" />
+    <text
+       x="741"
+       y="25"
+       class="tiny"
+       id="text36">traceable feedback record</text>
+    <line
+       x1="925"
+       y1="21"
+       x2="963"
+       y2="21"
+       class="dash"
+       id="line36" />
+    <text
+       x="973"
+       y="25"
+       class="tiny"
+       id="text37">feedback loop</text>
+  </g>
+</svg>

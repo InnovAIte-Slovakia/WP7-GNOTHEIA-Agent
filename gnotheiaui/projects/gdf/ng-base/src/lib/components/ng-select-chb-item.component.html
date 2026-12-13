@@ -1,0 +1,6 @@
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="custom-control custom-checkbox">
+  <input type="checkbox" class="custom-control-input" [ngModel]="selected" [ngModelOptions]="{standalone:true}" />
+  <label class="custom-control-label">&#8203;</label> <!-- not bound to input on purpose (not working then)-->
+  <label class="chb-label"><ng-content></ng-content></label>
+</div>

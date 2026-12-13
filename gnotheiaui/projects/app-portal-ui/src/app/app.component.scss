@@ -1,0 +1,14 @@
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+@import "projects/app-common/src/styles/variables";
+@import "projects/app-common/src/styles/mixins";
+@import '@openng/ngx-toastr/toastr-bs4-alert';
+
+body,
+html {
+    height: 100%;
+}
+
+// ng-core override
+::ng-deep field.field-invalid input {
+  color : theme-color("danger");
+}

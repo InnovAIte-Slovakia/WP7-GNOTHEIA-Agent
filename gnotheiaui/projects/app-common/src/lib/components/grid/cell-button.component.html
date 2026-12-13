@@ -1,0 +1,7 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<button #btn type="button" [title]="params?.title || ''" class="btn btn-primary btn-icon btn-icon-sm {{params?.btnClass || 'btn-primary'}}"
+  (click)="handleClickEvent($event)"
+  [disabled]="(params?.disabledFnAsync ? ($safeNavigationMigration(params?.disabledFnAsync?.(params)) | async) : params?.disabledFn?.(params)) || false"
+  [hidden]="(params?.hiddenFnAsync ? ($safeNavigationMigration(params?.hiddenFnAsync?.(params)) | async) : params?.hiddenFn?.(params)) || false">
+  {{ params?.icon || "download" }}
+</button>

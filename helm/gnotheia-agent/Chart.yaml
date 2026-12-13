@@ -1,0 +1,10 @@
+# Generated/modified by AI opencode, used model litellm/glm-5.3
+apiVersion: v2
+name: gnotheia-agent
+description: GNOTHEIA Agent UI (Angular bundle served by Apache httpd)
+type: application
+# Chart version — bump when templates change.
+version: 0.1.0
+# Application version — informational only; the deployed image tag is
+# values.yaml `image.tag`, which CI bumps on every release tag.
+appVersion: "1"

@@ -1,0 +1,36 @@
+@for (appError of error.userErrorStack; track appError) {
+  <div class="message-wrapper">
+    @if (appError.isUser) {
+      {{ getMessage(appError) }}
+    } @else {
+      {{ 'internalError' | translate }}
+    }
+  </div>
+}
+@if (error?.isFatal) {
+  <p class="fatal">{{ 'errNonRecoverableSupplementaryText' | translate }}</p>
+}
+
+@if (incidentReported || incidentReportFail || incidentReportStartedForPage) {
+  <hr class="my-4">
+}
+
+@if (incidentReported) {
+  <p class="mt-4 mb-0 incident incident-reported" [innerHTML]="'incidentReportedMsg' | translate:[incidentReported]"></p>
+}
+@if (incidentReportFail) {
+  <p class="mt-4 mb-0 incident incident-fail" [innerHTML]="'incidentReportFaildMsg' | translate:[incidentReportStartedForPage]"></p>
+}
+@if (incidentReportStartedForPage && !(incidentReported || incidentReportFail)) {
+  <p class="mt-4 mb-0 incident incident-fail"
+  [innerHTML]="'incidentReportStartedMsg' | translate:[incidentReportStartedForPage]"></p>
+}
+
+@if (reportVisible) {
+  <h5 class="text-primary report-title">{{ 'errorReport' | translate }}</h5>
+}
+@if (reportVisible) {
+  <div class="report">
+    <pre>{{ serializedError }}</pre>
+  </div>
+}

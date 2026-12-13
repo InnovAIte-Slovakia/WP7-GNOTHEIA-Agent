@@ -1,0 +1,88 @@
+.nav-tabs {
+  flex-wrap: nowrap;
+  border-bottom: 0;
+  scroll-behavior: smooth;
+
+  .nav-item {
+    padding-left: 5px;
+
+    .nav-link {
+      background-color: #ced4da;
+    }
+
+    .active {
+      background-color: white;
+      border-bottom: 0;
+    }
+
+    .tab-text {
+      width: calc(100% - 35px);
+      display: inline-block;
+      margin-left: 10px;
+      position: relative;
+
+      &.unsaved {
+        padding-right: 15px;
+      }
+
+      .icon {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 700,
+          "GRAD" 0,
+          "opsz" 48;
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        line-height: 13px;
+        color: #f46a6a;
+        position: absolute;
+        right: -7px;
+        top: 2px;
+      }
+    }
+
+    .tab-icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .subLabel {
+      color: #a3a2a2;
+    }
+  }
+}
+
+:host {
+  position: relative;
+}
+
+.scroller {
+  position: absolute;
+  top: 0;
+  top: 8px;
+  background: #005ca9a3;
+  z-index: 100;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 18px;
+  color: white;
+  display: none;
+
+  &.scroller-left {
+    left: 8px;
+  }
+  &.scroller-right {
+    right: 7px;
+  }
+}
+
+.nav-tabs:hover ~ .scroller,
+.scroller:hover ~ .scroller,
+.scroller:hover {
+  display: inline-block;
+}
+.scroller:has(~ .scroller:hover) {
+  // samostatny rule, pre browsre co nemaju :has, nech zafunguju aspon tie ostatne ruly
+  display: inline-block;
+}

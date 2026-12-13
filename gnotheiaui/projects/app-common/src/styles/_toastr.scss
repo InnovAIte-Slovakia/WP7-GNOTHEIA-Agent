@@ -1,0 +1,86 @@
+// AR: po dohode s lenkou, nepouivame custom, ale original CSS
+
+// .ngx-toastr {
+//   background-image: none;
+//   display: flex;
+//   min-height: 30px;
+//   padding: 0 5px !important;
+//   align-items: center;
+
+//   &::before {
+//     @include icon(19px);
+//     margin-right: 3px;
+//   }
+//   &.toast-warning {
+//     color: #c7a409;
+//     background-color: #faefbb;
+//     border: 1px solid #faefbb;
+
+//     &::before {
+//       content: "error";
+//     }
+//   }
+//   &.toast-error {
+//     color: #e3726e;
+//     background-color: #ffe1e5;
+//     border: 1px solid #ffe1e5;
+
+//     &::before {
+//       content: "error";
+//     }
+//   }
+//   &.toast-info {
+//     color: #4082bd;
+//     background-color: #cae4fb;
+//     border: 1px solid #cae4fb;
+
+//     &::before {
+//       content: "info";
+//     }
+//   }
+//   &.toast-success {
+//     color: #34c38f;
+//     background-color: #d5f1e4;
+//     border: 1px solid #d5f1e4;
+
+//     &::before {
+//       content: "check_circle";
+//     }
+//   }
+// }
+
+// .msg-err {
+//   background-color: #ffe1e5;
+//   color: #e3726e;
+
+//   &::before {
+//     content: "error";
+//   }
+// }
+
+// .msg-warn {
+//   background-color: #faefbb;
+//   color: #c7a409;
+
+//   &::before {
+//     content: "error";
+//   }
+// }
+
+// .msg-info {
+//   background-color: #cae4fb;
+//   color: #4082bd;
+
+//   &::before {
+//     content: "info";
+//   }
+// }
+
+// .msg-success {
+//   background-color: #d5f1e4;
+//   color: #34c38f;
+
+//   &::before {
+//     content: "check_circle";
+//   }
+// }

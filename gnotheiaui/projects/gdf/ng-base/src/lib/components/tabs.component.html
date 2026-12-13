@@ -1,0 +1,30 @@
+<ul #navTabs class="nav nav-tabs nav-fill" (mouseenter)="checkScroll()" (scroll)="onScroll($event)">
+  @for (tab of tabs; track tab; let i = $index) {
+    <li class="nav-item" [ngStyle]="{'padding-left': i === 0 ? '0' : '5px'}"
+      [class.disabled]="tab.disabled">
+      <div class="nav-link" [class]="tab.tabClass" [class.active]="tab.active" tabindex="0" (click)="selectTab(tab)" (keydown.ENTER)="selectTab(tab)"
+        (keydown.SPACE)="selectTab(tab)">
+        @if (tab.icon) {
+          <img class="tab-icon" [src]="tab.icon">
+        }
+        <div class="tab-text" [class.unsaved]="tab.unsaved">
+          <span>{{tab.label | translate}}</span>
+          @if (tab.unsaved) {
+            <span class="icon">error</span>
+          }
+          @if (tab.subLabel) {
+            <div class="subLabel">{{tab.subLabel | translate}}</div>
+          }
+        </div>
+      </div>
+    </li>
+  }
+</ul>
+@if (scrollerLeft) {
+  <span class="scroller scroller-left icon" (click)="scrollerLeftClick()">navigate_before</span>
+}
+@if (scrollerRight) {
+  <span class="scroller scroller-right icon" (click)="scrollerRightClick()">navigate_next</span>
+}
+
+<ng-content></ng-content>

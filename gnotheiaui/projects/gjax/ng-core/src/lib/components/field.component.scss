@@ -1,0 +1,30 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+
+::ng-deep .field-invalid input {
+  color: theme-color("danger");
+}
+
+.label-href {
+  color: #000000;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+:host ::ng-deep {
+  /* clears the 'X' from Internet Explorer */
+  input::-ms-clear,
+  input::-ms-reveal {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* clears the 'X' from Chrome */
+  input::-webkit-search-decoration,
+  input::-webkit-search-cancel-button,
+  input::-webkit-search-results-button,
+  input::-webkit-search-results-decoration {
+    display: none;
+  }
+}

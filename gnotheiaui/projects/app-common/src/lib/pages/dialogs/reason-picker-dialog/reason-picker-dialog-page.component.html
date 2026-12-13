@@ -1,0 +1,37 @@
+<!-- Select feedback reasons dialog — HITL comment form step 1 (moved from poly-context detail inline modal)
+chb-label: exempt .reason-item from the global label rule (styles.scss forces inline-block/height:30px/overflow:hidden on labels)
+Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page [hideLeftMenu]="true">
+
+  <div class="reason-picker">
+
+    <div class="reason-picker-subtitle">{{ 'reasonPickerSubtitle' | translate }}</div>
+
+    <div class="reason-picker-body">
+      @for (group of state.groups; track group) {
+        <div class="reason-group-title">{{ group.label }}</div>
+        @for (item of group.items; track item) {
+          <label class="reason-item chb-label" [class.reason-item-disabled]="isDraftDisabled(item.code)">
+            <input type="checkbox" [checked]="draftReasons.includes(item.code)" [disabled]="isDraftDisabled(item.code)"
+              (change)="toggleDraftReason(item.code)">
+            <span class="reason-item-info">
+              <span class="reason-item-name">{{ item.name }}</span>
+              <span class="reason-item-code">{{ item.code }}</span>
+            </span>
+          </label>
+        }
+      }
+    </div>
+
+    <div class="reason-picker-footer">
+      <div class="reason-counter">{{ draftReasons.length }} {{ 'of3ReasonsSelectedMinMax' | translate }}</div>
+      <div class="reason-picker-actions">
+        <button type="button" class="reason-picker-btn" (click)="cancel()">{{ 'cancel' | translate }}</button>
+        <button type="button" class="reason-picker-btn reason-picker-btn-dark" [class.reason-picker-btn-disabled]="!draftReasons.length"
+        (click)="apply()">{{ 'applyReasons' | translate }}</button>
+      </div>
+    </div>
+
+  </div>
+
+</app-page>

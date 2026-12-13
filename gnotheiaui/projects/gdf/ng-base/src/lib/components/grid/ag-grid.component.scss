@@ -1,0 +1,58 @@
+.spoiler-wrapper {
+  position: relative;
+  display: flow-root; // otherwise margin of ag-grid is not always applied
+
+  &.flex-grow-1 ag-grid-angular {
+    min-height: 200px;
+  }
+}
+
+.spoiler {
+  position: absolute;
+  top: 11px;
+  right: 7px;
+
+  .settings-btn {
+    font-size: 19px;
+    cursor: pointer;
+    visibility: hidden;
+    background: white;
+    display: flex;
+    padding: 2px;
+    border-radius: 3px;
+    border: 1px solid #d1d4e2;
+    height: 25px;
+    width: 25px;
+    color: #555;
+  }
+}
+
+.spoiler:hover .settings-btn {
+  visibility: visible;
+}
+
+// AR: splitted into 2 rules, so it works in browsers without :has support
+::ng-deep ag-grid-angular:has(.ag-header:hover) + .spoiler .settings-btn {
+  visibility: visible;
+}
+
+::ng-deep .popover-title {
+  text-align: center;
+}
+
+.chb-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.grid-settings-chb-label {
+  font-size: 13px;
+  font-weight: normal;
+  color: #283153;
+}
+
+.grid-settings-chb-wrapper {
+  display: inline-block;
+}

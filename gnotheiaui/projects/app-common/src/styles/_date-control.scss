@@ -1,0 +1,122 @@
+@import "variables";
+
+// $calendar-font: $font-size-base;
+$calendar-font: 14px;
+
+.is-date-control,
+.is-date-time-control,
+.is-date-month-year-control {
+  position: relative;
+
+  &::after {
+    @include icon(21px);
+    content: "calendar_month";
+    position: absolute;
+    top: 1px;
+    color: $body-color;
+    height: 24px;
+    top: 6px;
+    right: 11px;
+    border-left: 1px solid $input-border-color;
+    padding: 0px 3px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+}
+
+.bs-datepicker {
+  background-color: $dark-theme-card-bg;
+  box-shadow: $dropdown-box-shadow;
+
+  .bs-datepicker-container {
+    padding: 0;
+  }
+
+  .bs-datepicker-head {
+    background-color: $dark-theme-card-bg;
+    height: 30px;
+    padding: 0px;
+    min-width: 220px;
+
+    button {
+      color: $body-color;
+
+      &.next,
+      &.previous {
+        color: $secondary-color;
+      }
+    }
+
+    button[disabled] {
+      visibility: hidden !important;
+    }
+  }
+
+  .bs-datepicker-body {
+    padding: 0;
+    min-height: 176px;
+    min-width: 220px;
+    background-color: $dark-theme-card-bg;
+    border-color: $dark-theme-header-border;
+
+    th {
+      font-size: $calendar-font;
+      color: $body-color;
+      font-weight: bold;
+      padding-top: 4px;
+    }
+
+    td span {
+      font-size: $calendar-font;
+      color: $body-color;
+
+      &.selected {
+        background-color: theme-color("primary") !important;
+        color: white;
+      }
+
+      &.is-other-month {
+        color: $dark-theme-text-muted;
+      }
+    }
+
+    td.is-highlighted:not(.disabled):not(.selected) span,
+    td span.is-highlighted:not(.disabled):not(.selected) {
+      background-color: $dark-theme-search-bg;
+      color: $body-color;
+    }
+
+    table.days span {
+      width: 25px;
+      height: 25px;
+      line-height: 25px;
+    }
+
+    td span.disabled,
+    td.disabled span {
+      // disabled date & month/year
+      text-decoration: line-through;
+    }
+  }
+
+  .bs-datepicker-buttons {
+    justify-content: center;
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+    .btn-success {
+      @include button-variant(theme-color("primary"), theme-color("primary"));
+      padding: 5px;
+    }
+  }
+}
+
+.bs-datepicker-body table td.week span {
+  color: $dark-theme-text-muted !important;
+}
+
+.bs-date-picker-today {
+  // border: 1px solid $blue;
+  background-color: $dark-theme-search-bg;
+}

@@ -1,0 +1,6 @@
+@if (!_noEmptyOption) {
+  <option value=""> </option>
+}
+@for (item of options; track trackOption.bind(this)($index, item)) {
+  <option [value]="getValue(item)">{{ getLabel(item) }}</option>
+}

@@ -1,0 +1,928 @@
+@import "projects/app-common/src/styles/variables";
+
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model deepseek-v4.1-flash
+// Styles mirror the explainability-detail prototype (gnotheia.webflow.css + responsive.css design tokens).
+
+// ── Prototype design tokens ───────────────────────────────────────
+$ex-white: #fff;
+$ex-text: #edecf0;
+$ex-heading: #c5bedd;
+$ex-label-muted: #85809b;
+$ex-body: #c5bee6;
+$ex-low: rgba(197, 190, 230, 0.4);
+$ex-up-blue: #9cbdff;
+$ex-magenta: #ee3b76;
+$ex-surface: #28243a;
+$ex-surface-deep: #242034;
+
+// ── Suppress empty page-title wrapper ─────────────────────────────
+:host {
+  ::ng-deep .page-title-wrapper {
+    min-height: 0 !important;
+  }
+}
+
+// ── Page header (prototype .special_header) ───────────────────────
+.ex-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px;
+}
+
+.ex-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ex-header-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ex-page-title {
+  color: $ex-heading;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 2.2rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ex-page-subtitle {
+  color: $ex-body;
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+}
+
+.ex-button-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+
+  // neutralize ex-btn button look on workflow dropdown menu items
+  ::ng-deep .dropdown-menu .dropdown-item.ex-btn,
+  ::ng-deep .dropdown-menu .dropdown-item {
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    padding: 8px 14px;
+    text-transform: none;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: $dropdown-link-color;
+    font-size: 0.9rem;
+
+    &:hover {
+      background: rgba(73, 65, 106, 0.4);
+      color: $ex-white;
+    }
+  }
+}
+
+// ── Buttons (prototype .button_gn_sec variants) ───────────────────
+.ex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $ex-text;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-family: inherit;
+
+  .icon {
+    font-size: 1.2rem;
+  }
+}
+
+.ex-btn-dark {
+  background-color: rgba(91, 81, 133, 0.7);
+  border: 1px solid #584e80;
+
+  &:hover:not(:disabled) {
+    background-color: #5b5185;
+    color: $ex-white;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.ex-btn-ghost {
+  background-color: transparent;
+  border: 1px solid $dark-theme-accent;
+  color: $ex-body;
+
+  &:hover {
+    border-color: $ex-body;
+    color: $ex-white;
+    background-color: rgba(73, 65, 106, 0.25);
+  }
+}
+
+.ex-btn-sm {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 0.8rem;
+}
+
+.ex-btn-full {
+  width: 100%;
+  height: 38px;
+  font-size: 0.85rem;
+}
+
+// ── Content column ────────────────────────────────────────────────
+.ex-content-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ── Cards (prototype .object-box / .object-box-copy) ──────────────
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  color: $ex-label-muted;
+  text-align: left;
+  background-image: linear-gradient($dark-theme-card-bg, $dark-theme-card-bg);
+  border: 1px solid $dark-theme-accent;
+  border-radius: 10px;
+  padding: 24px 25px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 20px -12px rgba(31, 27, 45, 0.3);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ex-card-copy {
+  background-image: linear-gradient(#332c4a, #332c4a);
+}
+
+.ex-card-title {
+  color: $ex-text;
+  text-transform: uppercase;
+  text-wrap: balance;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.ex-ico-header {
+  font-size: 1.375rem;
+  line-height: 1;
+  color: $ex-label-muted;
+}
+
+.ex-side-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ex-side-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ex-box-label-wrap {
+  display: flex;
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ex-card-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ex-divider {
+  border-bottom: 1px solid $dark-theme-accent;
+  width: 100%;
+  height: 0;
+}
+
+// ── Request details meta row ──────────────────────────────────────
+.ex-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px 48px;
+  width: 100%;
+}
+
+.ex-meta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 140px;
+}
+
+.ex-meta-label {
+  color: $ex-label-muted;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ex-label-block {
+  width: 100%;
+  text-align: left;
+}
+
+.ex-label-gap {
+  margin-bottom: 2px;
+}
+
+.ex-meta-value {
+  color: $ex-text;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+}
+
+// POLYCONTEXT ID — prototype .company-tag pill
+.ex-company-tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: $ex-surface;
+  border: 1px solid $dark-theme-accent;
+  border-radius: 5px;
+  color: $ex-up-blue;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+
+  &:hover,
+  &:focus {
+    border-color: $ex-up-blue;
+    color: #c9ddff;
+    text-decoration: none;
+  }
+
+  &.plain {
+    color: $ex-text;
+    cursor: default;
+  }
+}
+
+// ── Status badge (prototype .status-badge variants) ───────────────
+.ex-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ex-status-label {
+  color: $ex-body;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ex-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #5effca;
+  background-color: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(3, 255, 172, 0.4);
+
+  &.initial {
+    color: $ex-body;
+    background-color: rgba(73, 65, 106, 0.4);
+    border-color: $dark-theme-accent;
+  }
+
+  &.inprogress {
+    color: #60a5fa;
+    background-color: rgba(59, 130, 246, 0.18);
+    border-color: rgba(96, 165, 250, 0.4);
+  }
+
+  &.completed {
+    color: #5effca;
+    background-color: rgba(16, 185, 129, 0.2);
+    border-color: rgba(3, 255, 172, 0.4);
+  }
+
+  &.error {
+    color: #f87171;
+    background-color: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.4);
+  }
+}
+
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model deepseek-v4.1-flash
+// Workflow actions next to the status badge — same pill buttons as the search action column
+.ex-wf-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.ex-btn-wf-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 5px;
+  background-color: rgba(91, 81, 133, 0.7);
+  border: 1px solid rgb(88, 78, 128);
+  color: $ex-text;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: rgb(91, 81, 133);
+    border-color: rgb(123, 111, 176);
+    color: $ex-white;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &.start:hover {
+    background-color: #4589ff;
+    border-color: #4589ff;
+    color: $ex-white;
+  }
+
+  &.complete:hover {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: $ex-white;
+  }
+
+  &.cancel:hover {
+    background-color: $ex-magenta;
+    border-color: $ex-magenta;
+    color: $ex-white;
+  }
+}
+
+// ── Requester chat box (prototype .chat_box) ──────────────────────
+.ex-chat-date {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.ex-chat-date-label {
+  color: $ex-body;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.ex-chat-box {
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 10px;
+  background-color: $ex-surface;
+  border-left: 1px solid $ex-up-blue;
+  border-radius: 0 10px 10px 0;
+  padding: 15px 15px 15px 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ex-chat-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.ex-chat-author {
+  color: $ex-up-blue;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.ex-chat-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $ex-low;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.ex-btn-copy-comment {
+  background: transparent;
+  border: none;
+  color: $ex-label-muted;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  .icon {
+    font-size: 0.85rem;
+  }
+
+  &:hover {
+    color: $ex-white;
+    background-color: rgba(73, 65, 106, 0.4);
+  }
+
+  &.ex-copied {
+    color: #10b981;
+  }
+}
+
+.ex-chat-text {
+  color: $ex-body;
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+// ── Explanation results (prototype #explanationResultsCard) ──────
+.ex-analyst-meta {
+  color: $ex-body;
+  font-size: 0.78rem;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.ex-comment-box {
+  width: 100%;
+  background: $ex-surface-deep;
+  border: 1px solid $dark-theme-accent;
+  border-radius: 8px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model deepseek-v4.1-flash
+// <form> + <field> wrapper for the explanation comment (same pattern as HitlReasonDetailPageComponent)
+.ex-comment-form {
+  width: 100%;
+}
+
+.ex-comment-field {
+  display: block;
+  width: 100%;
+}
+
+.ex-comment-textarea {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  background: $ex-surface;
+  border: 1px solid $dark-theme-accent;
+  border-radius: 6px;
+  color: $ex-text;
+  font-size: 0.88rem;
+  font-family: inherit;
+  line-height: 1.45;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 90px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus {
+    border-color: $ex-up-blue;
+    box-shadow: 0 0 0 2px rgba(156, 189, 255, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.75;
+    cursor: default;
+  }
+
+  &::placeholder {
+    color: $ex-label-muted;
+  }
+}
+
+.ex-comment-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+}
+
+// ── Attach document card ──────────────────────────────────────────
+.ex-count-badge {
+  color: $ex-up-blue;
+  background-color: rgba(69, 131, 255, 0.21);
+  border: 1px solid rgba(0, 189, 252, 0.5);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ex-attach-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  column-gap: 24px;
+  row-gap: 20px;
+  width: 100%;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.ex-attach-table-panel {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// table container — prototype .table-head_wrap
+.ex-table-panel {
+  background-color: $ex-surface;
+  border-radius: 10px;
+  padding: 10px 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 6px 8px 10px;
+    border-bottom: 1px solid $dark-theme-accent;
+  }
+
+  td {
+    padding: 12px 8px;
+    border-bottom: 1px solid $dark-theme-accent;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.ex-th-label {
+  color: $ex-body;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.ex-column-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: flex-start;
+
+  &.right {
+    justify-content: flex-end;
+  }
+}
+
+.ex-th-name {
+  width: 58%;
+}
+
+.ex-th-size {
+  width: 26%;
+}
+
+.ex-th-action {
+  width: 16%;
+}
+
+.ex-file-up {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ex-file-name {
+  color: $ex-up-blue;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+  word-break: break-word;
+}
+
+.ex-file-down {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ex-file-meta {
+  color: $ex-low;
+  font-size: 0.8rem;
+  line-height: 1.2rem;
+}
+
+.ex-mini-tag {
+  color: $ex-body;
+  text-align: center;
+  background-color: $ex-surface;
+  border: 1px solid $dark-theme-accent;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ex-size-text {
+  font-size: 0.82rem;
+  color: $ex-label-muted;
+  white-space: nowrap;
+}
+
+.ex-btn-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background-color: transparent;
+  color: $ex-text;
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+
+  .icon {
+    font-size: 1.25rem;
+  }
+
+  &:hover {
+    color: $ex-magenta;
+    background-color: rgba(73, 65, 106, 0.4);
+  }
+}
+
+.ex-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 20px;
+  background-color: rgba(40, 36, 58, 0.4);
+  border: 1px dashed $dark-theme-accent;
+  border-radius: 8px;
+  color: $ex-label-muted;
+  font-size: 0.88rem;
+
+  .icon {
+    font-size: 1.25rem;
+  }
+}
+
+// ── Dropzone (prototype .file-dropzone) ───────────────────────────
+.ex-upload-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ex-dropzone {
+  position: relative;
+  min-height: 145px;
+  border: 1.5px dashed $dark-theme-accent;
+  border-radius: 8px;
+  background-color: rgba(40, 36, 58, 0.35);
+  padding: 16px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+
+  &:hover,
+  &.ex-dragover {
+    border-color: $ex-up-blue;
+    background-color: rgba(156, 189, 255, 0.07);
+  }
+}
+
+.ex-file-input-hidden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ex-dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.ex-dropzone-icon {
+  color: $ex-up-blue;
+
+  .icon {
+    font-size: 1.9rem;
+  }
+}
+
+.ex-dropzone-text {
+  color: $ex-text;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.ex-dropzone-sub {
+  color: $ex-label-muted;
+  font-size: 0.76rem;
+}
+
+// ── Staged files (prototype .staging-files-list) ──────────────────
+.ex-staging-wrap {
+  width: 100%;
+}
+
+.ex-staging-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  color: $ex-label-muted;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.ex-staging-count {
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.ex-staging-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.ex-staging-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid $dark-theme-accent;
+  padding: 12px 0;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ex-staging-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex-grow: 1;
+}
+
+.ex-staging-name {
+  color: $ex-text;
+  font-size: 0.92rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.ex-staging-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: 20px;
+  flex-shrink: 0;
+}
+
+.ex-staging-size {
+  color: $ex-label-muted;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.ex-staging-remove {
+  background: none;
+  border: none;
+  color: $ex-label-muted;
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+
+  .icon {
+    font-size: 0.95rem;
+  }
+
+  &:hover {
+    color: $ex-white;
+    background-color: rgba(73, 65, 106, 0.4);
+  }
+}
+
+.ex-staging-empty {
+  color: $ex-label-muted;
+  font-size: 0.82rem;
+  padding: 10px 0;
+  border-bottom: 1px solid $dark-theme-accent;
+}
+
+.ex-staging-upload {
+  margin-top: 14px;
+}
+
+// ── Responsive ────────────────────────────────────────────────────
+@media screen and (max-width: 991px) {
+  .ex-attach-grid {
+    grid-template-columns: 1fr;
+  }
+}

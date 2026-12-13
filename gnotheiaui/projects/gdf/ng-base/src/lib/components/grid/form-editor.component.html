@@ -1,0 +1,50 @@
+<ng-content select="[editor-before-grid]"></ng-content>
+
+<ng-content select="[editor-grid]"></ng-content>
+
+<ng-content select="[editor-after-grid]"></ng-content>
+
+<div #newRecordsWrapper>
+  @if (allowNewRecord && !disabled) {
+    <div class="new-record-buttons">
+      <button [disabled]="mode === 'edit' || mode === 'new'" type="button" (click)="addNewRow()" class='new-record btn btn-link'>
+        <span class="icon mr-1">{{ addIcon }}</span>{{ addLabel | translate}} {{ (recordTitle2 || recordTitle) | translate | case:recordCase }}
+      </button>
+    </div>
+  }
+</div>
+
+<div #editWrapper>
+  @if (mode !== 'closed') {
+    <div class="form-grid-content">
+      <div class="d-flex justify-content-end mr-1 mt-4">
+        @if (allowEdit && !disabled && !editButtonColumns) {
+          <button [disabled]="mode !== 'detail'" type="button" (click)="edit()"
+            class="btn btn-primary btn-icon btn-icon-sm"
+          title="{{ editLabel | translate}} {{ (recordTitle2 || recordTitle) | translate | case:recordCase }}">edit</button>
+        }
+        @if (allowDelete && !disabled && !editButtonColumns) {
+          <button [disabled]="mode !== 'detail'" type="button" (click)="deleteRow()"
+            class="btn btn-primary btn-icon btn-icon-sm"
+          title="{{ deleteLabel | translate}} {{ (recordTitle2 || recordTitle) | translate | case:recordCase }}">delete</button>
+        }
+        <button [disabled]="mode!=='detail'" type="button" (click)="closeDetail()" class="btn btn-primary btn-icon btn-icon-sm"
+        title="{{ closeDetailLabel | translate}}">close</button>
+      </div>
+      <ng-content select="[editor-form]"></ng-content>
+      @if (!disabled) {
+        <div class="d-flex mt-4">
+          <ng-content select="[editor-form-button-section]"></ng-content>
+          @if (mode==='new' || mode === 'edit') {
+            <button type="button" class='btn btn-primary' [disabled]="submitDisabled" (click)="onSubmit()">
+            {{ (mode==='new' && !forceUpdateLabelForButton ? addLabel : updateLabel) | translate}} {{ (recordTitle2 || recordTitle) | translate | case:recordCase }}</button>
+          }
+          @if (mode==='new' || mode === 'edit') {
+            <button type="button" class="btn btn-cancel" [disabled]="submitDisabled" (click)="cancelEditAdd()">{{
+            cancelEditAddLabel |translate}} </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

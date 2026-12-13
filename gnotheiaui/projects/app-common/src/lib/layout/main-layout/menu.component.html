@@ -1,0 +1,25 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<ul class="dropdown-menu app-root-menu">
+  @for (item of itemsInternal; track item) {
+    <ng-container *ifToken="item.token">
+      @if (item.routerLink) {
+        <li>
+          <a class="dropdown-item" [routerLink]="item.routerLink">{{ item.labelCode | translate }}</a>
+        </li>
+      }
+      @if (item.clickCode) {
+        <li>
+          <a class="dropdown-item" href="javascript:void(0)" (click)="itemClick.emit(item.clickCode)">{{ item.labelCode | translate }}</a>
+        </li>
+      }
+      @if (item.children) {
+        <li class="dropdown-submenu">
+          <a class="dropdown-item d-flex align-items-center justify-content-between" href="javascript:void(0)" aria-haspopup="true">
+            {{ item.labelCode | translate }}<span class="icon">chevron_right</span>
+          </a>
+          <menu [items]="item.children" (itemClick)="itemClick.emit($event)"></menu>
+        </li>
+      }
+    </ng-container>
+  }
+</ul>

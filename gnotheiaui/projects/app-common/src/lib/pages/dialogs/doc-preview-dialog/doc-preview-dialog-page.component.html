@@ -1,0 +1,28 @@
+<!-- Document preview dialog — document viewer modal for the polycontext version documents table
+(prototype: claim-detail.html #documentPreviewModal — header meta, framed viewer, pinned footer)
+Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page [hideLeftMenu]="true">
+
+  <div class="doc-preview-dialog">
+    <div class="doc-preview-dialog-meta">
+      @if (file?.created) {
+        <span>{{ 'created' | translate }}: {{$safeNavigationMigration(file.created?.date) | format:'dateTime'}}</span>
+        <span class="doc-preview-dialog-sep">•</span>
+      }
+      <span>{{ 'size' | translate }}: {{$safeNavigationMigration(file?.fileSize) | format:'bytes'}}</span>
+    </div>
+
+    <div class="doc-preview-dialog-frame">
+      <doc-preview [data]="file"></doc-preview>
+    </div>
+
+    <div class="doc-preview-dialog-footer">
+      <div class="doc-preview-dialog-note">{{file?.contentType}}</div>
+      <div class="doc-preview-dialog-actions">
+        <button type="button" class="doc-preview-dialog-btn" (click)="download()">{{ 'downloadDocument' | translate }}</button>
+        <button type="button" class="doc-preview-dialog-btn doc-preview-dialog-btn-primary" (click)="close()">{{ 'close' | translate }}</button>
+      </div>
+    </div>
+  </div>
+
+</app-page>

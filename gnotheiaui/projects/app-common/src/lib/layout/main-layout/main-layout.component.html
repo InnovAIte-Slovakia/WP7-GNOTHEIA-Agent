@@ -1,0 +1,100 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div class="h-100 d-flex dialog-target">
+
+  <div class="main-area h-100 d-flex flex-column">
+
+    <div class="top-menu" [ngStyle]="envStyle">
+
+      <div class="header-inner">
+
+        <div class="header-left">
+
+          <a routerLink="/" class="logo"><img src="assets/images/logo-gnotheia.svg" [alt]="'applicationTitle' | translate"></a>
+
+          <field-global-search [sm]="true"></field-global-search>
+
+        </div>
+
+        <div class="header-right">
+
+          <!-- Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model deepseek-v4-flash -->
+          <a *ifRole="'claimassessor||explainanalyst'" routerLink="/explainability/search" class="header-icon-btn" [title]="'explainability' | translate"
+            [attr.aria-label]="'explainability' | translate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+              <path d="M5 3v4" />
+              <path d="M19 17v4" />
+              <path d="M3 5h4" />
+              <path d="M17 19h4" />
+            </svg>
+          </a>
+
+          <a *ifRole="'admin'" routerLink="/rule/search" class="header-icon-btn" [title]="'rulesManagement' | translate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.916 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.318-1.916 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831 2.34 2.34 0 0 1 2.33-4.033 2.34 2.34 0 0 0 3.318-1.915z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </a>
+
+          <div class="header-separator"></div>
+
+          <div class="user-info">
+            <span class="username">{{ username }}</span>
+            <span class="dateNow">{{ dateNow }}</span>
+          </div>
+
+          <span class="btn-group" dropdown>
+            <span dropdownToggle class="user-avatar header-icon-btn" aria-controls="dropdown-user">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>
+            </span>
+            <ul id="dropdown-user" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-app">
+
+              <li role="menuitem" *ifToken="'ADMIN'" class="dropdown-submenu">
+                <a class="dropdown-item d-flex align-items-center" href="javascript:void(0)" aria-haspopup="true">
+                  <span class="icon mr-3">settings</span>{{ 'administrationMenu' | translate }}<span class="icon ml-auto">chevron_right</span>
+                </a>
+                <menu [items]="menuData" (itemClick)="menuItemClick($event)"></menu>
+              </li>
+
+              <li role="menuitem">
+                <a class="dropdown-item d-flex align-items-center" (click)="logout()">
+                  <span class="icon mr-3">logout</span> {{ 'logout' | translate }}
+                </a>
+              </li>
+            </ul>
+          </span>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-grow-1 main-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span>{{ 'footerNote' | translate }}</span>
+          <span class="footer-divider">|</span>
+          @if (state?.envInfo?.buildInfo) {
+            <span [innerHtml]="state?.envInfo.buildInfo.html"></span>
+          }
+        </div>
+        <div class="footer-right">
+          <!-- <a href="#" class="footer-link">{{ 'documentation' | translate }}</a> -->
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</div>

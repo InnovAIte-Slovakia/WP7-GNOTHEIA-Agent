@@ -1,0 +1,150 @@
+<app-page [hideLeftMenu]="true">
+
+  <div class="model-env">
+
+    <div class="model-env-subtitle">{{ 'modelEnvSubtitle' | translate }}</div>
+
+    @if (hasCtx) {
+      <div class="model-env-ctx-bar">
+        {{ 'evaluation' | translate }} <b>{{ ctxVersion }}@if (ctxState) {
+        · {{ ctxState }}
+      }</b>
+      &nbsp;·&nbsp; {{ 'modelEnvExecution' | translate }} <b>{{ evalData.execution }}</b>
+      &nbsp;·&nbsp; {{ ctxDate }}
+    </div>
+  }
+
+  <div class="model-env-body">
+    @if (hasInfo) {
+      <!-- Level 1: core rows for claims handler -->
+      <div class="model-env-rows">
+        <div class="model-env-row">
+          <div class="model-env-rk">{{ 'model' | translate }}</div>
+          <div class="model-env-rv">
+            {{ modelValue }}
+            @if (info.modelString) {
+              <small>{{ info.modelString }}</small>
+            }
+          </div>
+        </div>
+        <div class="model-env-row">
+          <div class="model-env-rk">{{ 'deployment' | translate }}</div>
+          <div class="model-env-rv">
+            <span class="model-env-pill" [class.model-env-pill-onprem]="deploymentOnPrem">{{ deploymentPill }}</span>
+            @if (info.apiBase) {
+              <small>{{ info.apiBase }}</small>
+            }
+          </div>
+        </div>
+        <div class="model-env-row">
+          <div class="model-env-rk">{{ 'modelEnvRepeatable' | translate }}</div>
+          <div class="model-env-rv">
+            @if (repeatable) {
+              <span class="model-env-dot model-env-dot-g"></span><span class="text-ok">{{ 'yes' | translate }}</span>
+            } @else {
+              <span class="model-env-dot model-env-dot-o"></span><span class="text-warn">{{ 'no' | translate }}</span>
+              {{ 'modelEnvNotRepeatableRest' | translate }}
+            }
+            @if (repeatable) {
+              <small>{{ 'modelEnvRepeatableOkSmall' | translate }}</small>
+            }
+            @if (!repeatable) {
+              <small>{{ 'modelEnvRepeatableSmall' | translate: [info.temperature] }}</small>
+            }
+          </div>
+        </div>
+        <div class="model-env-row">
+          <div class="model-env-rk">{{ 'modelEnvInput' | translate }}</div>
+          <div class="model-env-rv">
+            <span class="model-env-dot" [class.model-env-dot-g]="!inputOver" [class.model-env-dot-o]="inputOver"></span>
+            <span [class.text-ok]="!inputOver" [class.text-warn]="inputOver">{{ (inputOver ? 'modelEnvInputOverLabel' : 'modelEnvComplete') | translate
+            }}</span>
+            — {{ 'modelEnvTokensUsed' | translate: [fmtInt(info.promptTokens), fmtInt(info.maxInputTokens)] }}
+            @if (!inputOver) {
+              <small>{{ 'modelEnvInputSmall' | translate }}</small>
+            }
+            @if (inputOver) {
+              <small>{{ 'modelEnvInputOverSmall' | translate }}</small>
+            }
+          </div>
+        </div>
+        <div class="model-env-row">
+          <div class="model-env-rk">{{ 'modelEnvOutput' | translate }}</div>
+          <div class="model-env-rv">
+            {{ 'modelEnvTokensCount' | translate: [fmtInt(info.completionTokens)] }}
+            @if (!outputCut) {
+              <small>{{ 'modelEnvOutputSmall' | translate: [fmtInt(info.maxOutputTokens)] }}</small>
+            }
+            @if (outputCut) {
+              <small>{{ 'modelEnvOutputCutSmall' | translate: [info.finishReason] }}</small>
+            }
+          </div>
+        </div>
+        <div class="model-env-row">
+          <div class="model-env-rk">{{ 'modelEnvRun' | translate }}</div>
+          <div class="model-env-rv">
+            <span class="model-env-dot" [class.model-env-dot-g]="!runFailed" [class.model-env-dot-r]="runFailed"></span>
+            @if (!runFailed) {
+              {{ 'modelEnvCompletedIn' | translate: [$safeNavigationMigration(evalData?.duration) | format:'duration']
+              }}
+            } @else {
+              <span class="text-bad">{{ 'modelEnvFailed' | translate }}</span>
+            }
+            @if (!runFailed) {
+              <small>{{ 'modelEnvRunSmall' | translate: [retries] }}</small>
+            }
+            @if (runFailed) {
+              <small>{{ 'modelEnvRunFailedSmall' | translate: [info.evalStatus] }}</small>
+            }
+          </div>
+        </div>
+      </div>
+      <!-- Toggle: show more / audit detail (expands the dialog to max height) -->
+      <!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+      <button type="button" class="btn-toggle-audit" [class.active]="auditOpen" (click)="toggleAudit()">
+        <span class="icon">{{ auditOpen ? 'expand_less' : 'expand_more' }}</span>
+        <span>{{ (auditOpen ? 'modelEnvShowLess' : 'modelEnvShowMore') | translate }}</span>
+      </button>
+      <!-- Level 2: detailed audit groups (collapsible) -->
+      <div class="model-env-level2" [class.show]="auditOpen">
+        @for (grp of auditGroups; track grp) {
+          <div class="audit-grp">
+            <div class="audit-grp-h">{{ grp.title | translate }}</div>
+            <div class="audit-pairs">
+              @for (pair of grp.pairs; track pair) {
+                <div class="audit-pair" [class.full]="pair.full">
+                  <span class="audit-pk">{{ pair.k | translate }}</span>
+                  <span class="audit-pv" [class.mono]="pair.mono" [class.none]="pair.none">{{ pair.v }}</span>
+                </div>
+              }
+            </div>
+            @for (hint of grp.hints; track hint) {
+              <div class="audit-hint">
+                <span class="icon hint-icon">warning</span>
+                <span [innerHTML]="hint"></span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="model-env-unavailable">
+        <span class="icon">info</span>
+        <span>{{ 'modelEnvInfoUnavailable' | translate }}</span>
+      </div>
+    }
+
+  </div>
+
+  <div class="model-env-footer">
+    <!-- <button type="button" class="model-env-btn" (click)="close()">{{ 'cancel' | translate }}</button>
+    <button type="button" *ngIf="hasInfo" class="model-env-btn model-env-btn-dark" [class.model-env-btn-copied]="copiedJson"
+      [attr.title]="'modelEnvCopyJsonTitle' | translate" (click)="copyJson()">
+      <span class="icon">{{ copiedJson ? 'check' : 'content_copy' }}</span>
+      <span>{{ (copiedJson ? 'modelEnvCopiedJson' : 'modelEnvCopyJson') | translate }}</span>
+    </button> -->
+  </div>
+
+</div>
+
+</app-page>

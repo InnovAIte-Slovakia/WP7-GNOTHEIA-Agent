@@ -1,0 +1,21 @@
+<div class="button-screen-holder pagination">
+  @if (currentDate) {
+    <div class="d-flex align-items-center">
+      @if (!hideFirstLast) {
+        <button [class]="btnClass" [disabled]="firstDate === currentDate" title="{{ firstDateFormatted }}"
+        (click)="dateChange.emit(firstDate)">first_page</button>
+      }
+      <button [class]="btnClass" [disabled]="prevDate === currentDate" title="{{ prevDateFormatted }}"
+      (click)="dateChange.emit(prevDate)">navigate_before</button>
+      <span bsDatepicker #dp="bsDatepicker" triggers="manual" [bsConfig]="bsConfig" [bsValue]="currentDateDate" (bsValueChange)="bsValueChange($event)"></span>
+      <span class="date-text mx-3" [class.with-date-picker]="datePicker" (click)="datePicker && dp.toggle()">
+      {{ currentDateFormatted }}</span>
+      <button [class]="btnClass" [disabled]="nextDate === currentDate" title="{{ nextDateFormatted }}" (click)="dateChange.emit(nextDate)">
+      navigate_next</button>
+      @if (!hideFirstLast) {
+        <button [class]="btnClass" [disabled]="lastDate === currentDate" title="{{ lastDateFormatted }}"
+        (click)="dateChange.emit(lastDate)">last_page</button>
+      }
+    </div>
+  }
+</div>

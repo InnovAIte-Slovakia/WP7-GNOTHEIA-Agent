@@ -1,0 +1,107 @@
+# Generated/modified by AI opencode, used model litellm/glm-5.3
+# Default values for gnotheia-agent (UI, Apache httpd serving the Angular bundle).
+# Environment-specific overrides belong to the deployment (for example the values of
+# an Argo CD Application).
+
+replicaCount: 1
+image:
+  registry: registry.example.com
+  repository: gnotheia/gnotheia-agent
+  pullPolicy: IfNotPresent
+  # Bumped automatically by the CI `deploy:ui` job on every numeric git tag.
+  tag: "46"
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+serviceAccount:
+  create: true
+  # httpd never talks to the Kubernetes API.
+  automount: false
+  annotations: {}
+  name: ""
+podAnnotations: {}
+podLabels: {}
+# httpd runs as www-data (uid/gid 82 in the httpd:alpine image); the Dockerfile
+# sets USER 82:82 as well.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 82
+  runAsGroup: 82
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+service:
+  type: ClusterIP
+  port: 8080
+# Istio VirtualService for external traffic routing.
+# The UI host also fronts the backend: every prefix in `backendRoutes` is routed
+# to the given in-cluster service BEFORE the default (UI) route, so the browser
+# sees one origin for /gnotheia-agent/ui and /gnotheia-pp/svc.
+istio:
+  enabled: false
+  gateway: "istio-system/istio-gw"
+  hostname: "gnotheia-agent-dev.example.com"
+  backendRoutes:
+    - name: gnotheia-pp-svc
+      prefix: /gnotheia-pp/svc
+      host: gnotheia-pp.gnotheia-pp.svc.cluster.local
+      port: 8080
+    - name: otel-traces # browser OpenTelemetry → Tempo
+      prefix: /v1/traces
+      host: tempo.observability.svc.cluster.local
+      port: 4318
+      # Deferred:
+      # - name: gnotheia-pp-api      # framework info API / incident report
+      #   prefix: /api/v1
+      #   host: gnotheia-pp.gnotheia-pp.svc.cluster.local
+      #   port: 8080
+# Static-content profile: httpd idles at ~10–30 Mi.
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+# /healthz is a static file in the image (docker/healthz).
+startupProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  periodSeconds: 2
+  failureThreshold: 30
+  timeoutSeconds: 2
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  periodSeconds: 10
+  failureThreshold: 3
+  timeoutSeconds: 2
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  periodSeconds: 10
+  failureThreshold: 3
+  timeoutSeconds: 2
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+# httpd needs one writable location with readOnlyRootFilesystem: PidFile and
+# DefaultRuntimeDir both point at /tmp (docker/httpd.conf).
+volumes:
+  - name: tmp
+    emptyDir:
+      sizeLimit: 16Mi
+volumeMounts:
+  - name: tmp
+    mountPath: /tmp
+nodeSelector: {}
+tolerations: []
+affinity: {}

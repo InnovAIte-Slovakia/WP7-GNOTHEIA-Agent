@@ -1,0 +1,34 @@
+<nav class="pager">
+  <ul class="pagination">
+    <li class="pager-item">
+      <a class="pager-link fast-forward pager-action text-hover-primary text-primary fa fa-angle-double-left" [class.disabled]="currentPage === 1" href="#"
+      (click)="handlePage($event, 1)"></a>
+    </li>
+    <li class="pager-item">
+      <a class="pager-link next pager-action text-hover-primary text-primary fa fa-angle-left" [class.disabled]="currentPage === 1" href="#"
+      (click)="handlePrev($event)"></a>
+    </li>
+    @for (index of pages; track index) {
+      <li class="pager-item">
+        <a class="pager-link page" [class.bg-primary]="index === currentPage" [class.selected]="index === currentPage" href="#"
+          (click)="handlePage($event, index)">
+          {{ index }}
+        </a>
+      </li>
+    }
+    <li class="pager-item">
+      <a class="pager-link back pager-action text-hover-primary text-primary fa fa-angle-right" [class.disabled]="currentPage === pagesCount" href="#"
+      (click)="handleNext($event)"></a>
+    </li>
+    <li class="pager-item">
+      <a class="pager-link fast-backward pager-action text-hover-primary text-primary fa fa-angle-double-right" [class.disabled]="currentPage === pagesCount"
+      href="#" (click)="handlePage($event, pagesCount)"></a>
+    </li>
+  </ul>
+  <div class="pages-info">
+    <span class="page bg-hover-primary">{{ 'pager-page' | translate }}</span>
+    <span class="page bg-hover-primary page-current">{{currentPage}}</span>
+    <span class="page bg-hover-primary page-of">{{ 'pager-of' | translate }}</span>
+    <span class="page bg-hover-primary page-count">{{pagesCount}}</span>
+  </div>
+</nav>

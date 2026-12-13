@@ -1,0 +1,81 @@
+<div class="field-label" [attr.title]="labelAsTitle ? (label ? label : (labelCode | translate)) : null">
+  <!-- AR not using 'title' directly not to print empty one-->
+  @if (label || labelCode) {
+    <label [for]="id">
+      @if (labelHref) {
+        <a [class]="labelClass" [routerLink]="labelHref" [target]="openHrefInNewTab(labelHrefInNewTab)">
+          <ng-container *ngTemplateOutlet="labelControl"></ng-container>
+        </a>
+      } @else {
+        <span class="label-content">
+          {{label ? label : (labelCode | translate)}}
+          @if (labelSuffixCode) {
+            <small>{{labelSuffixCode | translate}}</small>
+          }
+        </span>
+      }
+      @if (labelNewHref) {
+        <span> / </span>
+      }
+      @if (labelNewHref) {
+        <a class="label-href" [routerLink]="labelNewHref" [target]="openHrefInNewTab(labelNewHrefInNewTab)">
+          {{ labelNew || 'new' | translate}}
+        </a>
+      }
+    </label>
+  }
+  <ng-template #tooltipTemplate>
+    @if (tooltipAsDialog) {
+      <div class="modal-header">
+        <h4 class="modal-title pull-left">{{ label ? label : (labelCode | translate) }}</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    }
+    <div [class.modal-body]="tooltipAsDialog">
+      <div innerHtml="{{tooltipText ? tooltipText : (tooltipCode | translate)}}"></div>
+    </div>
+  </ng-template>
+  <!-- Simple hack to show html content in tooltip-->
+  @if (tooltipCode || tooltipText || tooltipClick) {
+    <span>
+      @if (!tooltipAsDialog && !tooltipClick) {
+        <span class="fa tooltip-icon" [ngClass]="tooltipIconClass" aria-hidden="true" [tooltip]=tooltipTemplate
+        container="body"></span>
+      }
+      @if (tooltipAsDialog || tooltipClick) {
+        <span class="fa tooltip-icon" [ngClass]="tooltipIconClass" style="cursor:pointer;" aria-hidden="true"
+        (click)="openModal(tooltipTemplate)"></span>
+      }
+    </span>
+  }
+</div>
+
+<div class="field-content" [class.input-group]="hasAddon" [class.is-invalid]="hasError" [class.is-date-control]="!noDateControlClass && dateControl"
+  [class.is-date-time-control]="!noDateControlClass && dateTimeControl" [class.is-date-month-year-control]="!noDateControlClass && dateMonthYearControl"
+  [class.d-contents]="displayContents">
+  @if (addonBeforeCode) {
+    <span class="input-group-addon">{{addonBeforeCode | translate}}</span>
+  }
+  <ng-content></ng-content>
+  @if (addonAfterCode) {
+    <span class="input-group-addon">{{addonAfterCode | translate}}</span>
+  }
+  @if (showClearBtn) {
+    <span class="clear fa fa-times" (click)="clearValue()"></span>
+  }
+</div>
+
+@if (hasError) {
+  <div class="invalid-feedback form-text">{{errorMessage}}</div>
+}
+
+<ng-template #labelControl>
+  <span class="label-content">
+    {{label ? label : (labelCode | translate)}}
+    @if (labelSuffixCode) {
+      <small>{{labelSuffixCode | translate}}</small>
+    }
+  </span>
+</ng-template>

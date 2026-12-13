@@ -1,0 +1,204 @@
+.form-gridXX {
+  display: grid;
+  grid-template-columns: $custom-label-width calc(50% - $custom-label-width) 1fr;
+  grid-gap: 0px 10px;
+
+  .grid-contents {
+    // AR: na elementy ktore (nechcene) wrapuju grid celly
+    display: contents !important;
+  }
+
+  &,
+  & > .grid-contents,
+  & > .grid-contents > .grid-contents,
+  & > .grid-contents > .grid-contents > .grid-contents {
+    // AR: ak bude treba, pridame viac vnoreni, zatial 3
+    & > *:not(label):not(.lab):not(app-input-message) {
+      display: flex;
+      align-items: center;
+      height: fit-content;
+    }
+  }
+}
+
+.form-grid-2 {
+  grid-template-columns: $custom-label-width 1fr;
+}
+
+.form-grid-4 {
+  grid-template-columns: $custom-label-width 1fr $custom-label-width 1fr;
+}
+
+.form-grid-4-auto {
+  grid-template-columns: auto 1fr auto 1fr;
+}
+
+.form-grid-6 {
+  grid-template-columns: $custom-label-width 1fr $custom-label-width 1fr $custom-label-width 1fr;
+}
+
+.full-row {
+  grid-column: 1/-1;
+}
+
+.legend-chb label {
+  color: $dark-theme-text-muted;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.form-heading {
+  color: $dark-theme-text-muted;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 20px;
+  margin-bottom: 10px;
+
+  grid-column: 1/-1; // if used in grid
+
+  &:not(:first-child):not(.no-heading-border),
+  &.heading-border {
+    border-top: 1px solid $dark-theme-header-border;
+    padding-top: 20px;
+  }
+
+  &.form-heading-with-btn {
+    display: flex;
+    align-items: center;
+    // padding: 7px 15px;
+
+    .btn {
+      margin-top: 0;
+      margin-bottom: 0;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+  }
+
+  &.form-heading-with-chb {
+    display: flex;
+    align-items: center;
+
+    .app-input,
+    label:not(.custom-control-label) {
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 13px;
+      font-weight: normal;
+      color: $dark-theme-text-primary;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+
+    .custom-control {
+      height: auto;
+
+      .custom-control-label::before,
+      .custom-control-label::after {
+        top: 3px;
+      }
+    }
+  }
+
+  &.form-heading-radio {
+    display: flex;
+    align-items: center;
+    padding: 3px 15px;
+
+    .custom-control-label::before,
+    .custom-control-label::after {
+      top: 3px;
+    }
+
+    .radio-label {
+      margin-top: 1px;
+    }
+  }
+}
+
+.collapse-wrapper,
+.collapse-wrapper > .d-contents,
+.collapse-wrapper > .d-contents > .d-contents,
+.collapse-wrapper > .d-contents > .d-contents > .d-contents {
+  margin: 20px 0;
+  border-top: 1px solid $dark-theme-header-border;
+  border-bottom: 1px solid $dark-theme-header-border;
+
+  & > .form-heading {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: $dark-theme-text-muted;
+    margin-top: 20px !important; // to overide .content-wrapper's first child
+    // margin-bottom: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    margin-bottom: 20px;
+
+    .icon {
+      color: $dark-theme-text-muted;
+    }
+  }
+
+  & > .collapse {
+    // border-top: 1px solid #e4ebf5;
+
+    & > *:last-child {
+      margin-bottom: 20px;
+    }
+  }
+
+  & + .collapse-wrapper {
+    margin-top: -20px;
+    border-top: 0;
+  }
+}
+
+// .collapse-wrapper.content-wrapper,
+// .collapse-wrapper.content-wrapper > .d-contents,
+// .collapse-wrapper.content-wrapper > .d-contents > .d-contents,
+// .collapse-wrapper.content-wrapper > .d-contents > .d-contents > .d-contents {
+// border-top: 0;
+// border-bottom: 0;
+// }
+
+.content-wrapper>.form-heading:first-child,
+.content-wrapper>*:first-child>.form-heading:first-child,
+.content-wrapper>*:first-child>*:first-child>.form-heading:first-child,
+.content-wrapper>*:first-child>*:first-child>*:first-child>.form-heading:first-child
+
+/*for nested in components, we can add more levels*/ {
+  border-top: 0;
+  margin-top: 5px;
+}
+
+.table-grid {
+  display: grid;
+  background: $dark-theme-header-border;
+  border: 1px solid $dark-theme-header-border;
+  grid-gap: 1px;
+
+  & > * {
+    padding: 5px;
+    background-color: $dark-theme-card-bg;
+    color: $dark-theme-text-primary;
+  }
+
+  & > .lab {
+    padding: 5px;
+    background-color: $dark-theme-btn-bg;
+    color: $dark-theme-text-muted;
+  }
+}

@@ -1,0 +1,675 @@
+@use "sass:math";
+
+@import "variables";
+@import "mixins";
+
+@import "buttons";
+@import "custom-form";
+@import "date-control";
+@import "form-grid";
+@import "icon";
+@import "input-component";
+@import "modal";
+@import "ng-select-bootstrap-theme";
+@import "pager";
+@import "table";
+@import "toastr";
+@import "typography";
+
+html {
+  font-size: 13px;
+}
+
+body {
+  background-color: $dark-theme-bg;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-attachment: fixed;
+}
+
+// due to icons
+.btn > *,
+.dropdown-item > * {
+  vertical-align: middle;
+}
+
+.d-contents {
+  display: contents;
+}
+
+.btn,
+.form-control,
+ng-select,
+.txt,
+label:not(.custom-control-label):not(.radio-label):not(.chb-label),
+.lab,
+.app-input-read-only,
+.custom-control,
+.invalid-feedback {
+  margin: $custom-control-margin;
+}
+
+file-upload {
+  .upload-input {
+    width: auto !important;
+    height: 60px !important;
+  }
+}
+
+.app-input-read-only .txt {
+  margin: 0;
+  width: 100%;
+}
+
+.form-control,
+.invalid-feedback {
+  width: calc(100% - 5px); // we need to substract margin
+}
+
+label:not(.custom-control-label):not(.radio-label):not(.chb-label),
+.lab {
+  font-weight: 500;
+  height: 30px;
+  margin-top: 2.5px;
+  margin-bottom: 2.5px;
+  padding-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block !important;
+  padding-top: 9px;
+  width: 100%;
+  color: $dark-theme-text-primary;
+
+  a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+}
+
+.lab > label {
+  height: auto;
+  margin: 0 !important;
+}
+
+.fa {
+  @include icon(19px);
+
+  &.tooltip-icon {
+    margin-top: 8px;
+
+    &::before {
+      content: "info";
+    }
+  }
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+}
+
+field {
+  display: block;
+
+  &.with-icon {
+    .field-content {
+      position: relative;
+    }
+
+    .icon {
+      // if we do not have also label
+      position: absolute;
+      top: 7px;
+      right: 13px;
+      color: $body-color;
+    }
+
+    .form-control-sm + .icon {
+      top: 4px;
+      right: 9px;
+    }
+
+    input {
+      padding-right: 36px;
+    }
+  }
+}
+
+app-text {
+  flex-direction: column;
+  display: flex;
+  margin-top: 2.5px;
+  margin-bottom: 2.5px;
+  align-items: stretch;
+
+  .lab {
+    // width: 250px;
+    // min-width: 250px;
+    font-weight: 600;
+    min-height: 25px;
+    height: auto;
+    display: flex;
+    align-items: flex-end;
+    margin-top: 2.5px;
+    margin-bottom: 2.5px;
+    padding-bottom: 5px;
+    align-self: flex-start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+
+    a {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+  }
+
+  .txt {
+    min-height: 30px;
+    padding: 6px $input-btn-padding-x; // AR: aby sa to zhodovalo s inputom, ktory ma este aj border 1px
+    border-radius: 10px;
+    background-color: $dark-theme-bg;
+    border: 1px solid $dark-theme-search-border;
+    color: $dark-theme-text-primary;
+    flex-grow: 1;
+  }
+
+  &.right .txt {
+    text-align: right;
+  }
+
+  &.edit-icons {
+    .txt {
+      position: relative;
+
+      a {
+        position: absolute;
+        right: 25px;
+        top: 5px;
+        text-decoration: none !important;
+        color: #696a6a;
+        font-size: 19px;
+
+        &:hover,
+        &:active,
+        &:focus {
+          color: $blue;
+        }
+      }
+
+      a + a {
+        right: 5px;
+      }
+    }
+  }
+
+  &.single .txt a {
+    right: 5px;
+  }
+}
+
+app-text-chb {
+  .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: $steel-blue !important;
+    border-color: $steel-blue !important;
+  }
+
+  .custom-checkbox {
+    max-width: 100%;
+
+    .chb-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+// scrollbars
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #49416a;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #28243a;
+  border-radius: 0px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #49416a #28243a;
+}
+
+// override bootsrtrap reset
+a:not([href]):not(.dropdown-item):not([dropdowntoggle]) {
+  //but keep for dropdowns
+  text-decoration: underline !important;
+}
+
+a:not([href]) {
+  // add curson also to links without href
+  cursor: pointer;
+}
+
+.form-control:not([disabled]):not([readonly]):hover {
+  // bootstrap does not set this
+  border-color: $input-focus-border-color;
+}
+
+// Disabled and read-only fields must not look or behave editable.
+// The browser still allows placing a text caret/selection inside disabled/readonly controls on mouse
+// press, which renders as a blinking cursor, so make them inert to the pointer as well.
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+input:disabled,
+textarea:disabled,
+select:disabled,
+input[readonly]:not([disabled]),
+textarea[readonly]:not([disabled]),
+select[readonly]:not([disabled]) {
+  cursor: default;
+  caret-color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+input:disabled:focus,
+textarea:disabled:focus,
+select:disabled:focus,
+input[readonly]:not([disabled]):focus,
+textarea[readonly]:not([disabled]):focus,
+select[readonly]:not([disabled]):focus {
+  background-color: $input-disabled-bg;
+  border-color: $input-border-color;
+  box-shadow: $input-box-shadow;
+}
+
+// FORM VALIDATION
+.is-invalid {
+  .form-control.ng-invalid,
+  ng-select.ng-invalid > .ng-select-container {
+    border-color: $error !important;
+  }
+
+  .form-control.ng-invalid:focus,
+  ng-select.ng-invalid.ng-select-focused > .ng-select-container {
+    box-shadow: $error-box-shadow !important;
+  }
+
+  .custom-control [type="checkbox"].ng-invalid + .custom-control-label:before {
+    background-color: $error !important;
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: $input-height;
+}
+
+.init-loading {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  // Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+  background: url("assets/images/loading.gif") center / 100px no-repeat;
+}
+
+// turn offer number scroll (at least for insured count it takes space)
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+gui-blocker > * {
+  z-index: 2000 !important;
+
+  .progress-bar {
+    background-color: $blue !important;
+  }
+}
+
+.msg {
+  display: flex;
+  min-height: 30px;
+  padding-left: 5px;
+  align-items: center;
+  border-radius: 3px;
+  line-height: 13px;
+  margin: 2.5px 0;
+
+  &::before {
+    @include icon(19px);
+    margin-right: 5px;
+  }
+}
+
+.msg-err {
+  background-color: #ffe1e5;
+  color: #e3726e;
+
+  &::before {
+    content: "error";
+  }
+}
+
+.msg-warn {
+  background-color: #faefbb;
+  color: #c7a409;
+
+  &::before {
+    content: "error";
+  }
+}
+
+.msg-info {
+  background-color: #cae4fb;
+  color: #4082bd;
+
+  &::before {
+    content: "info";
+  }
+}
+
+.msg-success {
+  background-color: #d5f1e4;
+  color: #34c38f;
+
+  &::before {
+    content: "check_circle";
+  }
+}
+
+field-chb.required .chb-label:after,
+.required .field-label label:after {
+  // added field label, not to hit also other labels inside (e.g. cin multi select)
+  content: "*";
+  color: $danger;
+  margin-left: 3px;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 30px;
+  border-radius: 10px;
+  background-color: $dark-theme-card-bg;
+  border: 1px solid $dark-theme-header-border;
+  padding: 30px;
+}
+
+.scroll-area > form {
+  border-radius: 10px;
+  background-color: $dark-theme-card-bg;
+  border: 1px solid $dark-theme-header-border;
+  padding: 30px;
+}
+
+// Opt-in for pages whose content can grow beyond the viewport (e.g. enum
+// editors): keep the page filled, but let it grow and scroll as a whole.
+// Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4.1-flash
+app-page.page-scrollable .scroll-area {
+  overflow-y: auto;
+}
+
+app-page.page-scrollable .scroll-area > * {
+  min-height: 100%;
+}
+
+tabs,
+.like-tabs {
+  display: block;
+
+  .nav-tabs {
+    margin: 20px 2.5px 0;
+    padding: 0;
+    overflow: hidden; // not to see shadows down
+
+    .nav-item {
+      flex: none;
+      cursor: pointer;
+
+      &.disabled {
+        cursor: not-allowed;
+
+        .tab-text {
+          color: #898989 !important;
+        }
+      }
+
+      .nav-link {
+        border-bottom: 0;
+        margin-bottom: 0 !important;
+        padding: 10px 15px;
+        background-color: $dark-theme-btn-bg !important;
+
+        .tab-text {
+          margin: 0 !important;
+          width: auto !important;
+          font-weight: 500;
+          color: $dark-theme-text-muted;
+        }
+
+        &:hover {
+          .tab-text {
+            color: $dark-theme-text-primary;
+          }
+        }
+
+        &.active {
+          background-color: $dark-theme-card-bg !important;
+
+          .tab-text {
+            color: $dark-theme-text-primary;
+          }
+        }
+      }
+    }
+  }
+
+  tab,
+  .like-tab {
+    display: block;
+
+    .pane {
+      margin: 0 2.5px 20px;
+      padding: 20px !important;
+    }
+  }
+}
+
+.content-wrapper-tabs {
+  // deprecated
+  margin-left: 10px;
+  margin-right: 10px;
+
+  & > tab > .pane {
+    margin: 0 20px 20px;
+    background-color: $dark-theme-card-bg;
+  }
+
+  & > .nav-tabs {
+    margin: 10px 10px 0;
+    padding: 0 10px 0;
+
+    .nav-item .nav-link.active {
+      background-color: $dark-theme-card-bg !important;
+
+      .tab-text {
+        color: $dark-theme-text-primary;
+      }
+    }
+  }
+}
+
+.page-tabs {
+  height: 100%;
+  flex-direction: column;
+
+  & > .nav-tabs {
+    margin-top: 0;
+
+    .nav-link {
+      border: none;
+    }
+  }
+
+  & > tab {
+    display: contents;
+
+    & > .pane {
+      height: calc(100% - 36px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      border: 0 !important;
+    }
+  }
+}
+
+.chb-wrapper,
+.radio-wrapper {
+  display: flex;
+  // align-items: center; // AR: toto asi nepotrebujeme, minimalne to sposobuje problem, ak sa inde v riadku objavi error message
+  padding-top: 35px; // size of label (30 + 5px padding)
+  flex-wrap: wrap;
+
+  label {
+    margin-left: 3px;
+  }
+
+  label + & {
+    // ak je pred wrapperom label (skor sa pouzije pri radio, ako pre checkbox)
+    padding-top: 0;
+  }
+}
+
+.invalid-feedback {
+  display: block; // default display:none, we are using ngif instead, show always
+  font-size: 1rem;
+  margin-top: 4px;
+  color: $red;
+}
+
+.form-group {
+  margin-bottom: 0;
+}
+
+.form-grid-content {
+  // border: 0 !important;
+  padding: 0 15px 20px;
+  margin: 0 2.5px 5px;
+  border: 1px solid $dark-theme-header-border;
+}
+
+.label-href {
+  color: $body-color !important;
+}
+
+.form-grid .label-section .fa {
+  color: $blue !important;
+}
+
+.badge {
+  position: absolute;
+  background: $red;
+  color: white !important;
+  font-size: 12px;
+  border: 1px solid $red;
+  font-weight: normal;
+  padding: 2px 5px;
+  top: -10px;
+  left: 14px;
+  border-radius: 4px;
+}
+
+.opt-val {
+  font-weight: 600;
+}
+
+.opt-lab {
+  font-size: 10px;
+}
+
+[echarts] {
+  height: 450px;
+}
+
+.sub-section {
+  padding: 0 15px 20px;
+  margin: 0 2.5px 5px;
+  border: 1px solid $dark-theme-header-border;
+}
+
+.menu-heading {
+  color: $dark-theme-text-muted;
+  text-transform: uppercase;
+  border-bottom: 1px solid $dark-theme-header-border;
+  margin: 0 2.5px;
+  padding-bottom: 5px;
+  font-size: 12px;
+  font-weight: 700;
+
+  &.with-reset {
+    display: flex;
+
+    a,
+    button {
+      margin: 0;
+      margin-left: auto;
+      padding: 0;
+      border: none;
+      color: $royal-blue;
+      font-size: 12px;
+      line-height: 11px;
+    }
+  }
+}
+
+.popover {
+  max-width: 800px;
+}
+
+upload-btn {
+  &,
+  label:not(.custom-control-label):not(.radio-label):not(.chb-label) {
+    // need stronger rule
+    display: contents !important;
+  }
+}
+
+field.with-tooltip label {
+  width: auto !important;
+  margin-right: 5px !important;
+}
+
+app-text .lab .tooltip-icon {
+  margin-top: 0px;
+  margin-bottom: -4px;
+  line-height: 13px;
+  vertical-align: bottom;
+  margin-left: 5px;
+}
+
+.btn-upload.disabled,
+.btn-upload.disabled:hover {
+  color: #212529;
+  border-color: #b2b3bd !important;
+}
+
+hr {
+  border-top: 1px solid $dark-theme-header-border;
+}

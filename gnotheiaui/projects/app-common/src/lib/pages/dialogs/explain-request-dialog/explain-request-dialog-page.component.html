@@ -1,0 +1,20 @@
+<app-page [hideLeftMenu]="true">
+
+  <div class="explain-request">
+    <form [formValue]="state.data" (formValueChange)="store.updateForm($event)" novalidate autocomplete="off" class="explain-request-form">
+      <field labelCode="explainYourRequestComment" [displayContents]="true">
+        <textarea name="text" required ngModel maxlength="500" class="explain-request-textarea"
+          placeholder="{{ 'explainYourRequestCommentPlaceholder' | translate }}"></textarea>
+      </field>
+    </form>
+
+    <div class="explain-request-footer">
+      <div class="explain-request-footer-note"></div>
+      <div class="explain-request-footer-actions">
+        <button type="button" class="explain-request-btn explain-request-btn-secondary" (click)="modalComponent.close(null)">{{'cancel' | translate}}</button>
+        <button type="button" class="explain-request-btn explain-request-btn-primary" (click)="submit()">{{'submitRequest' | translate}}</button>
+      </div>
+    </div>
+  </div>
+
+</app-page>

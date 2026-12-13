@@ -1,0 +1,15 @@
+:host.critical .progress-bar {
+  background-color: #ef4123;
+}
+
+.progress-bar {
+  height: 100%;
+}
+
+.progress {
+  width: 100px;
+  cursor: pointer;
+  display: block;
+  margin: 0;
+  height: 3px;
+}

@@ -1,0 +1,140 @@
+@import "bootstrap/scss/tables";
+
+.table {
+  @extend .table-striped;
+  @extend .table-bordered;
+  // @extend .table-hover; // mame boxshadow, nie BG
+  margin: 5px 2.5px; // 2.5 to be aligned with for controls
+  display: table !important; // may be overriden in form-grid, so set back
+
+  thead th {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    background-color: #ddd;
+    vertical-align: middle;
+  }
+
+  thead th,
+  tbody + tbody {
+    border-bottom-width: $table-border-width;
+  }
+
+  tbody tr:hover {
+    box-shadow: inset 0 0 0 40px rgb(0 0 0 / 15%);
+  }
+
+  tr.row-selected {
+    &,
+    &:nth-of-type(odd) {
+      background-color: #ddeea8;
+    }
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(137 140 158 / 50%);
+  }
+
+  tr.red {
+    color: $red;
+  }
+  tr.fuchsia {
+    color: #f135d8;
+  }
+  tr.blue {
+    color: #005aaa;
+  }
+  tr.deepskyblue {
+    color: #009fd5;
+  }
+
+  .cell-ico,
+  .cell-ico-inline {
+    vertical-align: middle;
+
+    .btn-cell-ico {
+      @include icon(19px);
+      padding: 0;
+      width: 19px;
+      height: 19px;
+      border: 0;
+
+      &:hover {
+        color: white;
+        background-color: $secondary-color;
+      }
+    }
+  }
+
+  .cell-ico {
+    width: 35px;
+    padding: 0;
+    text-align: center;
+    position: relative;
+
+    .btn-cell-ico {
+      margin: 0;
+      // https://stackoverflow.com/questions/16961021/how-to-get-span-to-take-up-the-full-height-of-the-containing-td
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 0;
+    }
+  }
+
+  .cell-ico-inline {
+    padding: 0 5px;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    .btn-cell-ico {
+      margin: -2px 0; // pouzit spolu s inym textom - ay neroztahovalo velkost textu
+    }
+  }
+
+  .cell-radio {
+    width: 1px;
+    .custom-control {
+      height: $font-size-base * $line-height-base;
+      margin: 0;
+    }
+  }
+
+  .cdk-sort-header {
+    cursor: pointer;
+    position: relative;
+    padding-right: 20px !important; // so icon fits // AR: pre jdaup som to zatial zmensil
+
+    .sort-icon {
+      @include icon(19px);
+      position: absolute;
+      right: 0;
+      top: calc(50% - 10px);
+      color: #999999;
+
+      &.sorted {
+        background-color: $blue;
+        border-radius: 4px;
+        color: white;
+      }
+    }
+  }
+
+  .cell-input {
+    padding: 0; //no padding needed, input margin will do some spacing
+  }
+
+  &.table-text-center td {
+    vertical-align: middle;
+  }
+}
+
+lib-cdk-table-wrapper {
+  // due to box shadow on table
+  margin: -2px;
+  padding: 2px;
+}

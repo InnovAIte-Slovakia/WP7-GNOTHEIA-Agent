@@ -1,0 +1,222 @@
+.btn {
+  white-space: nowrap;
+}
+
+a.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary {
+  @include button-variant(
+    $dark-theme-btn-bg,
+    $dark-theme-search-border,
+    $dark-theme-search-border,
+    $hover-border: $dark-theme-accent,
+    $active-background: $dark-theme-card-bg,
+    $active-border: $dark-theme-accent
+  );
+  color: $dark-theme-text-primary;
+
+  &:disabled {
+    color: $dark-theme-text-muted;
+    background-color: rgba(40, 36, 58, 0.5);
+  }
+
+  &.btn-disabled {
+    color: $dark-theme-text-muted;
+    background-color: rgba(40, 36, 58, 0.5);
+    border-color: $dark-theme-search-border;
+  }
+}
+
+.btn-secondary-red {
+  @include button-variant($dark-theme-btn-bg, $red, $red, $hover-border: $red, $active-background: rgba($red, 0.2), $active-border: $red);
+  color: $red;
+  // border: 0;
+  // margin: 0;
+  // box-shadow: none !important;
+
+  // @include hover-focus-active() {
+  //   color: $green !important;
+  // }
+  &:disabled {
+    color: $red;
+    background-color: #e7e7e740;
+  }
+}
+
+.btn-sm {
+  border-radius: 5px;
+  height: 25px; // to match icon buttons
+  line-height: 1.231;
+}
+
+.btn-menu {
+  height: 30px; // to match icon buttons
+  padding: 0;
+}
+
+.btn-icon {
+  @include icon(19px);
+  padding: 3px 8px;
+  height: $input-height-strict;
+  // width: $input-height-strict;
+  width: 37px; // AR: icons seems to be wider than higher
+}
+
+.btn-svg-icon {
+  padding: 0px 0px;
+  margin: 0px 0px !important;
+  height: $input-height-strict;
+  // width: $input-height-strict;
+  width: 37px; // AR: icons seems to be wider than higher
+}
+
+.btn-text-and-icon {
+  // padding-left: calc($input-height-strict + $input-btn-padding-x); // AR: ked nemame highlight, mensi padding
+  padding-left: $input-height-strict;
+  position: relative;
+
+  &::before {
+    @include icon(19px);
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: calc($input-height-strict - 2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // background: hsla(0, 0%, 100%, 0.18); // AR: lenka nechce toto
+  }
+}
+
+.btn-text-and-icon.btn-sm {
+  // padding-left: calc(25px + $input-btn-padding-x); // AR: ked nemame highlight, mensi padding
+  padding-left: 25px;
+
+  &::before {
+    width: 25px;
+  }
+}
+
+.btn-search {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "search";
+  }
+}
+
+.btn-container .btn:first-child {
+  margin-left: 0;
+}
+
+.btn-print {
+  // AR: btn print je aj 'theme button' ale pouziva sa len na print, tam mozme rovno aj iikonku
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "print";
+  }
+}
+
+.btn-download {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "download";
+  }
+}
+
+.btn-map {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "map_search";
+  }
+}
+
+.btn-copy {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "content_copy";
+  }
+}
+
+.btn-paste {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "content_paste";
+  }
+}
+
+.btn-upload {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "upload";
+  }
+}
+
+.btn-filter {
+  @extend .btn-text-and-icon;
+  color: $dark-theme-text-primary !important;
+  padding-left: 30px;
+
+  &::before {
+    content: "filter_alt";
+    background: none;
+    margin-left: 0;
+  }
+}
+
+.btn-edit {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "edit";
+  }
+}
+
+.btn-add {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "add_circle";
+  }
+}
+
+.btn-delete {
+  @extend .btn-text-and-icon;
+
+  &::before {
+    content: "delete";
+  }
+}
+
+.btn-text {
+  color: $dark-theme-text-primary;
+}
+
+.btn-light {
+  @include button-variant($dark-theme-btn-bg, $dark-theme-search-border, $dark-theme-card-bg, $dark-theme-search-border, $dark-theme-card-bg, $dark-theme-search-border);
+  color: $dark-theme-text-primary;
+}
+
+.btn-icon-sm {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  margin-right: 0px !important;
+}
+
+.left-menu-wrapper .btn {
+  margin: 2.5px;
+  // padding-top: 5px;
+  // padding-bottom: 5px;
+}

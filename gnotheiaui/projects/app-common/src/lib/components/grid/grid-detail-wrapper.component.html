@@ -1,0 +1,15 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div class="form-heading form-heading-with-btn">
+  {{ titleCode | translate }}
+  <span class="ml-auto"></span>
+  @if (!readOnly) {
+    <a *ifToken="token" [routerLink]="editLink" class="btn btn-sm btn-edit btn-secondary">{{ 'edit' | translate }}</a>
+    @if (allowDelete) {
+      <button type="button" (click)="deleteClick()" class="btn btn-sm btn-delete btn-secondary-red">
+      {{ 'delete' | translate }}</button>
+    }
+  }
+  <button type="button" (click)="close.emit()" class="btn btn-secondary btn-icon btn-icon-sm" title="{{ 'closeDetail' | translate}}">close</button>
+</div>
+
+<ng-content></ng-content>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="43" viewBox="0 0 216 43" role="img" aria-labelledby="title">
+  <!-- SPDX-License-Identifier: CC0-1.0 -->
+  <!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash. -->
+  <title id="title">Sample application logo</title>
+  <g fill="#ffffff">
+    <rect x="3" y="7" width="30" height="30" rx="8" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+    <circle cx="18" cy="22" r="6" fill="#ffffff"/>
+    <text x="45" y="30" font-family="sans-serif" font-size="21" font-weight="600" letter-spacing="2">SAMPLE APP</text>
+  </g>
+</svg>

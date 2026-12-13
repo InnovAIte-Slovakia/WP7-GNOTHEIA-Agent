@@ -1,0 +1,6 @@
+{
+  "api.incident.report": "/api/v1/incident/report",
+  "sessionTimeoutMinutes": 45,
+  "sessionTimeoutMinutesCritical": 5,
+  "lang": "en"
+}

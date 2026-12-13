@@ -1,0 +1,34 @@
+.custom-control {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  z-index: auto;
+  height: $input-height;
+}
+.custom-control-input:focus ~ .custom-control-label::before {
+  box-shadow: $custom-control-indicator-focus-box-shadow; // AR: original aplikuje aj 'none' z $input-box-shadow, co dokopy nefunguje
+}
+
+.custom-control-input:disabled:checked ~ .custom-control-label::before {
+  border-color: $custom-control-indicator-disabled-border-color;
+}
+
+// // nullable checkbox
+// $nullable-checkbox-indicator-icon-unchecked: url("data:image/svg+xml,<svg  viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'><line x1='0' x2='8' y1='0' y2='8' stroke='black' stroke-width='2'/><line x1='0' x2='8' y1='8' y2='0' stroke='black' stroke-width='2'/></svg>");
+// $nullable-checkbox-indicator-icon-indeterminate: url("data:image/svg+xml,<svg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'><circle cx='8' cy='8' r='6' stroke='black' fill='transparent' stroke-width='3'/></svg>");
+
+// .custom-checkbox .custom-control-input.nullable {
+//   & ~ .custom-control-label::after {
+//     background-image: escape-svg($nullable-checkbox-indicator-icon-unchecked);
+//   }
+//   &:checked ~ .custom-control-label::after {
+//     background-image: escape-svg($custom-checkbox-indicator-icon-checked);
+//   }
+//   &:indeterminate ~ .custom-control-label::after {
+//     background-image: escape-svg($nullable-checkbox-indicator-icon-indeterminate);
+//   }
+// }
+
+.custom-control-label ~ label {
+  margin-left: 5px !important;
+}

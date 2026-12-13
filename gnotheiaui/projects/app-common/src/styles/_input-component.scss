@@ -1,0 +1,96 @@
+.app-input {
+
+  display: flex; // AR: toto upravi width vnutri pre 100% componenty, see demo page
+
+  .btn-remove-flat {
+    width: 15px;
+    height: 13px !important;
+    border: none;
+    padding: 0;
+    margin: 0 0 -2px;
+  }
+
+  .enum-list-input {
+    display: inline-block;
+
+    & > div:first-child {
+      display: flex;
+    }
+
+    button {
+      vertical-align: middle;
+      margin-left: 0;
+    }
+  }
+
+  .enum-list {
+    padding-inline-start: 0;
+    margin-bottom: 0;
+
+    & > li {
+      display: block;
+      padding-top: 3px;
+      white-space: normal;
+      position: relative;
+
+      &:last-child {
+        padding-bottom: 3px;
+      }
+    }
+  }
+
+  .multiautocomplete {
+    display: inline-block;
+
+    & > div:first-child {
+      display: flex;
+    }
+
+    button {
+      margin-left: 0;
+    }
+  }
+
+  .enum-picker-left-label {
+    margin-left: 5px;
+    margin-right: -5px;
+  }
+
+  .enum-picker-right-td {
+    text-align: right;
+  }
+
+  .enum-picker-checkbox {
+    height: 20px;
+    width: 20px;
+  }
+
+  .input-remove-button {
+    padding: 0;
+    height: 19px !important;
+    width: 19px;
+    vertical-align: bottom !important;
+  }
+
+  .autocomplete-add-button {
+    padding-left: 3px;
+    height: 24px !important;
+    width: 24px;
+    vertical-align: bottom !important;
+    margin-left: 5px;
+  }
+
+  .enum-picker-container {
+    display: grid;
+    grid-template-rows: repeat(var(--rowCount), auto);
+    grid-template-columns: repeat(var(--columnCount), auto);
+  }
+
+  .expand-width .ng-option {
+    white-space: normal !important;
+  }
+
+  .file-picker-input + .btn {
+    padding-top: 3px;
+  }
+}

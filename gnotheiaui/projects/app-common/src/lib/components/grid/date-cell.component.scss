@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.date-cell-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  color: #c5bee6;
+  font-size: 14px;
+  font-weight: 400;
+}
+.date-icon {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+// The date is clipped inside narrow grid columns; without these the text is
+// cut mid-value instead of ending with an ellipsis.
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+.date-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

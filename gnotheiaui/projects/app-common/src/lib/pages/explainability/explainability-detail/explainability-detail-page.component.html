@@ -1,0 +1,277 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model deepseek-v4.1-flash -->
+<!-- Layout mirrors the prototype explainability-detail.html (Request details / Requester / Explanation results / Attach document) -->
+<app-page [hideLeftMenu]="true">
+
+  <!-- Page Header (prototype .special_header) -->
+  <div class="ex-page-header">
+    <div class="ex-header-row">
+      <div class="ex-header-title-wrap">
+        <h2 class="ex-page-title">
+          <span>{{ state.form?.code || ('create' | translate) }}</span>
+          <span> {{ 'detail' | translate }}</span>
+        </h2>
+        <div class="ex-page-subtitle">{{ 'requestDetailsSubTitle' | translate }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-content-wrap">
+
+    <!-- 1. Request Details (prototype .object-box.eval-context-box) -->
+    <div class="ex-card">
+      <div class="ex-card-header-bar">
+        <div class="ex-side-left">
+          <span class="icon ex-ico-header">description</span>
+          <div class="ex-card-title">{{ 'requestDetails' | translate }}</div>
+        </div>
+        <div class="ex-status-wrap">
+          <span class="ex-status-label">{{ 'status' | translate }}:</span>
+          <span class="ex-status-badge" [ngClass]="statusModifier()">{{ state.form?.workflow?.state?.name }}</span>
+          <!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model deepseek-v4.1-flash -->
+          <!-- Workflow actions (same buttons as the search action column) -->
+          @if (actions().length) {
+            <div class="ex-wf-actions">
+              @for (action of actions(); track action) {
+                <button type="button" class="ex-btn-wf-action" [ngClass]="action.modifier" [attr.title]="action.label"
+                (click)="runAction(action)">{{ action.label }}</button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      <div class="ex-divider"></div>
+      <div class="ex-meta-row">
+        <div class="ex-meta-col">
+          <div class="ex-meta-label">{{ 'explId' | translate }}</div>
+          <div class="ex-meta-value">{{ state.form?.code || '—' }}</div>
+        </div>
+        <div class="ex-meta-col">
+          <div class="ex-meta-label">{{ 'polyContextVersion' | translate }}</div>
+          <div class="ex-meta-value">
+            <span>{{ state.form?.version?.version }}</span>
+          </div>
+        </div>
+        <div class="ex-meta-col">
+          <div class="ex-meta-label">{{ 'order' | translate }}</div>
+          <div class="ex-meta-value">
+            @if (state.form?.version?.order; as pcOrder) {
+              @if (polyContextUrl(); as pcUrl) {
+                <a class="ex-company-tag" [routerLink]="pcUrl" [title]="'viewInPolycontext' | translate">
+                  {{ pcOrder }}
+                </a>
+              } @else {
+                <span class="ex-company-tag">{{ pcOrder }}</span>
+              }
+            }
+            @if (!state.form?.version?.order) {
+              <span>—</span>
+            }
+          </div>
+        </div>
+        <div class="ex-meta-col">
+          <div class="ex-meta-label">{{ 'created' | translate }}</div>
+          <div class="ex-meta-value">{{ $safeNavigationMigration(state.form?._revision?.created?.date) | format:'dateTime' }}</div>
+        </div>
+        <div class="ex-meta-col">
+          <div class="ex-meta-label">{{ 'claimId' | translate }}</div>
+          <div class="ex-meta-value">{{ state.form?.version?.claimId?.claimId }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Requester (prototype .object-box + .chat_box) -->
+    <div class="ex-card">
+      <div class="ex-card-header-bar">
+        <div class="ex-side-left">
+          <span class="icon ex-ico-header">person</span>
+          <div class="ex-card-title">{{ 'requester' | translate }}</div>
+        </div>
+      </div>
+      <div class="ex-divider"></div>
+      <div class="ex-chat-date">
+        <div class="ex-chat-date-label">{{ $safeNavigationMigration(state.form?._revision?.created?.date) | format:'date' }}</div>
+        <div class="ex-chat-box">
+          <div class="ex-chat-box-head">
+            <div class="ex-chat-author">{{ requesterName() }}</div>
+            <div class="ex-chat-time">
+              <span>{{ $safeNavigationMigration(state.form?._revision?.created?.date) | format:'time' }}</span>
+              @if (state.form?.request) {
+                <button type="button" class="ex-btn-copy-comment" [class.ex-copied]="copiedRequest"
+                  [attr.title]="(copiedRequest ? 'copied' : 'copy') | translate" [attr.aria-label]="'copy' | translate" (click)="copyRequest()">
+                  <span class="icon">content_copy</span>
+                </button>
+              }
+            </div>
+          </div>
+          @if (state.readonly) {
+            <div class="ex-chat-text">{{ state.form?.request }}</div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Explanation Results (prototype .object-box-copy#explanationResultsCard) -->
+    <div class="ex-card ex-card-copy">
+      <div class="ex-box-label-wrap">
+        <div class="ex-side-left">
+          <span class="icon ex-ico-header">forum</span>
+          <div class="ex-card-title">{{ 'explanationResults' | translate }}</div>
+        </div>
+        <div class="ex-side-right">
+          <span class="ex-analyst-meta">{{ analystMeta() }}</span>
+        </div>
+      </div>
+      <div class="ex-divider"></div>
+      @if (visible['chooseStartExplanation'] | async) {
+        <div class="ex-comment-box">
+          <label for="">{{ 'chooseStartExplanationToBeginRecordingTheResult' | translate}}</label>
+        </div>
+      }
+      <!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model deepseek-v4.1-flash -->
+      <div class="ex-comment-box">
+        <form class="ex-comment-form" [formValue]="state.form" (formValueChange)="store.updateForm($event)" novalidate autocomplete="off">
+          <field labelCode="explanationComment" class="ex-comment-field">
+            <textarea class="ex-comment-textarea" rows="4" [placeholder]="'explanationCommentPlaceholder' | translate" [disabled]="disabled['edit'] | async"
+            ngModel name="response" required></textarea>
+          </field>
+          @if (visible['cancelReason'] | async) {
+            <field labelCode="cancelReason" class="ex-comment-field">
+              <textarea class="ex-comment-textarea" rows="4" [disabled]="true" ngModel name="cancelReason"></textarea>
+            </field>
+          }
+          @if (visible['edit'] | async) {
+            <div class="ex-comment-actions">
+              <button type="button" class="ex-btn ex-btn-dark ex-btn-sm" [disabled]="!state.dirty" (click)="saveResponse()">{{ 'saveComment'
+              | translate }}</button>
+            </div>
+          }
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. Attach Explainability Document (prototype .object-box-copy#attachExplainabilityCard) -->
+    <div class="ex-card ex-card-copy">
+      <div class="ex-box-label-wrap">
+        <div class="ex-side-left">
+          <span class="icon ex-ico-header">attach_file</span>
+          <div class="ex-card-title">{{ 'attachExplainabilityDocument' | translate }}</div>
+        </div>
+        <div class="ex-side-right">
+          <span class="ex-count-badge">{{ attachments().length }} {{ 'documents' | translate }}</span>
+        </div>
+      </div>
+      <div class="ex-divider"></div>
+      <div class="ex-attach-grid">
+
+        <!-- Left: attached documents table -->
+        <div class="ex-attach-table-panel">
+          <div class="ex-meta-label ex-label-block ex-label-gap">{{ 'attachedDocumentList' | translate }}</div>
+          @if (attachments().length) {
+            <div class="ex-table-panel">
+              <table class="ex-table">
+                <thead>
+                  <tr>
+                    <th class="ex-th-name">
+                      <div class="ex-column-wrap"><span class="ex-th-label">{{ 'fileName' | translate }}</span></div>
+                    </th>
+                    <th class="ex-th-size">
+                      <div class="ex-column-wrap"><span class="ex-th-label">{{ 'fileSize' | translate }}</span></div>
+                    </th>
+                    <th class="ex-th-action">
+                      <div class="ex-column-wrap right"><span class="ex-th-label">{{ 'download' | translate }}</span></div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (doc of attachments(); track doc) {
+                    <tr>
+                      <td>
+                        <div class="ex-file-up">
+                          <div class="ex-file-name">{{ doc.fileName }}</div>
+                        </div>
+                        <div class="ex-file-down">
+                          <div class="ex-file-meta">{{ 'uploaded' | translate }}: {{ $safeNavigationMigration(doc?.created?.date) | format:'dateTime' }}</div>
+                          <div class="ex-mini-tag"><strong>{{ fileExt(doc.fileName) }}</strong></div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="ex-size-text">{{ doc.fileSize | format:'bytes' }}</div>
+                      </td>
+                      <td>
+                        <div class="ex-column-wrap right">
+                          <button type="button" class="ex-btn-download" [attr.title]="'download' | translate" [attr.aria-label]="'download' | translate"
+                            (click)="downloadDoc(doc)">
+                            <span class="icon">file_download</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="ex-empty">
+              <span class="icon">inbox</span>
+              <span>{{ 'noAttachments' | translate }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Right: dropzone + staged files -->
+        @if (visible['edit'] | async) {
+          <div class="ex-upload-panel">
+            <div class="ex-meta-label ex-label-block ex-label-gap">{{ 'attachExplainabilityDocument' | translate }}</div>
+            <div class="ex-dropzone" [class.ex-dragover]="dragOver" (click)="fileInput.click()" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)"
+              (drop)="onDrop($event)">
+              <input #fileInput type="file" class="ex-file-input-hidden" accept=".pdf,.docx,.json,.md,.txt" multiple (click)="$event.stopPropagation()"
+                (change)="onFilesPicked($event)">
+              <div class="ex-dropzone-inner">
+                <div class="ex-dropzone-icon">
+                  <span class="icon">file_upload</span>
+                </div>
+                <div class="ex-dropzone-text">{{ 'clickOrDragToAttach' | translate }}</div>
+                <div class="ex-dropzone-sub">{{ 'attachFormatsHint' | translate }}</div>
+              </div>
+            </div>
+            <div class="ex-staging-wrap">
+              <div class="ex-staging-head">
+                <span>{{ 'filesReadyForUpload' | translate }}</span>
+                <span class="ex-staging-count">{{ stagedFiles.length }} {{ 'files' | translate }}</span>
+              </div>
+              @if (stagedFiles.length) {
+                <div class="ex-staging-list">
+                  @for (staged of stagedFiles; track staged; let i = $index) {
+                    <div class="ex-staging-row">
+                      <div class="ex-staging-info">
+                        <div class="ex-staging-name" [title]="staged.name">{{ staged.name }}</div>
+                      </div>
+                      <div class="ex-staging-meta-right">
+                        <div class="ex-staging-size">{{ staged.size | format:'bytes' }}</div>
+                        <button type="button" class="ex-staging-remove" [attr.title]="'remove' | translate" [attr.aria-label]="'remove' | translate"
+                          (click)="removeStaged(i)">
+                          <span class="icon">close</span>
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="ex-staging-empty">{{ 'noStagedFiles' | translate }}</div>
+              }
+              <div class="ex-staging-upload">
+                <button type="button" class="ex-btn ex-btn-dark ex-btn-full" [disabled]="!stagedFiles.length || state.uploading" (click)="uploadStaged()">
+                  <span class="icon">file_upload</span>
+                  <span>{{ 'uploadFiles' | translate }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+    </div>
+
+  </div>
+
+</app-page>

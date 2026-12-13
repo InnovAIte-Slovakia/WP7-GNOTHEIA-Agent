@@ -1,0 +1,365 @@
+$model-env-text: #edecf0;
+$model-env-body-text: #c4bee3;
+$model-env-label: #85809b;
+$model-env-border: #38324f;
+$model-env-white: #ffffff;
+$model-env-green: #03ffac;
+$model-env-orange: #f59e0b;
+$model-env-red: #ee3b76;
+$model-env-blue: #9cbdff;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.model-env {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+// prototype header subtitle (claim-detail.html .header_wrapper) —
+// sits under the modal title, the divider moved below it (_modal.scss)
+.model-env-subtitle {
+  flex-shrink: 0;
+  padding: 0 24px 16px;
+  background-color: #1e1b2e;
+  border-bottom: 1px solid $model-env-border;
+  color: #c5bee6;
+  font-size: 13.44px;
+  line-height: 1.3;
+}
+
+.model-env-ctx-bar {
+  flex-shrink: 0;
+  padding: 10px 24px;
+  background-color: #1b1827;
+  border-bottom: 1px solid $model-env-border;
+  color: $model-env-body-text;
+  font-size: 13.12px;
+  line-height: 1.4;
+
+  b {
+    color: $model-env-white;
+    font-weight: 600;
+  }
+}
+
+.model-env-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 24px 10px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.model-env-unavailable {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  color: $model-env-body-text;
+  font-size: 13.44px;
+}
+
+// ── Level 1: core rows ─────────────────────────────────────────────
+.model-env-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.model-env-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 11px 0;
+  border-bottom: 1px solid $model-env-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.model-env-rk {
+  flex: 0 0 132px;
+  padding-top: 3px;
+  color: $model-env-label;
+  font-size: 11.84px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.model-env-rv {
+  flex: 1 1 auto;
+  color: $model-env-text;
+  font-size: 14.72px;
+  line-height: 1.45;
+
+  small {
+    display: block;
+    margin-top: 3px;
+    color: $model-env-label;
+    font-size: 12.8px;
+    line-height: 1.35;
+  }
+}
+
+.model-env-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.model-env-dot-g {
+  background-color: $model-env-green;
+}
+
+.model-env-dot-o {
+  background-color: $model-env-orange;
+}
+
+.model-env-dot-r {
+  background-color: $model-env-red;
+}
+
+.text-ok {
+  color: $model-env-green;
+  font-weight: 600;
+}
+
+.text-warn {
+  color: $model-env-orange;
+  font-weight: 600;
+}
+
+.text-bad {
+  color: $model-env-red;
+  font-weight: 600;
+}
+
+.model-env-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid rgba($model-env-blue, 0.35);
+  border-radius: 100px;
+  background-color: rgba($model-env-blue, 0.12);
+  color: $model-env-blue;
+  font-size: 12.16px;
+  font-weight: 600;
+}
+
+.model-env-pill-onprem {
+  border-color: rgba($model-env-green, 0.4);
+  background-color: rgba($model-env-green, 0.14);
+  color: $model-env-green;
+}
+
+// ── Toggle: show more / audit detail ───────────────────────────────
+.btn-toggle-audit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 18px 0 14px;
+  padding: 10px 16px;
+  background-color: #28243a;
+  border: 1px solid #49416a;
+  border-radius: 8px;
+  color: $model-env-body-text;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+
+  .icon {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background-color: #393352;
+    border-color: #7b6fb0;
+    color: $model-env-white;
+  }
+
+  &.active {
+    background-color: #1b1827;
+    border-color: #584e80;
+    color: $model-env-white;
+  }
+}
+
+// ── Level 2: detailed audit groups ─────────────────────────────────
+.model-env-level2 {
+  display: none;
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid $model-env-border;
+
+  &.show {
+    display: block;
+  }
+}
+
+.audit-grp {
+  margin-top: 18px;
+}
+
+.audit-grp-h {
+  margin-bottom: 4px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid $model-env-border;
+  color: $model-env-label;
+  font-size: 11.52px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.audit-pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.audit-pair {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(73, 65, 106, 0.45);
+
+  &.full {
+    grid-column: 1 / -1;
+  }
+
+  &.full .audit-pk {
+    flex: 0 0 23%;
+  }
+}
+
+.audit-pk {
+  flex: 0 0 46%;
+  color: $model-env-label;
+  font-size: 12.8px;
+}
+
+.audit-pv {
+  flex: 1 1 auto;
+  color: $model-env-body-text;
+  font-size: 13.44px;
+  word-break: break-word;
+
+  &.mono {
+    color: $model-env-blue;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.48px;
+  }
+
+  &.none {
+    color: #6e6a84;
+    font-style: italic;
+  }
+}
+
+.audit-hint {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 9px;
+  padding: 8px 12px;
+  background-color: rgba($model-env-orange, 0.1);
+  border: 1px solid rgba($model-env-orange, 0.35);
+  border-radius: 6px;
+  color: #d8d3ec;
+  font-size: 12.8px;
+  line-height: 1.4;
+
+  .hint-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: $model-env-orange;
+    font-size: 14.08px;
+  }
+
+  b {
+    color: #ffd25d;
+  }
+}
+
+// ── Footer (prototype .reason-picker-footer + .button_gn_sec) ──────
+.model-env-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  background-color: #1e1b2e;
+  border-top: 1px solid #49416a;
+}
+
+.model-env-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  background-color: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: $model-env-text;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14.4px;
+  line-height: 1rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  .icon {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background-color: #5b5185;
+  }
+}
+
+.model-env-btn-dark {
+  background-color: rgba(91, 81, 133, 0.7);
+  border: 1px solid #584e80;
+
+  &:hover {
+    background-color: #5b5185;
+  }
+}
+
+.model-env-btn-copied {
+  border-color: #16a34a;
+  color: #4ade80;
+}
+
+@media screen and (max-width: 760px) {
+  .audit-pairs {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .model-env-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .model-env-rk {
+    flex: 0 0 auto;
+  }
+}

@@ -1,0 +1,18 @@
+// overriding gjax styles + applying theme
+
+.pager-wrapper {
+  display: flex;
+  align-items: center;
+
+  grid-pager {
+    display: contents;
+
+    .pages-info {
+      display: flex;
+      align-items: center;
+      .page {
+        margin-left: 3px;
+      }
+    }
+  }
+}

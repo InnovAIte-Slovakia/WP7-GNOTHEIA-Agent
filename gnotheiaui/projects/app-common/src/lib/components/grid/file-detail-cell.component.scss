@@ -1,0 +1,60 @@
+@import "projects/app-common/src/styles/variables";
+
+// Polycontext version documents table cell — prototype design
+// (up_data / low_data / mini-tag from gnotheia.webflow.css)
+// Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4-flash
+$pc-up-blue: #9cbdff;
+$pc-low: rgba(197, 190, 230, 0.4);
+$pc-tag-bg: #28243a;
+$pc-tag-border: #49416a;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.pc-doc-up {
+  color: $pc-up-blue;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-doc-down {
+  display: flex;
+  flex-flow: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.pc-doc-low {
+  color: $pc-low;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-doc-tag {
+  flex-shrink: 0;
+  color: rgba(197, 190, 230, 0.25);
+  text-align: center;
+  background-color: $pc-tag-bg;
+  border: 1px solid $pc-tag-border;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 12px;
+  display: flex;
+}

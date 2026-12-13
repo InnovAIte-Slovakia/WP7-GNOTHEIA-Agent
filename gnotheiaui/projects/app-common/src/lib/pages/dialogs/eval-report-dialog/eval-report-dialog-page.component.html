@@ -1,0 +1,36 @@
+<!-- Evaluation report dialog — evaluation history grid "VIEW" button
+(prototype: claim-detail.html #documentPreviewModal — meta strip, report body, pinned footer)
+Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page [hideLeftMenu]="true">
+
+  <div class="eval-report">
+
+    @if (hasCtx) {
+      <div class="eval-report-ctx-bar">
+        {{ 'evaluation' | translate }} <b>{{ ctxVersion }}</b>
+        &nbsp;·&nbsp; {{ 'execution' | translate }} <b>{{ evalData.execution }}</b>
+        @if (durationText) {
+          &nbsp;·&nbsp; {{ 'duration' | translate }} <b>{{ durationText }}</b>
+        }
+        @if (ctxDate) {
+          &nbsp;·&nbsp; {{ ctxDate }}
+        }
+      </div>
+    }
+
+    <div class="eval-report-body">
+      <pre class="eval-report-prompt-t">{{ promptText }}</pre>
+    </div>
+
+    <div class="eval-report-footer">
+      <button type="button" class="eval-report-btn" [class.eval-report-btn-copied]="copiedPrompt" [attr.title]="'copy' | translate" [disabled]="!promptText"
+        (click)="copyPrompt()">
+        <span class="icon">{{ copiedPrompt ? 'check' : 'content_copy' }}</span>
+        <span>{{ (copiedPrompt ? 'copied' : 'copy') | translate }}</span>
+      </button>
+      <button type="button" class="eval-report-btn eval-report-btn-dark" (click)="close()">{{ 'close' | translate }}</button>
+    </div>
+
+  </div>
+
+</app-page>

@@ -1,0 +1,13 @@
+gnotheia-agent UI deployed.
+
+{{- if .Values.istio.enabled }}
+URL: https://{{ .Values.istio.hostname }}/gnotheia-agent/ui/
+Backend routes on the same host:
+{{- range .Values.istio.backendRoutes }}
+  {{ .prefix }} -> {{ .host }}:{{ .port }}
+{{- end }}
+{{- else }}
+No VirtualService rendered (istio.enabled=false). Port-forward for a quick check:
+  kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "gnotheia-agent.fullname" . }} 8080:{{ .Values.service.port }}
+  open http://localhost:8080/gnotheia-agent/ui/
+{{- end }}

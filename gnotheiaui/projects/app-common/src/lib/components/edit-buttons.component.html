@@ -1,0 +1,6 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<button type="button" class="{{btnClass}} btn-submit" [disabled]="disabled" (click)="submitClick()">{{ 'submitEdit' | translate }}</button>
+@if (!hideCancelButton) {
+  <button type="button" class="{{btnClass}} btn-cancel" (click)="cancelClick()">{{ 'cancelEditation' | translate }}</button>
+}
+<button type="button" class="{{btnClass}} btn-secondary" [disabled]="disabled" (click)="resetClick()">{{ 'resetEditation' | translate }}</button>

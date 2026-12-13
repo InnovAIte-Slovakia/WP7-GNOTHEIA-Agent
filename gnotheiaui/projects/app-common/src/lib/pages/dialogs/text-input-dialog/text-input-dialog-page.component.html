@@ -1,0 +1,16 @@
+<app-page [hideLeftMenu]="true">
+
+  <div class="h-100 d-flex flex-column">
+    <form [formValue]="state.data" (formValueChange)="store.updateForm($event)" novalidate class="d-contents" autocomplete="off">
+      <field [labelCode]="state.queryParams.labelCode" [displayContents]="true">
+        <textarea name="text" required ngModel maxlength="500" class="flex-grow-1"></textarea>
+      </field>
+    </form>
+
+    <div class="mt-5 d-flex">
+      <button type="button" class="btn btn-cancel ml-auto" (click)="modalComponent.close(null)">{{'cancel' | translate}}</button>
+      <button type="button" class="btn btn-submit" (click)="submit()">{{'ok' | translate}}</button>
+    </div>
+  </div>
+
+</app-page>

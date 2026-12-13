@@ -1,0 +1,71 @@
+<app-page [breadcrumbs]="breadcrumbs" [hideLeftMenu]="true">
+
+  <form *ifRole="'admin||claimassessor'" #filterForm="ngForm" novalidate class="filter-bar mb-4" [formValue]="state.form"
+    (formValueChange)="store.updateForm($event)" autocomplete="off">
+
+    <div class="filter-fields">
+
+      <div class="filter-field">
+        <label class="filter-label" for="">{{ 'claimId' | translate }}</label>
+        <div class="filter-input-wrapper with-search-icon">
+          <span class="icon search-icon">search</span>
+          <input type="text" ngModel name="claimId" class="form-control form-control-sm filter-input" [minChars]="3">
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-label" for="">{{ 'policyId' | translate }}</label>
+        <div class="filter-input-wrapper with-search-icon">
+          <span class="icon search-icon">search</span>
+          <input type="text" ngModel name="policyId" class="form-control form-control-sm filter-input" [minChars]="3">
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-label" for="">{{ 'dateFrom' | translate }}</label>
+        <input name="dateFrom" ngModel type="text" dateControl validDate [attr.class]="'form-control form-control-sm filter-input'"
+          [maxDate]="state.form.dateTo | toValidDate">
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-label" for="">{{ 'dateTo' | translate }}</label>
+        <input name="dateTo" ngModel type="text" dateControl validDate [attr.class]="'form-control form-control-sm filter-input'"
+          [minDate]="state.form.dateFrom | toValidDate">
+      </div>
+
+      <div class="filter-field filter-clear">
+        <button type="button" class="btn btn-link clear-btn" (click)="store.reset()">{{ 'clear' | translate }}</button>
+      </div>
+
+    </div>
+
+  </form>
+
+  <div class="claims-card" *ifRole="'admin||claimassessor'">
+
+    <div class="claims-card__header">
+      <div class="claims-card__title-row">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" class="claims-card__filter-icon">
+          <path d="M21 5H3" />
+          <path d="M10 12H3" />
+          <path d="M10 19H3" />
+          <circle cx="17" cy="15" r="3" />
+          <path d="m21 19-1.9-1.9" />
+        </svg>
+        <span class="claims-card__title">{{ 'claimRecords' | translate }}</span>
+      </div>
+    </div>
+
+    <ag-grid [columns]="columns" [gridRestStore]="store.grid">
+
+      <div right-buttons class="d-flex">
+        <span class="ml-auto"></span>
+        <button type="button" class="btn btn-sm btn-primary mr-0" (click)="store.grid.reload()">{{ 'refresh' | translate }}</button>
+      </div>
+
+    </ag-grid>
+
+  </div>
+
+</app-page>

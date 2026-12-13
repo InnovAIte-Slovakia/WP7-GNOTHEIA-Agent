@@ -1,0 +1,46 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash: Angular 22 control-flow migration (duplicate #placeholder split) -->
+@if (controlType === 'default') {
+  <file-upload [control]="fileUploadControl" [multiple]="multiple" [accept]="accept">
+    <ng-template let-isFileDragDropAvailable="isFileDragDropAvailable" #placeholder>
+      <file-upload-drop-zone>
+        @if (isFileDragDropAvailable) {
+          <div [innerHTML]="'fileUploadDragDropOrClick' | translate"></div>
+        } @else {
+          <div [innerHTML]="'fileUploadNotDragDropOrClick' | translate"></div>
+        }
+      </file-upload-drop-zone>
+    </ng-template>
+
+    <ng-template let-i="index" let-file="file" let-control="control" #item>
+      <file-upload-list-item [index]="i" [file]="file" [control]="control">{{ 'remove' | translate }}</file-upload-list-item>
+    </ng-template>
+  </file-upload>
+}
+
+@if (controlType === 'simple') {
+  <file-upload simple [control]="fileUploadControl" [accept]="accept" class="file-upload-simple">
+    <ng-template #placeholderSimple>
+      <div file-drop-zone [control]="fileUploadControl" class="simple-dnd-zone">
+        @if (hasFiles) {
+          @if (allowDownload) {
+            <span (click)="downloadFile()" class="simple-file-name download">{{ fileName }}</span>
+          } @else {
+            <span class="simple-file-name">{{ fileName }}</span>
+          }
+        } @else {
+          <div class="dropFileOrBrowseHint" [innerHTML]="'chooseFileDragDropOrBrowse' | translate"></div>
+        }
+        @if (!disabled && hasFiles) {
+          <span class="btn btn-icon button-floating button-floating-remove" (click)="clear()">cancel</span>
+        }
+      </div>
+    </ng-template>
+
+    <ng-template let-control="control" #button>
+      <div class="button">
+        <div class="btn btn-icon button-icon">upload</div>
+        <span class="button-text" [innerHTML]="'browseForFile' | translate"></span>
+      </div>
+    </ng-template>
+  </file-upload>
+}

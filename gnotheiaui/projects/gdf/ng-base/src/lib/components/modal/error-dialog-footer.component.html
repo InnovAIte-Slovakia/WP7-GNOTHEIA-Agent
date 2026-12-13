@@ -1,0 +1,11 @@
+@if (showReport) {
+  <button type="button" class="btn btn-light" (click)="toggleReport()">{{ 'errorReport' | translate }}</button>
+}
+@if (showDownload) {
+  <button type="button" class="btn btn-light" (click)="downloadReport()">{{ 'downloadReport' | translate }}</button>
+}
+<button #closeBtn type="button" class="btn" [class.btn-primary]="!error?.isFatal" [class.btn-light]="error?.isFatal" (click)="modalComponent.close(null)">{{
+'close' | translate }}</button>
+@if (error?.isFatal) {
+  <button #reloadBtn type="button" class="btn btn-primary" (click)="reload()">{{ 'reloadPage' | translate }}</button>
+}

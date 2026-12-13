@@ -1,0 +1,23 @@
+:host {
+  display: contents;
+}
+
+.dropdown-menu {
+  min-width: fit-content;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  .btn {
+    padding-left: 10px;
+    margin: 0;
+  }
+}
+
+.dropdown-item > span {
+  min-width: fit-content;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 96%;
+  display: inline-block;
+}

@@ -1,0 +1,55 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+@for (item of customFieldsList; track item; let i = $index) {
+  @if (item.uiComponent === 'date') {
+    <field [label]="item.name" class="col-12" [tooltipCode]="item.tooltipCode" [tooltipType]="item.tooltipType">
+      <input ngModel [name]="item.prop" dateControl validDate [required]="item.required" [disabled]="disabled">
+    </field>
+  }
+  @if (item.uiComponent === 'dateYearMonthFirstDay') {
+    <field [label]="item.name" class="col-12" [tooltipCode]="item.tooltipCode"
+      [tooltipType]="item.tooltipType">
+      <input ngModel [name]="item.prop" dateMonthYearControl validDateMonthYear [required]="item.required" [disabled]="disabled">
+    </field>
+  }
+  @if (item.uiComponent === 'dropDown') {
+    <field [label]="item.name" class="col-12">
+      <ng-select ngModel [name]="item.prop" [multiple]="false" bindLabel="name" [required]="item.required" [items]="item.items" [disabled]="disabled"></ng-select>
+    </field>
+  }
+  @if (item.uiComponent === 'multiRadio') {
+    <field [label]="item.name" class="col-12">
+      <ng-select ngModel [name]="item.prop" [multiple]="false" bindLabel="name" [required]="item.required" [items]="item.items" [disabled]="disabled"></ng-select>
+    </field>
+  }
+  @if (item.uiComponent === 'multiCheckbox') {
+    <field [label]="item.name" class="col-12">
+      <ng-select ngModel [name]="item.prop" [multiple]="true" bindLabel="name" [required]="item.required" [items]="item.items" [disabled]="disabled"></ng-select>
+    </field>
+  }
+  @if (item.uiComponent === 'integer') {
+    <field [label]="item.name" class="col-12">
+      <input ngModel [name]="item.prop" [validNumberPlaces]="0" libNumberControl [required]="item.required" [disabled]="disabled">
+    </field>
+  }
+  @if (item.uiComponent === 'decimal') {
+    <field [label]="item.name" class="col-12">
+      <input ngModel [name]="item.prop" [validNumberPlaces]="item.fractionDigits" libNumberControl [required]="item.required" [disabled]="disabled">
+    </field>
+  }
+  @if (item.uiComponent === 'percentage') {
+    <field [label]="item.name" class="col-12">
+      <input ngModel [name]="item.prop" [validNumberPlaces]="item.fractionDigits" [validMin]="item.minimum" [validMax]="item.maximum" libPercentControl
+        [required]="item.required" [disabled]="disabled">
+    </field>
+  }
+  @if (item.uiComponent === 'checkbox') {
+    <field-chb [label]="item.name" class="col-12">
+      <input ngModel [name]="item.prop" type="checkbox" [disabled]="disabled">
+    </field-chb>
+  }
+  @if (item.uiComponent === 'text') {
+    <field [label]="item.name" class="col-12">
+      <input ngModel [name]="item.prop" [required]="item.required" [disabled]="disabled" [pattern]="item.regexp">
+    </field>
+  }
+}

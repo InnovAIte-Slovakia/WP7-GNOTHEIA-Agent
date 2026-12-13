@@ -1,0 +1,96 @@
+<!-- Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page class="page-scrollable" [hideLeftMenu]="true" [tabbedScreen]="true">
+
+  <div class="d-flex flex-column">
+
+    <div class="page-header-row d-flex align-items-center mb-4">
+      <div class="page-header-left d-flex align-items-center">
+        <a class="page-back-icon" [routerLink]="['/']">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M13 9a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707l6.94 6.94a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z">
+            </path>
+            <path d="M20 9v6"></path>
+          </svg>
+        </a>
+        <div class="page-header-text ml-3">
+          <div class="page-header-title">{{ 'rulesAndDataManagement' | translate }}</div>
+          <div class="page-header-subtitle">{{ 'rulesAndDataManagementSubTitle' | translate }}</div>
+        </div>
+      </div>
+      <div class="page-actions d-flex align-items-center ml-auto">
+        <button class="btn tab-btn" [routerLink]="['/rule','search']">{{ 'rulesManagement' | translate }}</button>
+        <button class="btn tab-btn active" [routerLink]="['/enum/product']">{{ 'referenceData' | translate }}</button>
+        <button class="btn tab-btn" [routerLink]="['/hitl-reason','search']">{{ 'hitlReasons' | translate }}</button>
+      </div>
+    </div>
+
+    <div class="enum-body d-flex flex-row flex-grow-1 min-height-0">
+
+      <!-- Left sidebar: catalog search + category nav -->
+      <div class="enum-sidebar">
+        <!-- <div class="sidebar-search-wrapper">
+          <span class="icon sidebar-search-icon">search</span>
+          <input type="text" class="form-control form-control-sm sidebar-search" [placeholder]="'searchCatalogs' | translate">
+        </div> -->
+
+        <nav class="catalog-nav">
+          <button class="btn catalog-nav-item" [routerLink]="['/enum/product']">{{ 'productCode' | translate }}</button>
+          <button class="btn catalog-nav-item active" [routerLink]="['/enum/coverage']">{{ 'coverage' | translate }}</button>
+          <button class="btn catalog-nav-item" [routerLink]="['/enum/subject']">{{ 'insuredSubject' | translate }}</button>
+          <button class="btn catalog-nav-item" [routerLink]="['/enum/risk-group']">{{ 'riskGroup' | translate }}</button>
+          <button class="btn catalog-nav-item" [routerLink]="['/enum/risk']">{{ 'risk' | translate }}</button>
+        </nav>
+      </div>
+
+      <!-- Right content: catalog card -->
+      <div class="catalog-card flex-grow-1 d-flex flex-column">
+
+        <div class="catalog-header d-flex align-items-center mb-3">
+          <div class="catalog-title d-flex align-items-center">
+            <span class="icon catalog-icon">article</span>
+            <span class="catalog-title-text">{{ 'coverage' | translate }}</span>
+          </div>
+          <div class="catalog-actions d-flex align-items-center ml-auto">
+            <div class="catalog-search-wrapper">
+              <span class="icon search-icon-sm">search</span>
+              <form #filterForm="ngForm" novalidate [formValue]="state.form" (formValueChange)="store.updateForm($event)" autocomplete="off">
+                <input type="text" ngModel name="search" class="form-control form-control-sm catalog-search" [placeholder]="'searchItems' | translate">
+              </form>
+            </div>
+            <button class="btn btn-add-new" (click)="gridEditor.addNewRow()">
+              <span class="plus-icon">+</span>
+              {{ 'addNewItem' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <form-editor #gridEditor class="flex-grow-1 d-flex flex-column" [state]="state.gridEditor" (stateChange)="store.updateGridEditor($event)"
+          [formEditorRestStore]="store.grid" [allowDelete]="false" [allowDetail]="false" [editButtonColumns]="true">
+
+          <ag-grid editor-grid [flexGrow1]="true" [columns]="columns" [gridRestStore]="store.grid"></ag-grid>
+          <form editor-form [formValue]="state.gridEditor.formValue" autocomplete="off">
+            <div class="row">
+              <field labelCode="code" class="col-8">
+                <input name="code" [disabled]="!state.gridEditor.isEditing || state.gridEditor.mode !== 'new'" type="text" ngModel required maxlength="512">
+              </field>
+              <field-chb labelCode="disabled" class="chb-wrapper col-4">
+                <input name="disabled" [disabled]="!state.gridEditor.isEditing" type="checkbox" ngModel>
+              </field-chb>
+            </div>
+            <div class="row">
+              <field labelCode="name" class="col-12">
+                <input name="name" [disabled]="!state.gridEditor.isEditing" type="text" ngModel required maxlength="512">
+              </field>
+            </div>
+          </form>
+        </form-editor>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</app-page>

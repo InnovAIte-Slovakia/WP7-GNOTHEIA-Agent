@@ -1,0 +1,544 @@
+<app-page [breadcrumbs]="breadcrumbs" [hideLeftMenu]="true">
+
+  <!-- Page Header -->
+  <div class="pc-page-header">
+    <div class="pc-header-row">
+      <div class="pc-header-title-wrap">
+        <h2 class="pc-page-title">
+          <span class="pc-page-title-label">{{ 'claimId' | translate }}:</span>
+          <span class="pc-page-title-value">{{ state.form?.claimId?.claimId }}</span>
+        </h2>
+        <div class="pc-header-meta-row">
+          <div class="pc-polycontext-id">{{ 'policyId' | translate }}:
+            <span class="pc-polycontext-id-value">{{state.form?.policyId}}</span>
+          </div>
+          <!-- Explainability request count of this polycontext version (prototype .explain-mini-status);
+          links to the explainability search pre-filtered by the claim ID
+Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+          @if (state.explainRequestCount; as requestCount) {
+            <div class="pc-explain-mini-status">
+              <span class="pc-mini-status-label">{{ 'explainability' | translate }}:</span>
+              <a class="pc-status-badge pc-explain-status-badge" [attr.title]="'explainability' | translate"
+                [routerLink]="['/explainability/search']" [queryParams]="{ claimId: $safeNavigationMigration(state.form?.claimId?.claimId) }">
+                {{requestCount}} {{ (requestCount === 1 ? 'request' : 'requests') | translate }}
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="pc-button-wrap">
+        <button type="button" class="pc-btn pc-btn-tertiary" title="{{ 'explain' | translate }}" (click)="requestExplain()">
+          <span class="pc-btn-text">{{ 'explain' | translate }}</span>
+        </button>
+        <button *ifRole="'admin||claimassessor'" [hidden]="hidden['download'] | async" type="button" class="pc-btn pc-btn-dark"
+          title="{{ 'saveAs' | translate }}" (click)="download()">
+          <span class="icon">file_download</span>
+          <span>{{ 'saveAs' | translate }}</span>
+        </button>
+        <button *ifRole="'admin||claimassessor'" [disabled]="disabled['evaluate'] | async" type="button" class="pc-btn pc-btn-primary"
+          title="{{ 'evaluate' | translate }}" (click)="evaluate()">
+          <span>{{ 'evaluate' | translate }}</span>
+        </button>
+      </div>
+    </div>
+    <!-- Explain request toast — shown after the request is submitted (prototype explainToastNotification) -->
+    <!-- Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4.1-flash -->
+    @if (explainRequested && explainRequestCode) {
+      <div class="pc-explain-toast">
+        <div class="pc-explain-toast-content">
+          <span class="pc-explain-toast-badge">{{explainRequestCode}}</span>
+          <span>{{ 'explainToastCreated' | translate }} · ID
+            <strong>{{explainRequestCode}}</strong></span>
+            <a class="pc-explain-toast-link" [routerLink]="['/explainability', explainRequestCode, 'detail']">{{ 'viewInExplainability' | translate }} &rarr;</a>
+          </div>
+          <button type="button" class="pc-explain-toast-close" [attr.aria-label]="'cancel' | translate" (click)="dismissExplainToast()">&times;</button>
+        </div>
+      }
+    </div>
+
+
+    <div class="pc-content-wrap">
+
+      <!-- Evaluation Context Card -->
+      @if (state.form; as f) {
+        <div class="pc-card pc-eval-context">
+          <div class="pc-eval-context-header">
+            <div class="pc-side-left">
+              <span class="icon pc-ico-header">description</span>
+              <div class="pc-card-title">{{ 'evaluationContext' | translate }}</div>
+              <div>{{f?.version}}</div>
+            </div>
+            <!-- <div class="pc-trace-pill">
+            <span class="pc-trace-label">{{ 'traceId' | translate }}</span>
+            <code class="pc-trace-code">{{state.evalData?.info?.traceId}}</code>
+            <button type="button" class="pc-btn-copy" [class.pc-copied]="copiedTrace" (click)="copyText(state.evalData?.info?.traceId, 'trace')">
+              <span class="icon">content_copy</span>
+              <span>{{ copiedTrace ? ('copied' | translate) : ('copy' | translate) }}</span>
+            </button>
+          </div> -->
+          <!-- Evaluation context state badge (prototype .status-badge.evaluated in eval-context-header-bar)
+          Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4.1-flash -->
+          @if (evalStateName()) {
+            <div class="pc-status-badge" [ngClass]="evalStateBadgeClass()">
+              {{evalStateName()}}
+            </div>
+          }
+        </div>
+        <div class="pc-divider"></div>
+        <div class="pc-eval-context-meta-row">
+          <div class="pc-eval-context-meta-col">
+            <div class="pc-meta-label">{{ 'versionEvaluation' | translate }}</div>
+            <div class="pc-meta-value">
+              <span class="pc-badge-v">{{f.order}}</span>
+              <span class="pc-badge-e">{{state.evalData?.execution}}</span>
+            </div>
+          </div>
+          <div class="pc-eval-context-meta-col">
+            <div class="pc-meta-label">{{ 'dataAsOf' | translate }}</div>
+            <div class="pc-meta-value">{{f.received | format:'dateTime'}}</div>
+          </div>
+          <div class="pc-eval-context-meta-col">
+            <div class="pc-meta-label">{{ 'evaluationDate' | translate }}</div>
+            <div class="pc-meta-value">{{$safeNavigationMigration(f.system?.lastEvalStart) | format:'dateTime'}}</div>
+          </div>
+          <div class="pc-eval-context-meta-col">
+            <div class="pc-meta-label">{{ 'model' | translate }}</div>
+            <div class="pc-meta-value pc-meta-value-inline">
+              <span>{{state.evalData?.info?.modelName}}</span>
+              @if (state.evalData?.info?.modelName) {
+                <button type="button" class="pc-btn-model-details" [attr.title]="'modelEnvTitle' | translate"
+                  (click)="openModelEnv()">
+                  <span class="icon">info</span>
+                </button>
+              }
+            </div>
+          </div>
+          <div class="pc-eval-context-meta-col pc-eval-context-meta-col-last">
+            <div class="pc-meta-label">{{ 'promptTemplate' | translate }}</div>
+            <div class="pc-meta-value">{{state.evalData?.promptTemplate?.code}}</div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- AI Recommendation Card -->
+    @if (state.evalData; as ed) {
+      <div class="pc-card" id="aiRecommendationCard">
+        <div class="pc-ai-header-row">
+          <div class="pc-badge-big">{{ 'aiRecommendation' | translate }}</div>
+          <div class="pc-disclaimer">{{ 'aiDisclaimer' | translate }}</div>
+        </div>
+        <div class="pc-divider"></div>
+        <div class="pc-recomend-wrap">
+          <div class="pc-number-box pc-number-box-first">
+            <div class="pc-badge-label-small">{{ 'totalRules' | translate }}</div>
+            <h2 class="pc-big-number">{{ed.summary?.totalRules}}</h2>
+          </div>
+          <div class="pc-number-box">
+            <div class="pc-badge-label-small">{{ 'passed' | translate }}</div>
+            <h2 class="pc-big-number pc-color-green">{{ed.summary?.passedRules}}</h2>
+          </div>
+          <div class="pc-number-box">
+            <div class="pc-badge-label-small">{{ 'failed' | translate }}</div>
+            <h2 class="pc-big-number pc-color-red">{{ed.summary?.failedRules}}</h2>
+          </div>
+          <div class="pc-number-box">
+            <div class="pc-badge-label-small">{{ 'unresolvable' | translate }}</div>
+            <h2 class="pc-big-number pc-color-orange">{{ed.summary?.unresolvableRules}}</h2>
+          </div>
+        </div>
+        <!-- Section 1: SUMMARY -->
+        <div class="pc-divider"></div>
+        <div class="pc-rec-sub-section">
+          <div class="pc-rec-section-header">
+            <div class="pc-badge-label-small">{{ 'summary' | translate }}</div>
+          </div>
+          {{ed.summary?.summary}}
+        </div>
+        <!-- Section 2: MISSING INFORMATION -->
+        @if (ed.summary?.missingInformation) {
+          <div class="pc-divider"></div>
+          <div class="pc-rec-sub-section">
+            <div class="pc-rec-section-header">
+              <div class="pc-badge-label-small">{{ 'missingInformation' | translate }}</div>
+            </div>
+            {{ed.summary?.missingInformation}}
+          </div>
+        }
+        <!-- Section 3: RECOMMENDATIONS -->
+        @if (ed.summary?.recommendations?.length) {
+          <div class="pc-divider"></div>
+          <div class="pc-rec-sub-section">
+            <div class="pc-rec-section-header">
+              <div class="pc-badge-label-small">{{ 'recommendations' | translate }}</div>
+            </div>
+            <div class="pc-recommendations-list">
+              @for (text of ed.summary?.recommendations; track text) {
+                <div class="pc-ico-tags">
+                  <span class="icon pc-rec-ico">lightbulb</span>
+                  <div class="pc-rec-text">{{text}}</div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Claim Details / Policy Details Cards -->
+    @if (state.form?.polyContextInsurance; as pc) {
+      <div class="pc-claim-policy-row">
+        <div class="pc-card pc-flex-1">
+          <div class="pc-box-label-wrap">
+            <div class="pc-side-left">
+              <span class="icon pc-ico-header">description</span>
+              <div class="pc-card-title">{{ 'claimDetails' | translate }}</div>
+            </div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'claimId' | translate }}</div>
+            <div class="pc-detail-value">{{pc.claim.claimId}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'claimant' | translate }}</div>
+            <div class="pc-detail-value">{{pc.claim?.claimant}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'dateOfLoss' | translate }}</div>
+            <div class="pc-detail-value">{{$safeNavigationMigration(pc.claim?.dateOfLoss) | format:'date'}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'dateReported' | translate }}</div>
+            <div class="pc-detail-value">{{$safeNavigationMigration(pc.claim?.dateOfReported) | format:'date'}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'lossEvent' | translate }}</div>
+            <div class="pc-detail-value">{{pc.claim?.lossEvent}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'lossSummary' | translate }}</div>
+            <div class="pc-detail-text">{{pc.claim?.lossSummary}}</div>
+          </div>
+          <div class="pc-detail-row pc-detail-row-last">
+            <div class="pc-detail-label">{{ 'damagedDescription' | translate }}</div>
+            <div class="pc-detail-text">{{pc.claim?.damagedDescription}}</div>
+          </div>
+        </div>
+        <div class="pc-card pc-flex-1">
+          <div class="pc-box-label-wrap">
+            <div class="pc-side-left">
+              <span class="icon pc-ico-header">shield</span>
+              <div class="pc-card-title">{{ 'policyDetails' | translate }}</div>
+            </div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'policyId' | translate }}</div>
+            <div class="pc-detail-value">{{pc.policy?.policyId}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'product' | translate }}</div>
+            <div class="pc-detail-value">{{pc.policy?.product}}</div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'statusAtLoss' | translate }}</div>
+            <div class="pc-detail-value-inline">
+              <div class="pc-status-badge">{{pc.policy?.policyStatusToDateOfLoss}}</div>
+            </div>
+          </div>
+          <div class="pc-detail-row">
+            <div class="pc-detail-label">{{ 'coverageFrom' | translate }}</div>
+            <div class="pc-detail-value">{{$safeNavigationMigration(pc.policy?.coveragePeriodFrom) | format:'date'}}</div>
+          </div>
+          <div class="pc-detail-row pc-detail-row-last">
+            <div class="pc-detail-label">{{ 'coverageTo' | translate }}</div>
+            <div class="pc-detail-value">{{$safeNavigationMigration(pc.policy?.coveragePeriodTo) | format:'date'}}</div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Polycontext Version Documents Card -->
+    @if (state.form?.files; as docs) {
+      <div class="pc-card pc-card-overflow">
+        <div class="pc-box-label-wrap">
+          <div class="pc-side-left">
+            <span class="icon pc-ico-header">attach_file</span>
+            <div class="pc-card-title">{{ 'polycontextDocuments' | translate }}</div>
+          </div>
+          <div class="pc-side-center">
+            <div class="pc-status-badge pc-status-badge-progress">{{docs?.length}}
+            {{ 'documents' | translate }}</div>
+            <button type="button" class="pc-collapse-toggle" [class.pc-collapsed]="!docsTableOpen" [attr.aria-label]="'showMore' | translate"
+              (click)="docsTableOpen = !docsTableOpen">
+              <span class="icon">expand_more</span>
+            </button>
+          </div>
+        </div>
+        @if (docsTableOpen) {
+          <div class="pc-section">
+            <!-- Polycontext version documents grid — 3 columns per prototype design
+            (FILE NAME / DOCUMENT TYPE / VIEW, two-line rows)
+            Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/deepseek-v4-flash -->
+            <ag-grid [columns]="columnsFiles" [rowData]="$safeNavigationMigration(state.form?.files)" [customGridOptions]="docsGridOptions"></ag-grid>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Rules Evaluation Card -->
+    @if (state.evalData?.response?.rules?.length) {
+      <div class="pc-card pc-card-overflow" id="rulesEvaluationSection">
+        <div class="pc-box-label-wrap">
+          <div class="pc-side-left">
+            <span class="icon pc-ico-header">verified</span>
+            <div class="pc-card-title">{{ 'rulesEvaluation' | translate }}</div>
+          </div>
+          <div class="pc-side-center">
+            <!-- passed/total badge tinted by real ratio: green all, orange partial, red none.
+            Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/qwen3.8-flash-next -->
+            <div class="pc-status-badge" [ngClass]="rulesBadgeClass()">{{state.evalData?.summary?.passedRules}} / {{state.evalData?.summary?.totalRules}}
+            {{ 'passed' | translate }}</div>
+            <button type="button" class="pc-collapse-toggle" [class.pc-collapsed]="!rulesEvalOpen" [attr.aria-label]="'showMore' | translate"
+              (click)="rulesEvalOpen = !rulesEvalOpen">
+              <span class="icon">expand_more</span>
+            </button>
+          </div>
+        </div>
+        @if (rulesEvalOpen) {
+          <div class="pc-section">
+            <div class="pc-divider"></div>
+            @for (rule of state.evalData?.response?.rules; track rule; let last = $last) {
+              <div class="pc-rule-wrap">
+                <div class="pc-rule-upline">
+                  <div class="pc-rule-id"><strong>{{rule.id}}</strong></div>
+                  <!-- Rule status badge tinted per state: PASSED green (default), FAILED red, UNRESOLVABLE orange; unknown → default.
+                  Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/qwen3.8-flash-next -->
+                  <div class="pc-status-badge" [ngClass]="'pc-status-badge-' + (rule.status | lowercase)">
+                    <strong>{{rule.status}}</strong>
+                  </div>
+                </div>
+                <div class="pc-body-text">{{rule.rule}}</div>
+                @for (reasoning of rule.statusReasoning; track reasoning; let i = $index) {
+                  <div class="pc-info-box">
+                    <div class="pc-low-data">Reasoning {{i+1}}</div>
+                    <div class="pc-body-text">{{reasoning}}</div>
+                  </div>
+                }
+              </div>
+              @if (!last) {
+                <div class="pc-divider"></div>
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- HITL Feedback Card -->
+    <div class="pc-card pc-card-overflow">
+      <div class="pc-box-label-wrap">
+        <div class="pc-side-left">
+          <span class="icon pc-ico-header">forum</span>
+          <div class="pc-card-title">{{ 'hitlFeedback' | translate }}</div>
+        </div>
+        <div class="pc-side-center">
+          <div class="pc-status-badge pc-status-badge-progress">{{state.hitlComments?.length || 0}}
+          {{ 'comments' | translate }}</div>
+          <button type="button" class="pc-collapse-toggle" [class.pc-collapsed]="!hitlOpen" [attr.aria-label]="'showMore' | translate"
+            (click)="hitlOpen = !hitlOpen">
+            <span class="icon">expand_more</span>
+          </button>
+        </div>
+      </div>
+      @if (hitlOpen) {
+        <div class="pc-section">
+          <div class="pc-divider"></div>
+          <div class="pc-grid-hitl">
+            <!-- Generated/modified by AI Kilo Code 7.5.6-gratex-018, used model gti-litellm/qwen3.8-flash-next -->
+            <form class="pc-hitl-form" [formValue]="state.form" (formValueChange)="store.updateForm($event)" novalidate autocomplete="off">
+              <div class="pc-chat-messages">
+                <div class="pc-chat-filter-bar">
+                  <!-- Unified reason filter dropdown — prototype chat-filter-bar with grouped reason options -->
+                  <div class="pc-chat-filter-left">
+                    <span class="pc-chat-filter-label">{{ 'filterByReason' | translate }}</span>
+                    <div class="pc-dropdown" (click)="$event.stopPropagation()">
+                      <button type="button" class="pc-dropdown-toggle" [class.pc-open]="reasonFilterOpen" (click)="toggleReasonFilter()">
+                        <span>{{ reasonFilter || ('allReasons' | translate) }}</span>
+                        <span class="icon">expand_more</span>
+                      </button>
+                      @if (reasonFilterOpen) {
+                        <div class="pc-dropdown-list">
+                          <div class="pc-dropdown-option" [class.pc-selected]="!reasonFilter" (click)="setReasonFilter('')">
+                            <span>{{ 'allReasons' | translate }}</span>
+                          </div>
+                          @for (group of hitlReasonGroups(); track group) {
+                            @if (group.label) {
+                              <div class="pc-dropdown-group">{{group.label}}</div>
+                            }
+                            @for (reason of group.items; track reason) {
+                              <div class="pc-dropdown-option" [class.pc-selected]="reasonFilter === reason.code"
+                                (click)="setReasonFilter(reason.code)">
+                                <span>{{reason.code}}</span>
+                              </div>
+                            }
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="pc-filter-count">{{filteredComments().length}} {{ 'comments' | translate }}</div>
+                </div>
+                @if (!filteredComments().length) {
+                  <div class="pc-chat-empty">
+                    <span class="icon">chat</span>
+                    <span>{{ 'noCommentsMatching' | translate }}</span>
+                  </div>
+                }
+                @for (comment of filteredComments(); track comment; let i = $index) {
+                  <div class="pc-chat-date">
+                    @if (showCommentDate(i)) {
+                      <div class="pc-chat-date-label">{{comment.dateLabel}}</div>
+                    }
+                    <div class="pc-chat-box">
+                      <div class="pc-chat-box-head">
+                        <div class="pc-chat-author">{{comment.author}}
+                          @if (comment.versionLabel) {
+                            <span class="pc-version-pill">{{comment.versionLabel}}</span>
+                          }
+                        </div>
+                        <div class="pc-chat-time">
+                          <span>{{comment.time}}</span>
+                          <button type="button" class="pc-btn-copy-comment" [attr.title]="'copy' | translate" (click)="copyCommentText(comment.text)">
+                            <span class="icon">content_copy</span>
+                          </button>
+                        </div>
+                      </div>
+                      @if (comment.reasons?.length) {
+                        <div class="pc-comment-reasons">
+                          @for (code of comment.reasons; track code) {
+                            <span class="pc-reason-badge" [ngClass]="reasonCategory(code)">{{code}}</span>
+                          }
+                        </div>
+                      }
+                      <div class="pc-body-text">{{comment.text}}</div>
+                    </div>
+                  </div>
+                }
+              </div>
+              <!-- Add HITL Comment Card -->
+              @if (visible['setHitlNote'] | async) {
+                <div class="pc-hitl-comment-card">
+                  <div class="pc-hitl-card-header">
+                    <div class="pc-hitl-card-title">{{ 'addHitlComment' | translate }}</div>
+                  </div>
+                  <div class="pc-hitl-form-group">
+                    <div class="pc-hitl-form-title">
+                      <span>1. {{ 'classifyReason' | translate }} <span class="pc-required">*</span></span>
+                      <span class="pc-hitl-required-badge">{{ 'reasonsRequiredBadge' | translate }}</span>
+                    </div>
+                    <button type="button" class="pc-btn pc-btn-dark pc-btn-select-reasons" (click)="openReasonPicker()">
+                      <span class="icon">sell</span>
+                      <div>{{ 'selectReasons' | translate }}</div>
+                    </button>
+                    <div class="pc-selected-reasons" [class.pc-empty]="!selectedReasons.length">
+                      @if (!selectedReasons.length) {
+                        <div class="pc-reasons-placeholder">
+                          <span class="icon">info</span>
+                          <span>{{ 'noReasonsSelected' | translate }}</span>
+                        </div>
+                      }
+                      @for (code of selectedReasons; track code) {
+                        <span class="pc-reason-tag" [ngClass]="reasonCategory(code)">
+                          {{code}}
+                          <span class="pc-reason-tag-remove" (click)="removeReason(code)">&times;</span>
+                        </span>
+                      }
+                    </div>
+                  </div>
+                  <div class="pc-hitl-form-group">
+                    <div class="pc-hitl-form-title">
+                      <span>2. {{ 'commentNotes' | translate }} <span class="pc-required">*</span></span>
+                    </div>
+                    <textarea class="pc-comment-textarea" rows="5" [placeholder]="'commentPlaceholder' | translate" [value]="commentText"
+                    (input)="onCommentInput($event)"></textarea>
+                    @if (showMinCharWarning()) {
+                      <div class="pc-min-char-warning">{{ 'minCharsWarning' | translate: [commentCharCount()] }}</div>
+                    }
+                  </div>
+                  <div class="pc-hitl-bottom-row">
+                    <div class="pc-reason-counter">{{selectedReasons.length}}
+                    {{ 'of3ReasonsSelected' | translate }}</div>
+                    <button type="button" class="pc-btn pc-btn-dark" [class.pc-disabled]="!canSendComment()" (click)="sendHitlComment()">
+                      <span class="icon">forward</span>
+                      <div>{{ 'sendAndEvaluate' | translate }}</div>
+                    </button>
+                  </div>
+                </div>
+              }
+            </form>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Evaluation History of Polycontext Version Card -->
+    <div class="pc-card pc-card-overflow">
+      <div class="pc-box-label-wrap">
+        <div class="pc-side-left">
+          <span class="icon pc-ico-header">history</span>
+          <div class="pc-card-title">{{ 'evaluationHistoryOfVersion' | translate }}</div>
+        </div>
+        <div class="pc-side-center">
+          <button type="button" class="pc-collapse-toggle" [class.pc-collapsed]="!evalHistoryOpen" [attr.aria-label]="'showMore' | translate"
+            (click)="evalHistoryOpen = !evalHistoryOpen">
+            <span class="icon">expand_more</span>
+          </button>
+        </div>
+      </div>
+      <div class="{{(evalHistoryOpen) ? 'pc-section' : 'd-none'}}">
+        <ag-grid [columns]="columnsEvalHistory" [gridRestStore]="store.gridEvalHistory">
+
+          <div right-buttons class="d-flex">
+            <span class="ml-auto"></span>
+            <button type="button" class="btn btn-sm btn-primary mr-0" (click)="store.gridEvalHistory.reload()">{{ 'refresh' | translate }}</button>
+          </div>
+
+        </ag-grid>
+      </div>
+    </div>
+
+    <!-- Polycontext Version History Card -->
+    <div class="pc-card pc-card-overflow">
+      <div class="pc-box-label-wrap">
+        <div class="pc-side-left">
+          <span class="icon pc-ico-header">account_tree</span>
+          <div class="pc-card-title">{{ 'polycontextHistory' | translate }}</div>
+        </div>
+        <div class="pc-side-center">
+          <button type="button" class="pc-collapse-toggle" [class.pc-collapsed]="!versionHistoryOpen" [attr.aria-label]="'showMore' | translate"
+            (click)="versionHistoryOpen = !versionHistoryOpen">
+            <span class="icon">expand_more</span>
+          </button>
+        </div>
+      </div>
+      <div class="{{(versionHistoryOpen) ? 'pc-section' : 'd-none'}}">
+        <ag-grid [columns]="columnsVersionHistory" [gridRestStore]="store.gridVersionHistory">
+
+          <div right-buttons class="d-flex">
+            <span class="ml-auto"></span>
+            <button type="button" class="btn btn-sm btn-primary mr-0" (click)="store.gridVersionHistory.reload()">{{ 'refresh' | translate }}</button>
+          </div>
+
+        </ag-grid>
+        <div class="pc-history-footer">
+          <div class="mt-4 pc-autosave-notice">{{ 'rulesCatalogAutosaveNotice' | translate }}</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+</app-page>

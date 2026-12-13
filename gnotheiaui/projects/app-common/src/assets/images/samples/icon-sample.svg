@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <!-- SPDX-License-Identifier: CC0-1.0 -->
+  <!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash. -->
+  <title id="title">Sample application icon</title>
+  <rect width="64" height="64" rx="14" fill="#2c3440"/>
+  <circle cx="32" cy="32" r="15" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+</svg>

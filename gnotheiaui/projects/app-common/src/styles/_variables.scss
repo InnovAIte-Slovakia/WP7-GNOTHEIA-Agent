@@ -1,0 +1,171 @@
+/* ========= BOOTSTRAP THEME OVERRIDE ==================== */
+
+$font-size-base: 1rem; // 13px mame na HTML setnute
+$font-family-base: "Open Sans";
+$line-height-base: 1.231; // 16px when font size is 13px, in thi case, with 16px no letter overlap or touch
+
+$enable-shadows: true; // due to dropdowns, but need to turn off on buttons/inputs/...
+$body-color: #c5bee6; // dark theme primary text (was #283153 light theme)
+
+$link-color: $body-color;
+$secondary-color: #b2b3bd;
+
+$link-decoration: underline;
+
+/* === OTHER === */
+$light-bg: #f9f9f9;
+$body-bg: #eef2fa;
+$green: #ee3b76;
+$dark-blue: #036;
+$dim-grey: #4c4d5d;
+$steel-blue: #4185c5;
+$royal-blue: #005ca9;
+$light-steel-blue: #a8c7e5;
+$blue: #211d30;
+$blue2: #005ca9;
+$submit: $blue;
+$red: #e05a5a;
+$grey-bg: #f3f3f8;
+$custom-form-color: $blue;
+$grey-border: #ced4da;
+$grey-placeholder: #ababac;
+$light-bg-hover: #e3e4e7;
+$grid-border-color: #d1d4e2;
+$hamburger-hover: #005ca9;
+
+/* === DARK THEME === */
+$dark-theme-bg: #28243a;
+$dark-theme-header-bg: rgba(31, 27, 45, 0.8);
+$dark-theme-header-border: #49416a;
+$dark-theme-text-primary: #c5bee6;
+$dark-theme-text-muted: #85809b;
+$dark-theme-accent: #49416a;
+$dark-theme-card-bg: #332c4a;
+$dark-theme-btn-bg: #342e4b;
+$dark-theme-search-border: #49416a;
+$dark-theme-search-bg: rgba(73, 65, 106, 0.15);
+
+$error: $red;
+$warning: #fccd00;
+$error-box-shadow:
+  0 0 4px 0 #e3726e80,
+  inset 0 2px 3px 0 #eee;
+$btn-grey: #6b6b6b;
+
+$theme-colors: (
+  "primary": $blue,
+  "secondary": $secondary-color,
+  "print": $blue,
+  "submit": $green,
+  "cancel": $red,
+  "delete": $red,
+  "reset": $red,
+  "close": $red,
+  "info": $blue
+);
+
+$custom-control-margin: 0 2.5px;
+$custom-label-width: 160px;
+
+// forms
+$label-margin-bottom: 0;
+
+$yiq-contrasted-threshold: 170 !default; // rise original 150, to get white text color for primary green background
+
+$btn-focus-width: 2px;
+$btn-box-shadow: none;
+$btn-active-box-shadow: none;
+
+$border-radius: 10px;
+$border-radius-sm: 6px;
+
+$input-btn-padding-y: 0.692rem; // 9px
+// $input-btn-padding-x: 0.769rem;
+$input-padding-x: 0.769rem; // 10px
+$btn-padding-x: 1.154rem; // 15px
+$input-btn-focus-width: 0;
+
+$input-padding-y-sm: 0.385rem;
+$input-font-size-sm: 1rem;
+$input-line-height-sm: 1.385;
+
+$input-bg: $dark-theme-bg;
+$input-color: $dark-theme-text-primary;
+$input-disabled-bg: rgba(40, 36, 58, 0.5);
+$input-border-color: $dark-theme-search-border;
+$input-box-shadow: none;
+$input-focus-border-color: $dark-theme-accent;
+$input-focus-box-shadow:
+  0 0 4px 0 rgba(73, 65, 106, 0.5),
+  inset 0 2px 3px 0 rgba(0, 0, 0, 0.1);
+
+$dropdown-item-padding-y: 10px;
+$dropdown-item-padding-x: 20px;
+$dropdown-padding-y: 0;
+$dropdown-divider-margin-y: 0;
+$dropdown-spacer: 0;
+$dropdown-bg: $dark-theme-card-bg;
+$dropdown-border-color: $dark-theme-search-border;
+$dropdown-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+$dropdown-link-color: $dark-theme-text-primary;
+$dropdown-link-hover-color: $dark-theme-text-primary;
+$dropdown-link-hover-bg: rgba(91, 81, 133, 0.3);
+
+$spacers: (
+  0: 0,
+  1: 2.5px,
+  2: 5px,
+  3: 10px,
+  4: 15px,
+  5: 20px,
+  6: 25px,
+  7: 30px,
+  8: 35px
+);
+
+$table-cell-padding: 2px 5px;
+$table-accent-bg: #f9f9fa;
+$table-head-bg: #ddd;
+$table-head-color: $body-color;
+$table-th-font-weight: normal;
+$table-border-color: $body-bg;
+
+// custom control (chb/radio)
+// $custom-control-indicator-size: 1.538rem; // 20px
+$custom-control-indicator-size: 1.231rem; // 16px
+// $custom-control-sm-indicator-size: 0.9rem; // AR: our variable/impl
+$custom-control-gutter: 0;
+
+$custom-control-indicator-border-color: $input-border-color;
+$custom-control-indicator-disabled-bg: $input-disabled-bg;
+$custom-control-indicator-focus-box-shadow: 0px 0px 3px 1px $custom-form-color;
+$custom-control-indicator-focus-border-color: $input-border-color;
+
+$custom-control-label-color: $input-border-color;
+
+$custom-control-indicator-checked-bg: $custom-form-color;
+$custom-control-indicator-checked-border-color: $custom-form-color;
+
+$custom-control-indicator-checked-disabled-bg: $input-border-color;
+$custom-control-indicator-disabled-border-color: $input-border-color; // AR custom property, used in ./_custom-form.scss
+$custom-control-indicator-disabled-bg: $body-bg;
+$custom-control-label-disabled-color: $body-bg;
+
+$custom-control-indicator-active-bg: $custom-form-color;
+$custom-control-indicator-active-border-color: $input-border-color;
+
+$custom-checkbox-indicator-border-radius: 2px;
+$custom-checkbox-indicator-indeterminate-bg: $custom-form-color;
+$custom-checkbox-indicator-indeterminate-border-color: $input-border-color;
+
+$custom-control-indicator-bg-size: 100%;
+$custom-checkbox-indicator-icon-checked: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11'><path fill='none' stroke='white' stroke-width='2' stroke-miterlimit='10' d='M11 2L5.5 8.5 2 5'/></svg>") !default;
+$custom-radio-indicator-icon-checked: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'><ellipse stroke-width='0' ry='3' rx='3' id='svg_1' cy='7' cx='7' stroke='white' fill='white'/></svg>") !default;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+
+// custom, cause when using  $input-height in element with different font size, it is not same as in input
+$input-height-strict: add($line-height-base * 1rem, add($input-padding-y * 2, $input-height-border, false));
+
+$grid-gutter-width: 10px;

@@ -1,0 +1,5 @@
+{
+  "sessionTimeoutMinutes": 45,
+  "sessionTimeoutMinutesCritical": 5,
+  "lang": "en"
+}

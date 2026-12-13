@@ -1,0 +1,98 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page [h2]="pageTitle" [breadcrumbs]="breadcrumbs">
+
+  <ng-container left-menu-content>
+    <div class="d-flex flex-column">
+
+      <div class="menu-heading mt-3 mb-3">{{ 'action' | translate }}</div>
+      @if (!state.readonly) {
+        <app-edit-buttons [hideCancelButton]="state.isCreate" [disabled]="disabled['editButtons'] | async" [dirty]="state.dirty"
+        (submit)="submitEdit()" (cancel)="cancelEdit()" (reset)="resetEdit()" [confirmDirtyCancel]="true"></app-edit-buttons>
+      }
+
+      @if (state.readonly) {
+        <app-action-buttons [meta]="$safeNavigationMigration(state.form?._meta)" (actionClick)="store.workflowAction($event)"></app-action-buttons>
+        @if (state.readonly) {
+          <button [disabled]="disabled['edit'] | async" type="button" class="btn btn-menu btn-secondary" title="{{ 'edit' | translate }}"
+          (click)="edit()">{{ 'edit' | translate }}</button>
+        }
+      }
+
+    </div>
+  </ng-container>
+
+  <form [formValue]="state.form" (formValueChange)="store.updateForm($event)" novalidate autocomplete="off">
+
+    <div class="form-heading">{{ 'categorization' | translate }}</div>
+
+    <div class="row">
+      <field labelCode="productCode" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="product" enumName="insuranceProduct"></ng-select>
+      </field>
+
+      <field labelCode="coverageType" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="coverage" enumName="insuranceCoverage"></ng-select>
+      </field>
+
+      <field labelCode="insuredSubject" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="subject" enumName="insuranceSubject"></ng-select>
+      </field>
+
+      <field labelCode="riskGroup" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="riskGroup" enumName="insuranceRiskGroup"></ng-select>
+      </field>
+
+      <field labelCode="risk" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="risk" enumName="insuranceRisk"></ng-select>
+      </field>
+    </div>
+
+    <div class="form-heading">{{ 'sourceAndContext' | translate }}</div>
+
+    <div class="row">
+      <field labelCode="ruleText" class="col-12 field-definition">
+        <textarea [disabled]="disabled['readonly'] | async" ngModel name="definition" required></textarea>
+      </field>
+    </div>
+
+
+    <div class="row">
+
+      <field labelCode="validFrom" class="col-6">
+        <input [disabled]="disabled['readonly'] | async" ngModel name="businessValidFrom" dateControl validDate>
+      </field>
+
+      <field labelCode="validTo" class="col-6">
+        <input [disabled]="disabled['readonly'] | async" ngModel name="businessValidTo" dateControl validDate>
+      </field>
+
+      <field labelCode="sourceDocument" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="sourceDoc" enumName="ruleSourceDoc" required></ng-select>
+      </field>
+
+      <field labelCode="businessId" class="col-6">
+        <input [disabled]="disabled['notCreate'] | async" ngModel name="businessId" required>
+      </field>
+
+      <field labelCode="gate" class="col-6">
+        <ng-select [disabled]="disabled['readonly'] | async" ngModel name="gate" enumName="ruleGate" required></ng-select>
+      </field>
+
+      <ng-container ngModelGroup="workflow">
+        <field labelCode="status" class="col-6" ngModelGroup="state">
+          <input ngModel name="name" readonly>
+        </field>
+      </ng-container>
+    </div>
+
+    <div class="row">
+      @if (visible['deactivateReason'] | async) {
+        <field labelCode="deactivateReason" class="col-12">
+          <textarea ngModel name="deactivateReason" disabled></textarea>
+        </field>
+      }
+    </div>
+
+  </form>
+
+</app-page>

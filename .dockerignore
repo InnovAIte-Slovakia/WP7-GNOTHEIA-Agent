@@ -1,0 +1,7 @@
+# Generated/modified by AI opencode, used model litellm/glm-5.3
+# Allow-list: the image only needs the httpd config and the compiled UI.
+# Everything else (sources, node_modules, submodules, helm, CI files) stays out
+# of the Kaniko/Docker build context.
+*
+!docker
+!gnotheiaui/dist/app-portal-ui

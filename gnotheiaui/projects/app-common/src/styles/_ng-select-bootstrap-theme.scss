@@ -1,0 +1,249 @@
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+
+@import "@ng-select/ng-select/scss/mixins";
+@import "variables";
+
+$ng-select-highlight: $dark-theme-accent;
+$ng-select-primary-text: $dark-theme-text-primary;
+$ng-select-disabled-text: $dark-theme-text-muted;
+$ng-select-disabled-bg: rgba(40, 36, 58, 0.5);
+$ng-select-border: $dark-theme-search-border;
+$ng-select-bg: $dark-theme-card-bg;
+$ng-select-selected: rgba(73, 65, 106, 0.3);
+$ng-select-marked: rgba(73, 65, 106, 0.2);
+
+//$ng-select-border-radius: $input-border-radius;
+
+@import "@ng-select/ng-select/scss/ant.design.theme.scss";
+
+// ng-select .ng-select-container {
+//   width: calc(100% - 5px) !important; // important to override original 100% in component's style
+// }
+
+// ng-select.form-control {
+//   display: contents;
+// }
+
+.ng-select {
+  padding: 0 !important; // AR: mame tam form-control classu, ktora by tam nemala byt (ak chcem rozumne temu overridnut), tak musim zrusis jej stylu
+  border: 0 !important;
+  background: none;
+
+  min-height: $input-height;
+  height: auto !important;
+
+  .ng-placeholder {
+    font-size: 1rem !important;
+    color: $dark-theme-text-muted !important;
+  }
+
+  .ng-dropdown-panel {
+    box-shadow: $dropdown-box-shadow;
+  }
+
+  .ng-dropdown-panel-items {
+    border-radius: $border-radius;
+
+    .ng-option-label {
+      font-size: $font-size-base;
+    }
+  }
+
+  &.ng-select-focused .ng-select-container {
+    border-color: $ng-select-highlight !important;
+    box-shadow: $input-focus-box-shadow !important;
+  }
+
+  .ng-select-container {
+    min-height: $input-height;
+    padding-right: $input-btn-padding-x;
+    padding-left: $input-btn-padding-x;
+    cursor: default !important; // prevent disabled cursor (we dont have it on other inputs neither)
+
+    border-radius: $border-radius;
+
+    &:hover {
+      border-color: $ng-select-highlight;
+    }
+
+    .ng-input {
+      line-height: $line-height-base;
+    }
+
+    .ng-value-container {
+      .ng-value {
+        font-size: $font-size-base;
+      }
+      .ng-input {
+        top: $input-btn-padding-y !important;
+        padding-left: $input-btn-padding-x !important;
+      }
+    }
+
+    .ng-arrow-wrapper {
+      height: calc($input-height - 15px);
+      width: 13px;
+      transition: none;
+      transform: initial !important;
+      border-left: 1px solid $dark-theme-search-border;
+      opacity: 1 !important; // always show, theme sets to zero, when clearable
+
+      .ng-arrow {
+        border: none;
+        height: 20px;
+        width: 20px;
+        top: 1px;
+        left: 1px;
+        transform: none;
+        color: $dark-theme-text-muted;
+
+        &::after {
+          @include icon(20px);
+          content: "expand_more";
+        }
+      }
+    }
+
+    .ng-clear-wrapper {
+      height: 19px;
+      width: 19px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      right: 5px;
+      background: transparent;
+      color: $dark-theme-text-muted;
+
+      &::before {
+        @include icon(19px);
+        content: "cancel";
+      }
+
+      &:hover {
+        color: $dark-theme-text-primary;
+      }
+
+      .ng-clear {
+        display: none;
+      }
+    }
+  }
+
+  &.ng-select-multiple .ng-select-container {
+    min-height: $input-height;
+  }
+}
+
+.ng-select {
+  display: flex;
+
+  .ng-dropdown-panel {
+    width: auto;
+    min-width: 100%;
+  }
+}
+
+// ng-select >= 20 renders the dropdown through the CDK overlay and copies the
+// consumer host classes onto .ng-dropdown-panel. Since our selects carry
+// Bootstrap's .form-control-sm, the panel inherits its fixed height, so the panel
+// background collapses to a single row while the options overflow it. The
+// semi-transparent hovered option (.ng-option-marked) then reveals page content
+// behind the dropdown. Reset the height so the panel background wraps the list.
+.ng-dropdown-panel {
+  height: auto !important;
+}
+
+// Override hardcoded #fafafa selected-option background from ant.design.theme —
+// .ng-dropdown-panel renders outside .ng-select in the DOM, so we target it directly.
+.ng-dropdown-panel .ng-dropdown-panel-items {
+  .ng-optgroup {
+    color: $dark-theme-text-muted;
+
+    &.ng-option-selected {
+      background-color: $ng-select-selected !important;
+      color: $dark-theme-text-primary;
+    }
+
+    &.ng-option-disabled {
+      color: $dark-theme-text-muted;
+    }
+  }
+
+  .ng-option {
+    &.ng-option-selected {
+      background-color: $ng-select-selected !important;
+      color: $dark-theme-text-primary;
+    }
+
+    &.ng-option-selected.ng-option-marked {
+      background-color: $ng-select-marked !important;
+      color: $dark-theme-text-primary;
+    }
+  }
+}
+
+.ng-select-multiple {
+  .ng-value-container {
+    overflow: hidden;
+
+    .ng-value {
+      max-width: 100%;
+      background-color: $dark-theme-accent !important;
+      border-color: $dark-theme-search-border !important;
+      color: $dark-theme-text-primary !important;
+
+      .ng-value-icon {
+        width: 17px;
+        vertical-align: top;
+        color: $dark-theme-text-muted;
+
+        &:hover {
+          background-color: rgba(73, 65, 106, 0.5) !important;
+          color: $dark-theme-text-primary !important;
+        }
+      }
+
+      .ng-value-label {
+        max-width: calc(100% - 17px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: top;
+        padding-left: 0 !important;
+      }
+    }
+  }
+}
+
+.ng-select-multiple.ng-select-disabled .ng-value-container .ng-value .ng-value-label {
+  max-width: initial;
+  padding: 0 5px !important;
+}
+
+.ng-select.form-control-sm {
+  min-height: $input-height-sm;
+
+  .ng-select-container {
+    min-height: $input-height-sm;
+    padding-left: 0.5rem;
+
+    .ng-arrow-wrapper {
+      height: calc($input-height-sm - 10px);
+    }
+
+    .ng-value-container .ng-input {
+      top: 6px !important;
+      padding-left: 0.5rem !important;
+    }
+  }
+
+  &.ng-select-multiple .ng-select-container .ng-value-container {
+    .ng-value {
+      height: 22px;
+      line-height: 20px;
+    }
+    .ng-input {
+      height: 16px;
+      padding-left: 0 !important;
+    }
+  }
+}

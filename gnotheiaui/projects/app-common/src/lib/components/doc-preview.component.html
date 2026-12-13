@@ -1,0 +1,41 @@
+
+@switch (templateType) {
+  @case ('img') {
+    <ng-container [ngTemplateOutlet]="img"></ng-container>
+  }
+  @case ('pdf') {
+    <ng-container [ngTemplateOutlet]="pdf"></ng-container>
+  }
+  @case ('iframe') {
+    <ng-container [ngTemplateOutlet]="iframe"></ng-container>
+  }
+  @default {
+    <ng-container [ngTemplateOutlet]="noPreview"></ng-container>
+  }
+}
+
+<!-- Document viewer only — actions (download/close) live in the dialog footer
+Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<ng-template #noPreview>
+  <div class="txt">{{ 'noPreviewAvailableForThisFileType' | translate }}</div>
+</ng-template>
+
+<ng-template #img>
+  <div class="image-content-container">
+    <img [src]="sanitizedUrl">
+  </div>
+</ng-template>
+
+<!--
+PDF displayed using non sandboxed iframe: any sandbox attribute (even allow-same-origin)
+stops Chrome's PDF viewer from rendering. The URL is allowlist-validated by the component
+and only rendered when a HEAD request confirms an application/pdf response, so a document
+mislabelled by the backend falls back to the noPreview template instead.
+-->
+<ng-template #pdf>
+  <iframe [src]="sanitizedUrl" frameborder="0"></iframe>
+</ng-template>
+
+<ng-template #iframe>
+  <iframe [src]="sanitizedUrl" frameborder="0" sandbox></iframe>
+</ng-template>

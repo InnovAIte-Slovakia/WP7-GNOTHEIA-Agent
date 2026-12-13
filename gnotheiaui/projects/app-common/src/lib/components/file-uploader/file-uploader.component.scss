@@ -1,0 +1,76 @@
+@import "projects/app-common/src/styles/variables";
+
+.dropFileOrBrowseHint {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.file-upload-simple {
+  height: 100%;
+  position: relative;
+  border: none;
+  box-shadow: none;
+
+  ::ng-deep .upload-text {
+    .button-floating {
+      float: right;
+      right: -12px;
+      position: relative;
+      display: none;
+      color: lightgray;
+    }
+
+    .button-floating:hover {
+      color: #005ca9;
+    }
+
+    .button-floating-active {
+      display: block;
+    }
+
+    .simple-dnd-zone {
+      &:hover .button-floating {
+        display: block;
+      }
+
+      height: auto;
+
+      file-upload-drop-zone {
+        .icon {
+          display: none;
+        }
+      }
+
+      .overlay {
+        outline-offset: 0;
+      }
+
+      .simple-file-name.download {
+        text-decoration: underline;
+        cursor: pointer;
+      }
+    }
+  }
+
+  ::ng-deep .upload-button {
+    width: auto !important;
+    margin: auto !important;
+    height: 100% !important;
+
+    .button {
+      top: 0;
+      position: absolute;
+
+      .button-icon {
+        position: relative;
+        left: -8px;
+        top: 2px;
+      }
+
+      .button-text {
+        left: -15px;
+        position: relative;
+      }
+    }
+  }
+}

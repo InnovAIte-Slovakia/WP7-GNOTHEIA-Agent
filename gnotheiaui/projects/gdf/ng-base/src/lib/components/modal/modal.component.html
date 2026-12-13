@@ -1,0 +1,47 @@
+<div class="modal-wrapper" #modalWrapper cdkDragRootElement=".modal-dialog" cdkDragBoundary=".modal" cdkDrag [cdkDragFreeDragPosition]="dragPosition"
+  (cdkDragEnded)="dragEnd($event)" [cdkDragDisabled]="maximized || minimized">
+  <div class="modal-shadow">
+    <div cdkDragHandle class="modal-header d-flex align-items-center">
+      <h4 class="modal-title pull-left" #modalTitle>{{ title ? title : (titleCode ? (titleCode | translate) : '') }}</h4>
+      <div class="button-group pull-right text-nowrap" #modalHeaderButtons>
+
+        @if (minimizable) {
+          <button type="button" class="btn" aria-label="Minimize" (click)="minimize()">
+            <span class="ui-icon ui-icon-minus"></span>
+          </button>
+        }
+        @if (maximizable && !minimized) {
+          <button type="button" class="btn" aria-label="Maximize" (click)="maximize()">
+            <span class="ui-icon" [class.ui-icon-extlink]="!maximized" [class.ui-icon-newwin]="maximized"></span>
+          </button>
+        }
+        @if (closable) {
+          <button type="button" tabindex="-1" class="btn" aria-label="Close" (click)="close()">
+            <span class="icon">close</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <ng-template #componentRef libModalComponentRef></ng-template>
+    </div>
+
+    @if (footerComponent) {
+      <div class="modal-footer">
+        <ng-template #footerComponentRef libModalComponentRef></ng-template>
+      </div>
+    }
+  </div>
+
+  @if (resizable && !minimized && !maximized) {
+    <div (mousedown)='onCornerClick($event, topResize)' class='resize top'></div>
+    <div (mousedown)='onCornerClick($event, rightResize)' class='resize right'></div>
+    <div (mousedown)='onCornerClick($event, leftResize)' class='resize left'></div>
+    <div (mousedown)='onCornerClick($event, bottomResize)' class='resize bottom'></div>
+    <div (mousedown)='onCornerClick($event, topLeftResize)' class='resize top-left'></div>
+    <div (mousedown)='onCornerClick($event, topRightResize)' class='resize top-right'></div>
+    <div (mousedown)='onCornerClick($event, bottomLeftResize)' class='resize bottom-left'></div>
+    <div (mousedown)='onCornerClick($event, bottomRightResize)' class='resize bottom-right'></div>
+  }
+</div>

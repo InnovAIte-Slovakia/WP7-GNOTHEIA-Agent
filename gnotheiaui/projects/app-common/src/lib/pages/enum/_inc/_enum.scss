@@ -1,0 +1,10 @@
+:host ::ng-deep .form-grid-content {
+  // to push up edit buttons (we dont have much space on enums)
+  position: relative;
+
+  & > :first-child {
+    position: absolute;
+    top: -40px;
+    right: 0;
+  }
+}

@@ -1,0 +1,97 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<app-page [hideLeftMenu]="true" [tabbedScreen]="true">
+
+  <div class="d-flex flex-column h-100">
+
+    <div class="page-header-row d-flex align-items-center mb-4">
+      <div class="page-header-left d-flex align-items-center">
+        <a class="page-back-icon" [routerLink]="['/']">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M13 9a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707l6.94 6.94a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z">
+            </path>
+            <path d="M20 9v6"></path>
+          </svg>
+        </a>
+        <div class="page-header-text ml-3">
+          <div class="page-header-title">{{ 'rulesAndDataManagement' | translate }}</div>
+          <div class="page-header-subtitle">{{ 'rulesAndDataManagementSubTitle' | translate }}</div>
+        </div>
+      </div>
+      <div class="page-actions d-flex align-items-center ml-auto">
+        <button class="btn tab-btn active" [routerLink]="['/rule','search']">{{ 'rulesManagement' | translate }}</button>
+        <button class="btn tab-btn" [routerLink]="['/enum/product']">{{ 'referenceData' | translate }}</button>
+        <button class="btn tab-btn" [routerLink]="['/hitl-reason','search']">{{ 'hitlReasons' | translate }}</button>
+      </div>
+    </div>
+
+    @if (state.initialized) {
+      <form #filterForm="ngForm" novalidate class="filter-bar mb-4" [formValue]="state.form"
+        (formValueChange)="store.updateForm($event)" autocomplete="off">
+        <div class="filter-fields">
+          <div class="filter-field">
+            <label class="filter-label" for="">{{ 'searchInRuleText' | translate }}</label>
+            <div class="filter-input-wrapper with-search-icon">
+              <span class="icon search-icon">search</span>
+              <input type="text" ngModel name="text" class="form-control form-control-sm filter-input" [minChars]="3"
+                [placeholder]="'searchInRuleText' | translate">
+            </div>
+          </div>
+          <div class="filter-field">
+            <label class="filter-label" for="">{{ 'productCode' | translate }}</label>
+            <ng-select ngSelectAutoGrow ngSelectAdjustPosition ngModel name="product" enumName="insuranceProduct" [multiple]="true" bindLabel="code"
+              [attr.class]="'form-control-sm filter-select'">
+            </ng-select>
+          </div>
+          <div class="filter-field">
+            <label class="filter-label" for="">{{ 'coverage' | translate }}</label>
+            <ng-select ngSelectAutoGrow ngSelectAdjustPosition ngModel name="coverage" enumName="insuranceCoverage" [multiple]="true"
+            [attr.class]="'form-control-sm filter-select'"></ng-select>
+          </div>
+          <div class="filter-field">
+            <label class="filter-label" for="">{{ 'insuredSubject' | translate }}</label>
+            <ng-select ngSelectAutoGrow ngSelectAdjustPosition ngModel name="subject" enumName="insuranceSubject" [multiple]="true"
+            [attr.class]="'form-control-sm filter-select'"></ng-select>
+          </div>
+          <div class="filter-field filter-clear">
+            <button type="button" class="btn btn-link clear-btn" (click)="store.reset()">{{ 'clear' | translate }}</button>
+          </div>
+        </div>
+      </form>
+    }
+
+    <div class="catalog-card flex-grow-1 d-flex flex-column">
+
+      <div class="catalog-header d-flex align-items-center mb-3">
+        <div class="catalog-title d-flex align-items-center">
+          <span class="icon catalog-icon">article</span>
+          <span class="catalog-title-text">{{ 'rulesCatalog' | translate }}</span>
+        </div>
+        <div class="catalog-actions d-flex align-items-center ml-auto">
+          <!-- <div class="catalog-search-wrapper">
+          <span class="icon search-icon-sm">search</span>
+          <input type="text" class="form-control form-control-sm catalog-search" [placeholder]="'search' | translate">
+        </div> -->
+        <button class="btn btn-create" [routerLink]="['/rule','create']">
+          <span class="plus-icon">+</span>
+          {{ 'createNewRule' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <ag-grid [flexGrow1]="true" [columns]="columns" [gridRestStore]="store.grid" [customGridOptions]="gridOpts" rowSelection="multiple"
+      (rowDoubleClicked)="rowDoubleClicked($event)">
+
+      <div right-buttons class="d-flex">
+        <span class="ml-auto"></span>
+        <button type="button" class="btn btn-sm btn-primary mr-0" (click)="store.grid.reload()">{{ 'refresh' | translate }}</button>
+      </div>
+
+    </ag-grid>
+
+  </div>
+
+</div>
+
+</app-page>

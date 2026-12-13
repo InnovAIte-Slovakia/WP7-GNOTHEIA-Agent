@@ -1,0 +1,36 @@
+# NOTICE
+
+**Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash.**
+
+## Project attribution
+
+GNOTHEIA UI (`gnotheia-agent`)
+
+Copyright 2026 Gratex International, a.s.
+
+Licensed under the Apache License, Version 2.0. The full license text is in
+[`LICENSE`](./LICENSE).
+
+## Brand and trademark assets
+
+The GNOTHEIA name, wordmark and icon are trademarks of Gratex International, a.s.
+The brand asset files are **not** covered by the Apache-2.0 license; see
+[`gnotheiaui/projects/app-common/src/assets/images/NOTICE.md`](./gnotheiaui/projects/app-common/src/assets/images/NOTICE.md)
+for the carve-out and for neutral CC0-1.0 replacement assets.
+
+## Third-party notices
+
+Third-party components remain under their own licenses. Relevant notices:
+
+- Direct and transitive dependency license inventory:
+  [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)
+- Fonts: [`gnotheiaui/projects/app-common/src/assets/fonts/NOTICE.md`](./gnotheiaui/projects/app-common/src/assets/fonts/NOTICE.md)
+- Copied library code: `THIRD_PARTY_NOTICES.md` in the affected library sources below `gnotheiaui/projects/`
+- The production build emits `3rdpartylicenses.txt`
+
+## AI-generated content
+
+In accordance with Article 50 of the EU AI Act, files generated or modified with
+AI assistance carry a visible label and an in-file marking. The label is this
+section and the generated-file headers; the marking is the corresponding
+comment or YAML front matter in each file.

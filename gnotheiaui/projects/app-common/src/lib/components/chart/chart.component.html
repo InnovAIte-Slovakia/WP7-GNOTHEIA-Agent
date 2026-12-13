@@ -1,0 +1,19 @@
+<div
+  echarts
+  class="chart"
+  [class]="cssClass"
+  [options]="options"
+  [merge]="mergeOptions"
+  [loading]="loading"
+  [loadingOpts]="loadingOpts"
+  [autoResize]="autoResize"
+  [theme]="theme"
+  (chartClick)="chartClick.emit($event)"
+  (chartDataZoom)="chartDataZoom.emit($event)"
+  (chartLegendSelectChanged)="onLegendSelectChanged($event)"
+></div>
+
+<!--
+ [initOpts]="initOpts"
+  (chartInit)="onChartInit($event)"
+-->

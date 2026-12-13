@@ -1,0 +1,343 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "@gjax/ng-core": {
+      "root": "projects/gjax/ng-core",
+      "sourceRoot": "projects/gjax/ng-core/src",
+      "projectType": "library",
+      "prefix": "",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/gjax/ng-core/tsconfig.lib.json",
+            "project": "projects/gjax/ng-core/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/gjax/ng-core/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/gjax/ng-core/**/*.ts",
+              "projects/gjax/ng-core/**/*.html"
+            ],
+            "eslintConfig": "projects/gjax/ng-core/eslint.config.js"
+          }
+        }
+      }
+    },
+    "@gjax/ng-translate": {
+      "root": "projects/gjax/ng-translate",
+      "sourceRoot": "projects/gjax/ng-translate/src",
+      "projectType": "library",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/gjax/ng-translate/tsconfig.lib.json",
+            "project": "projects/gjax/ng-translate/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/gjax/ng-translate/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/gjax/ng-translate/**/*.ts",
+              "projects/gjax/ng-translate/**/*.html"
+            ],
+            "eslintConfig": "projects/gjax/ng-translate/eslint.config.js"
+          }
+        }
+      }
+    },
+    "@gdf/ng-base": {
+      "root": "projects/gdf/ng-base",
+      "sourceRoot": "projects/gdf/ng-base/src",
+      "projectType": "library",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "projects/gdf/ng-base/tsconfig.lib.json",
+            "project": "projects/gdf/ng-base/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/gdf/ng-base/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/gdf/ng-base/**/*.ts",
+              "projects/gdf/ng-base/**/*.html"
+            ],
+            "eslintConfig": "projects/gdf/ng-base/eslint.config.js"
+          }
+        }
+      }
+    },
+    "@app/common": {
+      "root": "projects/app-common",
+      "sourceRoot": "projects/app-common/src",
+      "projectType": "library",
+      "prefix": "",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "tsConfig": "projects/app-common/tsconfig.lib.json",
+            "project": "projects/app-common/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/app-common/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "@app/common:build",
+            "runner": "vitest",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/app-common/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/app-common/**/*.ts",
+              "projects/app-common/**/*.html"
+            ],
+            "eslintConfig": "projects/app-common/eslint.config.js"
+          }
+        }
+      }
+    },
+    "app-portal-ui": {
+      "root": "projects/app-portal-ui/",
+      "sourceRoot": "projects/app-portal-ui/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "baseHref": "/gnotheia-agent/ui/",
+            "outputPath": {
+              "base": "dist/app-portal-ui",
+              "browser": ""
+            },
+            "index": "projects/app-portal-ui/src/index.html",
+            "browser": "projects/app-portal-ui/src/main.ts",
+            "polyfills": [
+              "projects/app-portal-ui/src/polyfills.ts"
+            ],
+            "tsConfig": "projects/app-portal-ui/tsconfig.app.json",
+            "assets": [
+              "projects/app-portal-ui/src/assets",
+              {
+                "glob": "**/*",
+                "input": "projects/app-common/src/assets",
+                "output": "assets/"
+              },
+              {
+                "input": "projects/app-portal-ui/src/environments",
+                "output": "assets/",
+                "glob": "buildInfo.json"
+              }
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                ".",
+                "./node_modules/"
+              ],
+              "sass": {
+                "silenceDeprecations": [
+                  "import",
+                  "global-builtin",
+                  "color-functions"
+                ]
+              }
+            },
+            "styles": [
+              "projects/app-common/src/styles/bootstrap.scss",
+              "projects/app-common/src/styles/3rd-party.scss",
+              "projects/app-common/src/styles/styles.scss"
+            ],
+            "scripts": [],
+            "allowedCommonJsDependencies": [
+              "@gjax/uri",
+              "ag-grid-angular",
+              "ajv",
+              "ajv-formats",
+              "bowser",
+              "bytes",
+              "dayjs",
+              "deep-diff",
+              "fast-deep-equal",
+              "fast-uri",
+              "json-schema-traverse",
+              "rql/query",
+              "traverse"
+            ],
+            "externalDependencies": [
+              "assets/images/loading.gif"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "projects/app-portal-ui/src/assets",
+                  "output": "assets/",
+                  "ignore": [
+                    "config/config-dev.json"
+                  ]
+                },
+                {
+                  "glob": "**/*",
+                  "input": "projects/app-common/src/assets",
+                  "output": "assets/"
+                },
+                {
+                  "input": "projects/app-portal-ui/src/environments",
+                  "output": "assets/",
+                  "glob": "buildInfo.json"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/app-common/src/environments/environment.ts",
+                  "with": "projects/app-common/src/environments/environment.prod.ts"
+                },
+                {
+                  "replace": "projects/app-portal-ui/src/environments/environment.ts",
+                  "with": "projects/app-portal-ui/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5mb",
+                  "maximumError": "7mb"
+                }
+              ]
+            },
+            "development": {
+              "fileReplacements": [],
+              "aot": false,
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "app-portal-ui:build",
+            "port": 3006
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "app-portal-ui:build:production"
+            },
+            "development": {
+              "buildTarget": "app-portal-ui:build:development",
+              "proxyConfig": "proxy-portal.conf.json"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "app-portal-ui:build"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "coverageReporters": [
+              "html",
+              "lcovonly",
+              "text-summary"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/app-portal-ui/**/*.ts",
+              "projects/app-portal-ui/**/*.html"
+            ],
+            "eslintConfig": "projects/app-portal-ui/eslint.config.js"
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss",
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

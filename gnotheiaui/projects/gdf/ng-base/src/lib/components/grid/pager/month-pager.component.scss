@@ -1,0 +1,72 @@
+.pagination-info {
+  margin-right: 20px;
+}
+
+:host {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 10px;
+}
+
+input {
+  width: 50px;
+}
+
+.wrapper {
+  margin-top: 5px;
+}
+
+::ng-deep .footer :host .wrapper {
+  margin-top: 0 !important;
+}
+
+::ng-deep .footer .within-footer-buttons {
+  // se find person dialog
+  &,
+  & > *,
+  & > * > * {
+    display: contents !important;
+  }
+  & > * > * > .btn:first-child {
+    margin-left: auto !important;
+  }
+}
+
+ng-select {
+  width: 65px;
+  min-height: 25px;
+  ::ng-deep {
+    .ng-select-container {
+      height: 25px;
+      min-height: 25px;
+
+      .ng-value-container .ng-input {
+        top: 4px !important;
+        padding-right: 20px !important;
+      }
+
+      .ng-arrow-wrapper {
+        height: 20px;
+      }
+    }
+  }
+}
+
+.date-text {
+  white-space: nowrap;
+}
+
+.with-date-picker {
+  cursor: pointer;
+}
+
+[bsDatepicker] {
+  position: absolute;
+  top: 25px;
+  left: 100px;
+}
+
+.button-screen-holder {
+  position: relative;
+}

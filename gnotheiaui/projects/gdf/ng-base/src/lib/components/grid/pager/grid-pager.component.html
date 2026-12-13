@@ -1,0 +1,29 @@
+<div class="button-screen-holder pagination">
+  <div class="d-flex align-items-center">
+    <button class="btn btn-primary btn-icon btn-icon-sm " [disabled]="currentPage===0" (click)="pageChange.emit(0)">first_page</button>
+    <button class="btn btn-primary btn-icon btn-icon-sm " [disabled]="currentPage===0" (click)="pageChange.emit(currentPage-1)">navigate_before</button>
+
+    <span class="mx-3">
+      {{ from | format:'number' }} - {{ to | format:'number' }} {{ 'pagerOf' | translate }}
+      @if (recordsCount !== null) {
+        <span>{{ recordsCount | format:'number' }}</span>
+      }
+      @if (recordsCount === null) {
+        <a (click)="loadRecordsCount.emit()" title="{{ 'loadRecordsCount' | translate }}">{{ 'recordsCountUnknown' | translate}}</a>
+      }
+    </span>
+
+    <button class="btn btn-primary btn-icon btn-icon-sm " [disabled]="pagesCount !== null && currentPage>=pagesCount-1"
+    (click)="pageChange.emit(currentPage + 1)">navigate_next</button>
+    <button class="btn btn-primary btn-icon btn-icon-sm  mr-1" [disabled]="pagesCount===null || currentPage>=pagesCount-1"
+    (click)="pageChange.emit(pagesCount-1)">last_page</button>
+
+    <ng-select class="ml-4" [items]="pageSizes" bindValue="val" bindLabel="val" [ngModel]="pageSize" [ngModelOptions]="{standalone:true}"
+      (ngModelChange)="pageSizeChange.emit($event)" [searchable]="false" [clearable]="false" dropdownPosition="auto" appendTo="body">
+    </ng-select>
+
+    @if (showSelectedCount) {
+      <span class="ml-4">{{ 'selectedRowsCount' | translate }}: {{selectedCount}}</span>
+    }
+  </div>
+</div>

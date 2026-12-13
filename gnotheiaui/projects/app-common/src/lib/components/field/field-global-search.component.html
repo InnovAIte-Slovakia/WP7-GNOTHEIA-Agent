@@ -1,0 +1,39 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<field class="global-search-field">
+  <div dropdown #dropdown="bs-dropdown" [autoClose]="true">
+    <span dropdownToggle></span>
+    <div class="search-input-wrapper">
+      <span class="icon search-icon" (click)="iconClick($event)">search</span>
+      <input ngModel ngModelStandalone placeholder="{{ 'globalSearch' | translate }}" title="{{ 'globalSearch' | translate }}" [class.form-control-sm]="sm"
+        (keydown.ENTER)="onEnter()" (keydown.ESC)="hideDropdown()" (keydown.TAB)="hideDropdown()" (keydown.shift.TAB)="hideDropdown()"
+        (keydown.arrowup)="onArrowUp()" (keydown.arrowdown)="onArrowDown()" (input)="onInput()">
+    </div>
+    <div id="dropdown-basic" #menu *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic" [style.max-height]="maxHeight">
+
+      @if (hasError) {
+        <div class="error-item text-danger">{{ field.errorMessage }}</div>
+      }
+      @if (!hasError) {
+        @for (confItem of config; track confItem) {
+          <div class="item-title" (click)="$event.stopPropagation()">{{ confItem.label | translate}}:</div>
+          @for (resultItem of (results[confItem.code] | async); track resultItem) {
+            @if (resultItem.isLoading) {
+              <div class="item-loading" (click)="$event.stopPropagation()">{{ 'globalSearchProgress' | translate }}...</div>
+            }
+            @if (resultItem.isError) {
+              <div class="item-error text-danger" (click)="showError(resultItem.error, $event)">{{ 'globalSearchError' | translate }}
+              </div>
+            }
+            @if (resultItem.isEmpty) {
+              <div class="item-empty" (click)="$event.stopPropagation()">{{ 'globalSearchNoItems' | translate }}</div>
+            }
+            @if (resultItem.text) {
+              <a class="item-link" [class.has-more]="resultItem.hasMore" [routerLink]="resultItem.url"
+              tabindex="-1">{{resultItem.text}}</a>
+            }
+          }
+        }
+      }
+    </div>
+  </div>
+</field>

@@ -1,0 +1,6 @@
+<label>
+  <input class="d-none" type="file" (change)="changeInternal($event)" [accept]="accept" [disabled]="disabled">
+  <div class="btn {{ btnType }} {{ btnSize }} btn-upload d-flex align-items-center justify-content-center {{ btnMargin }}" [class.disabled]="disabled">
+    {{ labelCode | translate }}
+  </div>
+</label>

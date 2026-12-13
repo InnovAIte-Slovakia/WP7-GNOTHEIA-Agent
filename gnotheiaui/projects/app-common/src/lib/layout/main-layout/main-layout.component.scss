@@ -1,0 +1,234 @@
+// Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash
+@import "projects/app-common/src/styles/variables";
+@import "projects/app-common/src/styles/mixins";
+
+// Use shared dark theme variables from _variables.scss
+$proto-body-bg: $dark-theme-bg;
+$proto-header-bg: $dark-theme-header-bg;
+$proto-header-border: $dark-theme-header-border;
+$proto-text-primary: $dark-theme-text-primary;
+$proto-text-muted: $dark-theme-text-muted;
+$proto-accent: $dark-theme-accent;
+$proto-footer-bg: $dark-theme-bg;
+
+:host {
+  background-color: $proto-body-bg;
+}
+
+.dialog-target {
+  overflow: hidden;
+  overflow-x: auto;
+  background-color: $proto-body-bg;
+}
+
+// Modified by AI Kilo Code, used model qwen3.8-flash-next
+// Background per prototype .s_footer: flat #28243a band + radial glow at top center, no border;
+// content sits in a rounded rgba(31,27,45,0.5) strip like prototype .div-block-29.
+.app-footer {
+  background-color: $proto-footer-bg;
+  background-image: radial-gradient(circle closest-corner at 50% 0px, rgb(66, 59, 96), rgb(40, 36, 58));
+  color: rgba(197, 190, 230, 0.65);
+  font-size: 13px;
+  padding: 15px 16px;
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: rgba(31, 27, 45, 0.5);
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-divider {
+    opacity: 0.4;
+  }
+
+  .footer-link {
+    color: rgba(197, 190, 230, 0.65);
+    text-decoration: none;
+
+    &:hover {
+      color: #c5bee6;
+    }
+  }
+}
+
+:host router-outlet~ ::ng-deep * {
+  // siblings of router outlet (== pages)
+  flex: 1;
+  overflow: hidden;
+}
+
+// Modified by AI Kilo Code, used model qwen3.8-flash-next
+.main-area {
+  min-width: 900px;
+  width: 100%;
+  // flat background like prototype .s_work_packages; radial glow belongs only to the footer
+  background-color: $proto-body-bg;
+}
+
+.main-wrapper {
+  overflow: initial;
+  min-height: 0;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+///////////////////// NAVBAR /////////////////////
+
+.top-menu {
+  min-height: 90px;
+  background-color: $proto-header-bg;
+  border-bottom: 1px solid $proto-header-border;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .header-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    padding: 0 32px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+
+      img {
+        height: 38px;
+      }
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+
+    .header-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: $dark-theme-btn-bg;
+      border-radius: 5px;
+      color: $proto-text-muted;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+
+      &:hover {
+        color: $proto-text-primary;
+        background: rgba(255, 255, 255, 0.06);
+      }
+    }
+
+    .header-separator {
+      width: 2px;
+      height: 45px;
+      background: $dark-theme-header-border;
+      flex-shrink: 0;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+
+      .username {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .dateNow {
+        color: $proto-text-primary;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+    }
+
+    .user-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  ::ng-deep .dropdown-menu {
+    background: #1f1b2d;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    min-width: 180px;
+
+    .dropdown-submenu {
+      position: relative;
+
+      > menu > .dropdown-menu {
+        display: none;
+        top: 0;
+        left: 100%;
+        margin-top: -1px;
+      }
+
+      &:hover > menu > .dropdown-menu {
+        display: block;
+      }
+    }
+
+    .dropdown-item {
+      color: $proto-text-primary;
+      padding: 10px 16px;
+      font-size: 13px;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: white;
+      }
+
+      .icon {
+        font-variation-settings: "wght" 400;
+        font-size: 16px;
+      }
+    }
+  }
+}

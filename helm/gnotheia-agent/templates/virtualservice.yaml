@@ -1,0 +1,34 @@
+{{- if .Values.istio.enabled -}}
+{{- $fullname := include "gnotheia-agent.fullname" . -}}
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ $fullname }}
+  namespace: {{ $.Values.namespace | default $.Release.Namespace }}
+  labels:
+    {{- include "gnotheia-agent.labels" . | nindent 4 }}
+spec:
+  hosts:
+    - {{ $.Values.istio.hostname }}
+  gateways:
+    - {{ $.Values.istio.gateway }}
+  http:
+    {{- /* Backend prefixes first: Istio evaluates routes in order, first match wins. */}}
+    {{- range .Values.istio.backendRoutes }}
+    - name: {{ .name }}
+      match:
+        - uri:
+            prefix: {{ .prefix | quote }}
+      route:
+        - destination:
+            host: {{ .host }}
+            port:
+              number: {{ .port }}
+    {{- end }}
+    - name: ui
+      route:
+        - destination:
+            host: {{ $fullname }}
+            port:
+              number: {{ $.Values.service.port }}
+{{- end }}

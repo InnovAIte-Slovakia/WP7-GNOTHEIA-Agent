@@ -1,0 +1,16 @@
+<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/deepseek-v4.1-flash -->
+<div class="btn-group {{btnGroupClass}}" dropdown [dropup]="dropup" [isDisabled]="disabled || !actionsArray.length">
+  <button id="dd-button-workflow" dropdownToggle type="button" class="{{btnDropdownClass}} dropdown-toggle" aria-controls="dd-workflow"
+    title="{{ labelCode | translate }}">
+    {{ labelCode | translate }}
+  </button>
+  <ul id="dd-workflow" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="dd-button-workflow">
+    @for (item of actionsArray; track item) {
+      <li role="menuitem">
+        <button [title]="item.label" class="{{btnDropdownClass}} dropdown-item" (click)="handleActionClick(item)">
+          <span>{{ item.label }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>

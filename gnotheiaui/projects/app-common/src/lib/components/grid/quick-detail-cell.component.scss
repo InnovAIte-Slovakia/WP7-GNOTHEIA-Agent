@@ -1,0 +1,29 @@
+@import "projects/app-common/src/styles/variables";
+
+$pc-label-muted: #85809b;
+$pc-body: #c5bee6;
+
+.pc-tag-wrap {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.pc-tag-ico {
+  color: $pc-label-muted;
+  font-size: 1rem;
+}
+
+.pc-ico-tags {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 7px;
+}
+
+.pc-detail-label-noupper {
+  color: $pc-body;
+  text-transform: none;
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}

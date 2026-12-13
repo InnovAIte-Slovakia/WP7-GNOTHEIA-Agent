@@ -1,0 +1,53 @@
+@import "projects/app-common/src/styles/variables";
+@import "projects/app-common/src/styles/mixins";
+
+.wrapper {
+  min-height: 100%;
+}
+
+.box {
+  width: 450px;
+  border-radius: 10px;
+  background-color: $dark-theme-card-bg;
+  border: 1px solid $dark-theme-header-border;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.header {
+  background-color: $dark-theme-bg;
+  padding: 20px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+
+  h1 {
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  h1 + div {
+    min-height: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-group .btn {
+    border-radius: 5px !important;
+  }
+}
+
+.main {
+  padding: 60px 50px;
+}
+
+footer {
+  color: $dark-theme-text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 0 30px;
+  padding-bottom: 10px;
+}

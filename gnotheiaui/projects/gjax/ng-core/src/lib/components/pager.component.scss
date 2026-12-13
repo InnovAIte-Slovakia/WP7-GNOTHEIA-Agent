@@ -1,0 +1,72 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+
+.pager {
+  display: flex;
+
+  .pagination {
+    .pager-item {
+      margin-right: 3px;
+      margin-left: 3px;
+
+      .pager-link {
+        display: table-cell;
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        vertical-align: middle;
+        text-decoration: none;
+      }
+
+      .pager-action {
+        font-size: 18px;
+        color: theme-color("primary");
+      }
+
+      .pager-action:hover {
+        border-style: solid;
+        border-width: 1px;
+        border-color: theme-color("primary");
+      }
+
+      .page:hover {
+        color: white;
+        background: theme-color("primary");
+      }
+
+      .selected {
+        color: white;
+        background: theme-color("primary");
+      }
+
+      .disabled {
+        color: rgba(192, 192, 192, 0.77) !important;
+        border-style: none !important;
+        cursor: default !important;
+      }
+    }
+  }
+
+  .pages-info {
+    right: 0px;
+    position: absolute;
+    padding-right: 30px;
+
+    .page {
+      margin-left: 3px;
+      margin-right: 3px;
+    }
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  .pager {
+    .pagination {
+      margin: auto;
+    }
+    .pages-info {
+      display: none;
+    }
+  }
+}

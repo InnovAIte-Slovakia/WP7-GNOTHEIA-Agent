@@ -1,0 +1,4 @@
+<div (click)="hClick()" class="progress" title="{{ 'msgSessionExpires' | translate: remainingSessionMinutes}}">
+  <div class="progress-bar bg-secondary" role="progressbar" [style.width]="percentage" attr.aria-valuenow="{{ remainingSessionSeconds }}" aria-valuemin="0"
+    attr.aria-valuemax="{{ maxSessionSeconds }}"></div>
+</div>
